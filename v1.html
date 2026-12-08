@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Diana &amp; Richard</title>
+<meta name="description" content="Diana & Richard request the pleasure of your company — Friday, July 27th, 2029 at La Torre." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    --color-cream: #FBF6EC;
+    --color-ivory: #F5EDDD;
+    --color-paper: #EFE4CF;
+    --color-ink: #3B2F25;
+    --color-ink-soft: #6E5E4E;
+    --color-sea: #3E6E8E;
+    --color-sea-light: #8FB3C9;
+    --color-sea-pale: #D5E4EB;
+    --color-deep: #1F3F5B;
+    --color-terracotta: #C2643F;
+    --color-terra-dark: #9E4A2C;
+    --color-clay: #E2A37F;
+    --color-olive: #6F7A4A;
+    --color-olive-light: #A3AC7B;
+    --color-gold: #B08D57;
+    --color-gold-light: #D9BF8C;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-script: "Pinyon Script", cursive;
+    --font-body: "Montserrat", system-ui, sans-serif;
+  }
+</style>
+
+<style>
+  :root{
+    --cream:#FBF6EC; --ivory:#F5EDDD; --paper:#EFE4CF; --ink:#3B2F25; --ink-soft:#6E5E4E;
+    --sea:#3E6E8E; --sea-light:#8FB3C9; --deep:#1F3F5B; --terracotta:#C2643F; --terra-dark:#9E4A2C;
+    --olive:#6F7A4A; --gold:#B08D57; --gold-light:#D9BF8C;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --ease: cubic-bezier(.22,.8,.24,1);
+  }
+  html,body{height:100%;}
+  body{
+    margin:0; font-family:"Montserrat",system-ui,sans-serif; color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Desktop backdrop + phone mockup ---------- */
+  .stage{min-height:100dvh; display:flex; align-items:center; justify-content:center;}
+  .phone{position:relative; width:100%; height:100dvh;}
+  .screen{position:relative; width:100%; height:100%; overflow:hidden; background:var(--cream); isolation:isolate;}
+  .screen::after{ /* paper grain */
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:60; opacity:.07; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .14  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .statusbar,.island,.desk-caption{display:none;}
+
+  @media (min-width: 768px){
+    :root{ --safe-top: 44px; }
+    body{
+      background:
+        radial-gradient(60vw 50vh at 12% 18%, rgba(143,179,201,.35), transparent 60%),
+        radial-gradient(50vw 45vh at 88% 82%, rgba(226,163,127,.30), transparent 60%),
+        radial-gradient(40vw 40vh at 85% 12%, rgba(163,172,123,.22), transparent 60%),
+        var(--cream);
+    }
+    .stage{flex-direction:column; gap:22px; padding:3vh 0;}
+    .phone{
+      width:400px; height:min(860px, 92vh); padding:11px; border-radius:58px;
+      background:linear-gradient(145deg,#2b2520,#120f0d 60%,#2a231d);
+      box-shadow: 0 0 0 1.5px #8a7356 inset, 0 50px 90px -30px rgba(59,47,37,.55), 0 18px 40px -18px rgba(59,47,37,.4);
+    }
+    .screen{border-radius:47px;}
+    .island{display:block; position:absolute; top:11px; left:50%; transform:translateX(-50%); width:112px; height:32px; border-radius:20px; background:#0d0b0a; z-index:80;}
+    .statusbar{
+      display:flex; position:absolute; top:0; left:0; right:0; height:44px; z-index:70; padding:0 30px 0 34px;
+      align-items:center; justify-content:space-between; font-size:13px; font-weight:600; color:var(--ink); pointer-events:none;
+    }
+    .desk-caption{display:block;}
+  }
+
+  /* ---------- Watercolor helpers ---------- */
+  .fill-svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
+
+  /* ---------- Intro / envelope ---------- */
+  .intro{
+    position:absolute; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; transition: opacity 1s var(--ease), transform 1.1s var(--ease);
+  }
+  .intro{background:#FBF6EC;}
+  .scene-wrap{position:absolute; left:0; right:0; bottom:-40px; height:max(150vw, 72%);}
+  @media (min-width:768px){ .scene-wrap{height:72%;} }
+  .scene{width:100%; height:100%; display:block;}
+  .intro .veil{position:absolute; inset:0; background:linear-gradient(to bottom, rgba(251,246,236,.92) 0%, rgba(251,246,236,.35) 30%, rgba(251,246,236,.05) 55%, rgba(251,246,236,.25) 75%, rgba(251,246,236,.94) 100%);}
+  .intro-content{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:0 24px;}
+  .intro .kicker, .intro .tap{transition:opacity .6s var(--ease), transform .6s var(--ease);}
+
+  .env-float{animation: float 5s ease-in-out infinite; margin:34px 0 30px;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+
+  .envelope{position:relative; width:300px; height:200px; perspective:1400px; cursor:pointer; transition:transform 1s var(--ease);}
+  .env-back{position:absolute; inset:0; border-radius:7px; background:linear-gradient(170deg,#efe2c9,#e6d6b8);
+    box-shadow:0 34px 60px -24px rgba(59,47,37,.55), 0 10px 20px -8px rgba(59,47,37,.25);}
+  .env-card{
+    position:absolute; left:14px; right:14px; top:10px; height:178px; z-index:2; border-radius:4px;
+    background:linear-gradient(#fffdf8,#fbf5ea); box-shadow:0 2px 10px rgba(59,47,37,.12);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:22px;
+    transition: transform 1.1s var(--ease);
+  }
+  .env-card::before{content:""; position:absolute; inset:7px; border:1px solid rgba(176,141,87,.45); border-radius:2px;}
+  .pocket{position:absolute; inset:0; z-index:3;}
+  .pocket i{position:absolute; inset:0; display:block; border-radius:7px;}
+  .pocket .pl{clip-path:polygon(0 0, 52% 56%, 0 100%); background:linear-gradient(90deg,#f3e8d4,#eadcc2);}
+  .pocket .pr{clip-path:polygon(100% 0, 48% 56%, 100% 100%); background:linear-gradient(270deg,#f1e5cf,#e8d9bd);}
+  .pocket .pb{clip-path:polygon(0 100%, 50% 47%, 100% 100%); background:linear-gradient(0deg,#f6ecda,#efe2ca); filter:drop-shadow(0 -1px 0 rgba(176,141,87,.25));}
+  .flap{
+    position:absolute; left:0; right:0; top:0; height:122px; z-index:4; transform-origin:top center;
+    clip-path:polygon(0 0, 100% 0, 50% 100%); background:linear-gradient(180deg,#f2e6d0,#e4d3b3);
+    transition: transform .9s var(--ease), z-index 0s .45s;
+  }
+  .ribbon-h,.ribbon-v{position:absolute; z-index:5; background:linear-gradient(90deg,#fffefb,#f1ece2 45%,#fffefb 55%,#ece6da);
+    box-shadow:0 1px 3px rgba(59,47,37,.18); transition: transform .6s var(--ease), opacity .6s var(--ease);}
+  .ribbon-h{left:-6px; right:-6px; top:calc(61% - 6px); height:12px; background:linear-gradient(180deg,#fffefb,#efe9dd 50%,#fbf8f2);}
+  .ribbon-v{top:-6px; bottom:-6px; left:calc(50% - 6px); width:12px;}
+  .tails{position:absolute; z-index:5; left:50%; top:61%; transition:opacity .4s, transform .6s var(--ease);}
+  .tails span{position:absolute; width:9px; height:46px; background:linear-gradient(90deg,#fffefb,#ece6da); box-shadow:0 1px 3px rgba(59,47,37,.15);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%); top:6px;}
+  .tails span:first-child{left:-14px; transform:rotate(24deg); transform-origin:top;}
+  .tails span:last-child{left:5px; transform:rotate(-24deg); transform-origin:top;}
+  .seal{
+    position:absolute; z-index:6; left:50%; top:61%; width:70px; height:70px; transform:translate(-50%,-50%);
+    border-radius:48% 52% 50% 50% / 53% 47% 53% 47%;
+    background:radial-gradient(circle at 34% 30%, #e0906a 0%, #b5502f 45%, #82311b 100%);
+    box-shadow: inset -3px -4px 8px rgba(60,15,5,.45), inset 3px 3px 6px rgba(255,190,160,.35), 0 4px 10px rgba(80,25,10,.35);
+    display:grid; place-items:center; transition: transform .7s var(--ease), opacity .6s var(--ease);
+  }
+  .seal::before{content:""; position:absolute; inset:9px; border-radius:50%; border:1.5px solid rgba(255,214,190,.35); box-shadow: inset 1px 1px 2px rgba(60,15,5,.4);}
+  .seal svg{width:44px; height:44px;}
+
+  .intro.s1 .ribbon-h{transform:scaleX(0); opacity:0;}
+  .intro.s1 .ribbon-v{transform:scaleY(0); opacity:0;}
+  .intro.s1 .tails{opacity:0; transform:translateY(14px);}
+  .intro.s1 .seal{transform:translate(-50%,-50%) scale(1.25) rotate(-25deg); opacity:0;}
+  .intro.s1 .tap, .intro.s1 .kicker{opacity:0; transform:translateY(10px); pointer-events:none;}
+  .intro.s1 .env-float{animation-play-state:paused;}
+  .intro.s2 .flap{transform:rotateX(180deg); z-index:1;}
+  .intro.s3 .env-card{transform:translateY(-118px);}
+  .intro.s4{opacity:0; transform:scale(1.06); pointer-events:none;}
+  .intro.s4 .env-card{transform:translateY(-150px) scale(1.12);}
+  .intro.s4 .envelope{transform:translateY(30px);}
+
+  .open-btn{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 30px; border-radius:999px;
+    background:rgba(251,246,236,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(176,141,87,.55); color:var(--ink);
+    font:500 11px/1 "Montserrat"; letter-spacing:.28em; text-transform:uppercase;
+    box-shadow:0 10px 30px -12px rgba(59,47,37,.45); transition:transform .3s var(--ease), background .3s, box-shadow .3s;
+  }
+  .open-btn:hover{background:#fff; transform:translateY(-2px); box-shadow:0 14px 34px -12px rgba(59,47,37,.5);}
+  .open-btn:active{transform:scale(.97);}
+  .open-btn svg{width:16px; height:16px; color:var(--terracotta);}
+  .pulse-ring{position:relative;}
+  .pulse-ring::after{content:""; position:absolute; inset:-1px; border-radius:999px; border:1px solid var(--gold); animation:ring 2.6s ease-out infinite; pointer-events:none;}
+  @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25,1.6);opacity:0}}
+
+  /* ---------- Main ---------- */
+  .main{position:absolute; inset:0; opacity:0; visibility:hidden; transform:translateY(24px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease), visibility 0s 1.1s;}
+  .main.show{opacity:1; visibility:visible; transform:none; transition:opacity 1.1s var(--ease), transform 1.1s var(--ease);}
+  #scroller{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  #scroller::-webkit-scrollbar{display:none;}
+
+  .rise{opacity:0; transform:translateY(18px);}
+  .main.show .rise{animation:rise 1s var(--ease) forwards; animation-delay:calc(var(--i,0) * 130ms + 350ms);}
+  @keyframes rise{to{opacity:1; transform:none}}
+  .reveal{opacity:0; transform:translateY(30px); transition:opacity 1s var(--ease), transform 1s var(--ease);}
+  .reveal.in{opacity:1; transform:none;}
+
+  .topbar{
+    position:absolute; left:0; right:0; top:0; z-index:40; padding:calc(var(--safe-top) + 8px) 16px 10px;
+    background:linear-gradient(rgba(251,246,236,.96), rgba(251,246,236,.88)); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(176,141,87,.25);
+    transform:translateY(-105%); transition:transform .5s var(--ease);
+  }
+  .topbar.on{transform:none;}
+  .nav-pill{font:500 10px/1 "Montserrat"; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); padding:8px 10px; border-radius:999px; transition:all .3s;}
+  .nav-pill.active{color:var(--cream); background:var(--sea);}
+
+  .kicker{font:500 10px/1.4 "Montserrat"; letter-spacing:.34em; text-transform:uppercase; color:var(--gold);}
+  .h-sec{font-family:"Cormorant Garamond",serif; font-weight:500; font-size:38px; line-height:1.05; color:var(--deep);}
+  .h-sec em{font-style:italic; color:var(--terracotta);}
+  .body-copy{font-size:13.5px; line-height:1.85; color:var(--ink-soft); font-weight:400;}
+
+  .arch{position:relative; width:100%; height:330px; border-radius:999px 999px 22px 22px; overflow:hidden;
+    box-shadow:0 24px 50px -28px rgba(31,63,91,.6);}
+  .arch-frame{position:absolute; inset:-9px; border-radius:999px 999px 28px 28px; border:1px solid rgba(176,141,87,.6); pointer-events:none;}
+
+  .divider{display:flex; align-items:center; justify-content:center; gap:10px;}
+  .divider::before,.divider::after{content:""; height:1px; width:64px; background:linear-gradient(90deg,transparent,var(--gold));}
+  .divider::after{transform:scaleX(-1);}
+  .olive{width:58px; height:20px;}
+
+  .date-row{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;}
+  .date-row .side{font:500 10.5px/1 "Montserrat"; letter-spacing:.3em; text-transform:uppercase; color:var(--ink); padding:10px 0; border-top:1px solid rgba(176,141,87,.6); border-bottom:1px solid rgba(176,141,87,.6);}
+  .date-row .big{font-family:"Cormorant Garamond"; font-size:62px; line-height:.9; color:var(--terracotta); font-weight:500;}
+
+  .btn-primary{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 34px; border-radius:999px;
+    background:linear-gradient(180deg,#cb6d47,#b4573a); color:var(--cream); font:500 11px/1 "Montserrat"; letter-spacing:.28em; text-transform:uppercase;
+    box-shadow:0 14px 30px -14px rgba(158,74,44,.8), inset 0 1px 0 rgba(255,255,255,.2); transition:transform .3s var(--ease), box-shadow .3s, filter .3s;}
+  .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 18px 34px -14px rgba(158,74,44,.85);}
+  .btn-primary:active{transform:scale(.97);}
+  .btn-ghost{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:14px 26px; border-radius:999px; border:1px solid var(--gold);
+    color:var(--deep); font:500 10.5px/1 "Montserrat"; letter-spacing:.26em; text-transform:uppercase; transition:all .3s var(--ease);}
+  .btn-ghost:hover{background:var(--deep); color:var(--cream); border-color:var(--deep);}
+  .btn-primary svg,.btn-ghost svg{width:15px; height:15px;}
+
+  /* Countdown */
+  .countdown{position:relative; border-radius:22px; padding:26px 14px 22px; overflow:hidden; color:var(--cream);
+    background:
+      radial-gradient(120% 80% at 10% 0%, rgba(143,179,201,.55), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgba(31,63,91,.9), transparent 70%),
+      linear-gradient(160deg,#3E6E8E,#1F3F5B);
+    box-shadow:0 26px 50px -26px rgba(31,63,91,.85);}
+  .countdown::before{content:""; position:absolute; inset:8px; border:1px solid rgba(217,191,140,.45); border-radius:16px; pointer-events:none;}
+  .cd-grid{display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:start;}
+  .cd-num{font-family:"Cormorant Garamond"; font-weight:500; font-size:40px; line-height:1; font-variant-numeric:tabular-nums; display:inline-block;}
+  .cd-num.bump{animation:bump .5s var(--ease);}
+  @keyframes bump{0%{transform:translateY(-6px); opacity:.3}100%{transform:none; opacity:1}}
+  .cd-lbl{font:500 8.5px/1 "Montserrat"; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-light); margin-top:9px;}
+  .cd-sep{font-family:"Cormorant Garamond"; font-size:30px; color:var(--gold-light); opacity:.6; line-height:1.1;}
+
+  /* Story */
+  .story-box{position:relative; padding:34px 24px 28px; background:rgba(255,253,248,.7); border:1px solid rgba(176,141,87,.55);}
+  .story-box::before{content:""; position:absolute; inset:6px; border:1px solid rgba(176,141,87,.28); pointer-events:none;}
+  .corner{position:absolute; width:26px; height:26px; color:var(--gold);}
+  .corner.tl{top:-1px; left:-1px;} .corner.tr{top:-1px; right:-1px; transform:scaleX(-1);}
+  .corner.bl{bottom:-1px; left:-1px; transform:scaleY(-1);} .corner.br{bottom:-1px; right:-1px; transform:scale(-1,-1);}
+  .dropcap::first-letter{float:left; font-family:"Cormorant Garamond"; font-size:64px; line-height:.82; padding:6px 10px 0 0; color:var(--terracotta); font-weight:500;}
+  .milestones{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .milestone{text-align:center; padding:14px 6px; border-radius:14px; background:var(--ivory);}
+  .milestone .yr{font-family:"Cormorant Garamond"; font-size:22px; color:var(--sea); font-style:italic;}
+  .milestone .tx{font:500 8.5px/1.5 "Montserrat"; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px;}
+
+  /* Venue */
+  .venue-card{border-radius:24px; overflow:hidden; background:#fffdf8; box-shadow:0 26px 50px -30px rgba(59,47,37,.5); border:1px solid rgba(176,141,87,.25);}
+  .venue-art{position:relative; height:200px;}
+  .venue-badge{position:absolute; left:16px; bottom:14px; padding:7px 12px; border-radius:999px; background:rgba(251,246,236,.9); font:500 9px/1 "Montserrat"; letter-spacing:.24em; text-transform:uppercase; color:var(--deep);}
+  .info-row{display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-top:1px dashed rgba(176,141,87,.4);}
+  .info-ic{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--ivory); color:var(--olive);}
+  .info-ic svg{width:16px; height:16px;}
+  .info-k{font:500 9px/1 "Montserrat"; letter-spacing:.24em; text-transform:uppercase; color:var(--gold);}
+  .info-v{font-family:"Cormorant Garamond"; font-size:18px; color:var(--ink); margin-top:5px; line-height:1.25;}
+
+  /* Timeline */
+  .timeline{position:relative; padding-left:4px;}
+  .timeline::before{content:""; position:absolute; left:27px; top:12px; bottom:12px; width:1px;
+    background:repeating-linear-gradient(to bottom, var(--gold) 0 4px, transparent 4px 9px);}
+  .t-item{position:relative; display:flex; gap:18px; padding:12px 0;}
+  .t-dot{position:relative; z-index:1; flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+    background:var(--cream); border:1px solid var(--gold); color:var(--terracotta); transition:all .5s var(--ease);}
+  .t-dot svg{width:19px; height:19px;}
+  .t-item.in .t-dot{background:#fffdf8; box-shadow:0 0 0 5px rgba(217,191,140,.22);}
+  .t-time{font:600 10px/1 "Montserrat"; letter-spacing:.24em; color:var(--sea); text-transform:uppercase;}
+  .t-title{font-family:"Cormorant Garamond"; font-size:24px; color:var(--deep); line-height:1.1; margin:6px 0 4px; font-weight:500;}
+  .t-desc{font-size:12.5px; line-height:1.7; color:var(--ink-soft);}
+
+  /* RSVP sheet */
+  .sheet{position:absolute; inset:0; z-index:90; pointer-events:none;}
+  .sheet-backdrop{position:absolute; inset:0; background:rgba(31,40,48,.45); opacity:0; transition:opacity .45s var(--ease);}
+  .sheet-panel{position:absolute; left:0; right:0; bottom:0; max-height:88%; overflow-y:auto; scrollbar-width:none;
+    background:var(--cream); border-radius:28px 28px 0 0; padding:14px 24px calc(28px + env(safe-area-inset-bottom,0px));
+    transform:translateY(105%); transition:transform .55s var(--ease); box-shadow:0 -20px 50px -20px rgba(31,40,48,.4);}
+  .sheet.open{pointer-events:auto;}
+  .sheet.open .sheet-backdrop{opacity:1;}
+  .sheet.open .sheet-panel{transform:none;}
+  .handle{width:40px; height:4px; border-radius:4px; background:rgba(110,94,78,.3); margin:0 auto 14px;}
+  .field-lbl{display:block; font:500 9.5px/1 "Montserrat"; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-bottom:9px;}
+  .field{width:100%; background:#fffdf8; border:1px solid rgba(176,141,87,.45); border-radius:14px; padding:13px 14px; font:400 14px "Montserrat"; color:var(--ink); outline:none; transition:border-color .25s, box-shadow .25s;}
+  .field:focus{border-color:var(--sea); box-shadow:0 0 0 4px rgba(62,110,142,.12);}
+  .field.err{border-color:var(--terracotta); box-shadow:0 0 0 4px rgba(194,100,63,.12);}
+  .choice{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .choice label{cursor:pointer;}
+  .choice input{position:absolute; opacity:0; pointer-events:none;}
+  .choice span{display:block; text-align:center; padding:14px 8px; border-radius:14px; border:1px solid rgba(176,141,87,.45); background:#fffdf8;
+    font-family:"Cormorant Garamond"; font-size:17px; color:var(--ink); transition:all .25s var(--ease);}
+  .choice input:checked + span{background:var(--deep); color:var(--cream); border-color:var(--deep);}
+  .choice input:focus-visible + span{outline:2px solid var(--sea); outline-offset:2px;}
+  .stepper{display:flex; align-items:center; justify-content:space-between; background:#fffdf8; border:1px solid rgba(176,141,87,.45); border-radius:14px; padding:6px;}
+  .stepper button{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:var(--ivory); color:var(--deep);}
+  .stepper button svg{width:16px; height:16px;}
+  .reveal-grid{display:grid; grid-template-rows:1fr; transition:grid-template-rows .4s var(--ease), opacity .4s;}
+  .reveal-grid.hide{grid-template-rows:0fr; opacity:0;}
+  .reveal-grid > div{overflow:hidden;}
+  .check-wrap{width:76px; height:76px; border-radius:50%; margin:6px auto 0; display:grid; place-items:center; background:var(--olive); color:var(--cream); animation:pop .6s var(--ease);}
+  @keyframes pop{0%{transform:scale(.4); opacity:0}100%{transform:none; opacity:1}}
+  .check-wrap svg{width:34px; height:34px;}
+
+  .toast{position:absolute; left:50%; bottom:28px; z-index:95; transform:translate(-50%,30px); opacity:0; pointer-events:none;
+    background:var(--deep); color:var(--cream); padding:12px 18px; border-radius:999px; font:500 11px/1 "Montserrat"; letter-spacing:.06em; white-space:nowrap;
+    box-shadow:0 14px 30px -12px rgba(31,63,91,.7); transition:all .45s var(--ease); display:flex; gap:8px; align-items:center;}
+  .toast svg{width:14px; height:14px; color:var(--gold-light);}
+  .toast.on{opacity:1; transform:translate(-50%,0);}
+
+  button{cursor:pointer;}
+  :focus-visible{outline:2px solid var(--sea); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.15s !important;}
+    #scroller{scroll-behavior:auto;}
+  }
+</style>
+</head>
+
+<body>
+<!-- ================= Shared SVG: watercolor coast, olive branch ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="0.5"/>
+    </filter>
+    <filter id="wcSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="1.6"/>
+    </filter>
+    <filter id="blurBig"><feGaussianBlur stdDeviation="14"/></filter>
+
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EC"/><stop offset=".45" stop-color="#EEF1EC"/><stop offset="1" stop-color="#D5E4EB"/>
+    </linearGradient>
+    <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C6D6"/><stop offset=".35" stop-color="#6E9BB6"/><stop offset="1" stop-color="#2F5A78"/>
+    </linearGradient>
+    <linearGradient id="gCliffL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E4B08A"/><stop offset="1" stop-color="#B9673F"/>
+    </linearGradient>
+    <linearGradient id="gCliffR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DDA47E"/><stop offset="1" stop-color="#A9583A"/>
+    </linearGradient>
+    <linearGradient id="gFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EC" stop-opacity="0"/><stop offset="1" stop-color="#FBF6EC" stop-opacity=".9"/>
+    </linearGradient>
+
+    <symbol id="coast" viewBox="0 0 400 600">
+      <rect width="400" height="600" fill="url(#gSky)"/>
+      <circle cx="285" cy="150" r="70" fill="#F3D3A0" opacity=".55" filter="url(#blurBig)"/>
+      <circle cx="285" cy="158" r="26" fill="#F6DDB0" opacity=".7" filter="url(#wcSoft)"/>
+      <!-- soft clouds -->
+      <ellipse cx="90" cy="110" rx="70" ry="12" fill="#fff" opacity=".7" filter="url(#wcSoft)"/>
+      <ellipse cx="320" cy="80" rx="55" ry="9" fill="#fff" opacity=".6" filter="url(#wcSoft)"/>
+      <!-- distant headlands -->
+      <path d="M120 262 C170 236 210 240 250 232 C290 224 320 238 360 236 C380 235 392 240 400 240 L400 290 L120 290Z" fill="#9FB5C2" opacity=".55" filter="url(#wcSoft)"/>
+      <path d="M170 270 C210 256 250 258 290 252 C330 248 370 258 400 256 L400 292 L170 292Z" fill="#8AA6B6" opacity=".45" filter="url(#wc)"/>
+      <!-- sea -->
+      <path d="M0 278 C100 272 300 270 400 274 L400 600 L0 600Z" fill="url(#gSea)" filter="url(#wc)"/>
+      <g stroke="#fff" stroke-linecap="round" fill="none" opacity=".55" filter="url(#wc)">
+        <path d="M170 300 q12 -4 24 0" stroke-width="1.4"/><path d="M230 318 q14 -4 28 0" stroke-width="1.4"/>
+        <path d="M190 350 q16 -5 32 0" stroke-width="1.6"/><path d="M250 380 q18 -5 36 0" stroke-width="1.6"/>
+        <path d="M175 420 q20 -6 40 0" stroke-width="1.8"/><path d="M240 460 q22 -6 44 0" stroke-width="1.8"/>
+        <path d="M200 510 q24 -6 48 0" stroke-width="2"/>
+      </g>
+      <!-- sun glitter -->
+      <g fill="#FFF6E0" opacity=".7"><rect x="270" y="290" width="22" height="1.6" rx="1"/><rect x="262" y="302" width="34" height="1.6" rx="1"/><rect x="276" y="316" width="18" height="1.6" rx="1"/></g>
+      <!-- sailboat -->
+      <g filter="url(#wc)">
+        <path d="M206 372 L238 372 L232 380 L212 380Z" fill="#7B4A33"/>
+        <path d="M221 334 L221 370 L240 370Z" fill="#FBF6EC"/>
+        <path d="M219 340 L219 370 L204 370Z" fill="#F1E3CC"/>
+      </g>
+      <!-- left cliff + town -->
+      <path d="M0 196 C30 192 62 206 88 228 C112 250 122 286 140 320 C156 352 150 392 168 432 C180 460 174 520 160 600 L0 600Z" fill="url(#gCliffL)" filter="url(#wc)"/>
+      <path d="M0 330 C40 340 80 360 110 400 C130 430 140 480 135 600 L0 600Z" fill="#A9583A" opacity=".35" filter="url(#wcSoft)"/>
+      <g id="town" filter="url(#wc)"></g>
+      <g fill="#7E8A55" filter="url(#wcSoft)" opacity=".9">
+        <circle cx="96" cy="262" r="10"/><circle cx="118" cy="300" r="9"/><circle cx="20" cy="320" r="14"/><circle cx="60" cy="330" r="11"/>
+        <circle cx="130" cy="340" r="10"/><circle cx="100" cy="350" r="12"/><circle cx="40" cy="360" r="12"/>
+      </g>
+      <g fill="#A3AC7B" filter="url(#wcSoft)" opacity=".8"><circle cx="78" cy="320" r="8"/><circle cx="12" cy="300" r="8"/><circle cx="140" cy="372" r="8"/></g>
+      <!-- bougainvillea dots -->
+      <g fill="#C9577A" opacity=".75" filter="url(#wcSoft)"><circle cx="50" cy="232" r="4"/><circle cx="86" cy="270" r="3.5"/><circle cx="28" cy="270" r="4"/><circle cx="108" cy="318" r="3.5"/></g>
+      <!-- right cliff + La Torre -->
+      <path d="M400 300 C372 304 348 318 334 344 C318 372 302 402 298 442 C294 482 302 540 312 600 L400 600Z" fill="url(#gCliffR)" filter="url(#wc)"/>
+      <g fill="#5F6B3E" filter="url(#wc)">
+        <ellipse cx="322" cy="318" rx="4.5" ry="20"/><ellipse cx="332" cy="322" rx="4" ry="16"/><ellipse cx="392" cy="300" rx="4.5" ry="19"/>
+      </g>
+      <g filter="url(#wc)">
+        <rect x="346" y="250" width="30" height="64" fill="#EFD3AE"/>
+        <rect x="346" y="250" width="30" height="64" fill="#C98F68" opacity=".25" transform="translate(18 0) scale(.4 1)" />
+        <path d="M343 244 h36 v8 h-36z" fill="#E5BF97"/>
+        <path d="M343 238 h6 v6 h-6z M354 238 h6 v6 h-6z M365 238 h6 v6 h-6z M373 238 h6 v6 h-6z" fill="#E5BF97"/>
+        <rect x="357" y="266" width="7" height="11" rx="3.5" fill="#5D7C94"/>
+        <rect x="357" y="290" width="7" height="10" rx="3.5" fill="#5D7C94"/>
+        <rect x="330" y="296" width="20" height="20" fill="#F6E7CB"/><path d="M328 296 l12 -8 l12 8z" fill="#C2643F"/>
+      </g>
+      <g fill="#7E8A55" filter="url(#wcSoft)"><circle cx="372" cy="320" r="10"/><circle cx="350" cy="330" r="9"/><circle cx="390" cy="340" r="12"/></g>
+      <rect y="470" width="400" height="130" fill="url(#gFade)"/>
+    </symbol>
+
+    <symbol id="olive" viewBox="0 0 120 40">
+      <path d="M4 22 C34 20 70 22 116 18" stroke="#6F7A4A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <g fill="#6F7A4A">
+        <ellipse cx="20" cy="15" rx="9" ry="3" transform="rotate(-28 20 15)"/>
+        <ellipse cx="40" cy="15" rx="9" ry="3" transform="rotate(-24 40 15)"/>
+        <ellipse cx="62" cy="14" rx="9" ry="3" transform="rotate(-22 62 14)"/>
+        <ellipse cx="84" cy="13" rx="9" ry="3" transform="rotate(-20 84 13)"/>
+      </g>
+      <g fill="#A3AC7B">
+        <ellipse cx="30" cy="28" rx="9" ry="3" transform="rotate(26 30 28)"/>
+        <ellipse cx="52" cy="28" rx="9" ry="3" transform="rotate(24 52 28)"/>
+        <ellipse cx="74" cy="27" rx="9" ry="3" transform="rotate(22 74 27)"/>
+        <ellipse cx="98" cy="24" rx="8" ry="3" transform="rotate(20 98 24)"/>
+      </g>
+      <ellipse cx="68" cy="24" rx="3" ry="3.8" fill="#3F4A2A"/><ellipse cx="104" cy="13" rx="2.8" ry="3.6" fill="#3F4A2A"/>
+    </symbol>
+
+    <symbol id="corner" viewBox="0 0 26 26">
+      <path d="M1 25 V6 Q1 1 6 1 H25" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M5 25 V9 Q5 5 9 5 H25" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/>
+      <circle cx="9.5" cy="9.5" r="1.8" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="phone">
+    <div class="island"></div>
+    <div class="screen" id="screen">
+      <div class="statusbar"><span>9:41</span><span class="flex items-center gap-1.5">
+        <svg width="17" height="11" viewBox="0 0 17 11"><g fill="#3B2F25"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></g></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#3B2F25" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#3B2F25"/><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="#3B2F25" opacity=".45"/></svg>
+      </span></div>
+
+      <!-- ================= INTRO / ENVELOPE ================= -->
+      <section class="intro" id="intro" aria-label="Invitation envelope">
+        <div class="scene-wrap" aria-hidden="true"><svg class="scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice"><use href="#coast" width="400" height="600"/></svg></div>
+        <div class="veil"></div>
+        <div class="intro-content">
+          <p class="kicker">You are cordially invited</p>
+          <h1 class="font-script text-[44px] leading-none text-deep mt-3 kicker" style="letter-spacing:0;text-transform:none;color:#1F3F5B;font:400 46px/1 'Pinyon Script'">Diana &amp; Richard</h1>
+
+          <div class="env-float">
+            <div class="envelope" id="envelope" role="button" tabindex="-1" aria-label="Open the envelope">
+              <div class="env-back"></div>
+              <div class="env-card">
+                <p style="font:500 8px/1 Montserrat;letter-spacing:.32em;color:#B08D57;text-transform:uppercase">The wedding of</p>
+                <p style="font:400 30px/1.1 'Pinyon Script';color:#1F3F5B;margin-top:8px">Diana &amp; Richard</p>
+                <svg class="olive mt-2" style="width:48px;height:16px"><use href="#olive"/></svg>
+                <p style="font:500 13px/1 'Cormorant Garamond';letter-spacing:.3em;color:#C2643F;margin-top:8px">27 · 07 · 2029</p>
+              </div>
+              <div class="pocket"><i class="pl"></i><i class="pr"></i><i class="pb"></i></div>
+              <div class="flap"></div>
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <div class="tails"><span></span><span></span></div>
+              <div class="seal" aria-hidden="true">
+                <svg viewBox="0 0 44 44">
+                  <g fill="none" stroke="rgba(70,18,8,.55)" stroke-width="1.1" transform="translate(.6 .8)">
+                    <path d="M22 9 c3 4 3 7 0 10 c-3 -3 -3 -6 0 -10z"/><path d="M22 35 c3 -4 3 -7 0 -10 c-3 3 -3 6 0 10z"/>
+                    <path d="M9 22 c4 -3 7 -3 10 0 c-3 3 -6 3 -10 0z"/><path d="M35 22 c-4 -3 -7 -3 -10 0 c3 3 6 3 10 0z"/>
+                    <circle cx="22" cy="22" r="2.6"/>
+                  </g>
+                  <g fill="none" stroke="rgba(255,215,190,.6)" stroke-width="1.1">
+                    <path d="M22 9 c3 4 3 7 0 10 c-3 -3 -3 -6 0 -10z"/><path d="M22 35 c3 -4 3 -7 0 -10 c-3 3 -3 6 0 10z"/>
+                    <path d="M9 22 c4 -3 7 -3 10 0 c-3 3 -6 3 -10 0z"/><path d="M35 22 c-4 -3 -7 -3 -10 0 c3 3 6 3 10 0z"/>
+                    <circle cx="22" cy="22" r="2.6"/>
+                    <path d="M13 13 l3 3 M31 13 l-3 3 M13 31 l3 -3 M31 31 l-3 -3" stroke-linecap="round" opacity=".7"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="tap flex flex-col items-center gap-4">
+            <button class="open-btn pulse-ring" id="openBtn"><i data-lucide="mail-open"></i>Open Invitation</button>
+            <p style="font:italic 400 15px/1 'Cormorant Garamond';color:#6E5E4E">Friday, July 27th · La Torre</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MAIN INVITATION ================= -->
+      <div class="main" id="main" aria-hidden="true">
+        <header class="topbar" id="topbar">
+          <div class="flex items-center justify-between">
+            <button data-go="top" class="font-script text-[24px] leading-none text-deep px-1" aria-label="Back to top">D&amp;R</button>
+            <nav class="flex items-center gap-0.5" aria-label="Sections">
+              <button class="nav-pill" data-go="story">Story</button>
+              <button class="nav-pill" data-go="venue">Venue</button>
+              <button class="nav-pill" data-go="day">The Day</button>
+              <button class="nav-pill" data-go="rsvp">RSVP</button>
+            </nav>
+          </div>
+        </header>
+
+        <div id="scroller">
+          <!-- Hero -->
+          <section id="top" class="relative px-7 pb-12 text-center" style="padding-top:calc(var(--safe-top) + 34px)">
+            <p class="kicker rise" style="--i:0">Together with their families</p>
+
+            <div class="relative mx-auto mt-6 rise" style="--i:1; width:84%">
+              <div class="arch">
+                <svg class="fill-svg" viewBox="20 120 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast" width="400" height="600"/></svg>
+              </div>
+              <div class="arch-frame"></div>
+            </div>
+
+            <h2 class="rise mt-9" style="--i:2; font:400 64px/0.95 'Pinyon Script'; color:#1F3F5B">Diana</h2>
+            <p class="rise" style="--i:2; font:italic 400 26px/1 'Cormorant Garamond'; color:#C2643F; margin:6px 0">&amp;</p>
+            <h2 class="rise" style="--i:3; font:400 64px/0.95 'Pinyon Script'; color:#1F3F5B">Richard</h2>
+
+            <p class="body-copy rise mt-6 mx-auto max-w-[280px]" style="--i:4; font-family:'Cormorant Garamond'; font-size:19px; line-height:1.45; color:#6E5E4E; font-style:italic">
+              request the pleasure of your company as they celebrate their marriage by the sea
+            </p>
+
+            <div class="date-row rise mt-8 mx-auto max-w-[300px]" style="--i:5">
+              <span class="side">Friday</span>
+              <span class="big">27</span>
+              <span class="side">July</span>
+            </div>
+            <p class="rise mt-3" style="--i:5; font:500 11px/1 Montserrat; letter-spacing:.42em; color:#3B2F25">2029 · FIVE O'CLOCK</p>
+
+            <div class="rise mt-7 flex items-start justify-center gap-2.5 text-left mx-auto max-w-[290px]" style="--i:6">
+              <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-none text-terracotta"></i>
+              <p style="font-family:'Cormorant Garamond';font-size:18px;line-height:1.35;color:#3B2F25">La Torre, San Rovydale<br><span style="color:#6E5E4E;font-style:italic">Mallorca · Amalfi Coast</span></p>
+            </div>
+
+            <div class="rise mt-8" style="--i:7">
+              <button class="btn-primary" data-rsvp><i data-lucide="mail"></i>RSVP</button>
+              <p class="mt-3" style="font:400 11px/1 Montserrat;letter-spacing:.08em;color:#6E5E4E">Kindly reply by June 1st, 2029</p>
+            </div>
+
+            <button data-go="countdown" class="rise mt-9 mx-auto flex flex-col items-center gap-1 text-gold" style="--i:8" aria-label="Scroll down">
+              <span style="font:500 9px/1 Montserrat;letter-spacing:.3em">SCROLL</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+            </button>
+          </section>
+
+          <!-- Countdown -->
+          <section id="countdown" class="px-6 pb-16">
+            <div class="reveal text-center mb-5">
+              <div class="divider"><svg class="olive"><use href="#olive"/></svg></div>
+              <p class="kicker mt-4">Counting down to forever</p>
+            </div>
+            <div class="countdown reveal" role="timer" aria-live="off">
+              <div class="cd-grid text-center">
+                <div><span class="cd-num" id="cd-d">000</span><div class="cd-lbl">Days</div></div>
+                <span class="cd-sep">:</span>
+                <div><span class="cd-num" id="cd-h">00</span><div class="cd-lbl">Hours</div></div>
+                <span class="cd-sep">:</span>
+                <div><span class="cd-num" id="cd-m">00</span><div class="cd-lbl">Minutes</div></div>
+                <span class="cd-sep">:</span>
+                <div><span class="cd-num" id="cd-s">00</span><div class="cd-lbl">Seconds</div></div>
+              </div>
+              <p class="text-center mt-5" style="font:italic 400 15px/1 'Cormorant Garamond';color:#EDE3CF">until we say “sì” — 27 July 2029, 5:00 pm</p>
+            </div>
+          </section>
+
+          <!-- Our Story -->
+          <section id="story" class="px-6 pb-16">
+            <div class="text-center reveal">
+              <p class="kicker">Capitolo uno</p>
+              <h3 class="h-sec mt-3">Our <em>Story</em></h3>
+            </div>
+            <div class="story-box reveal mt-7">
+              <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+              <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
+              <p class="body-copy dropcap">It began on a crowded ferry from Amalfi to Positano in the summer of 2021. Diana had claimed the last seat by the railing; Richard, juggling two espressos and a battered guidebook, asked if he might share the view. He spilled one coffee, she laughed, and by the time the pastel houses rose from the sea, they had planned dinner.</p>
+              <p class="body-copy mt-4">What followed were long letters and short flights — Sunday markets in Palma, lemon granita in Sorrento, and slow evenings learning each other’s favourite songs.</p>
+              <p class="body-copy mt-4">On a terrace in Ravello, beneath a sky turning gold, Richard asked the question he had rehearsed for months. Diana said <em style="font-family:'Cormorant Garamond';font-size:16px;color:#C2643F">yes</em> before he could finish. Now they’d love for you to be there as the next chapter begins.</p>
+
+              <div class="milestones mt-7">
+                <div class="milestone"><div class="yr">2021</div><div class="tx">Met in<br>Positano</div></div>
+                <div class="milestone"><div class="yr">2023</div><div class="tx">First home<br>in Palma</div></div>
+                <div class="milestone"><div class="yr">2028</div><div class="tx">Engaged in<br>Ravello</div></div>
+              </div>
+              <p class="text-center mt-6" style="font:400 26px/1 'Pinyon Script';color:#1F3F5B">D &amp; R</p>
+            </div>
+          </section>
+
+          <!-- The Celebration -->
+          <section id="venue" class="px-6 pb-16">
+            <div class="text-center reveal">
+              <p class="kicker">Where we gather</p>
+              <h3 class="h-sec mt-3">The <em>Celebration</em></h3>
+            </div>
+            <article class="venue-card reveal mt-7">
+              <div class="venue-art">
+                <svg class="fill-svg" viewBox="180 200 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast" width="400" height="600"/></svg>
+                <span class="venue-badge">Ceremony &amp; Reception</span>
+              </div>
+              <div class="px-6 pt-6 pb-6">
+                <h4 style="font:500 34px/1 'Cormorant Garamond';color:#1F3F5B">La Torre</h4>
+                <p style="font:italic 400 16px/1.3 'Cormorant Garamond';color:#C2643F;margin-top:4px">A 16th-century watchtower above the sea</p>
+                <p class="body-copy mt-4">Perched on the cliffs of San Rovydale, La Torre opens onto terraced gardens of olive trees, bougainvillea and wild rosemary. We’ll exchange vows on the lemon-grove terrace as the sun dips toward the water, then dine beneath lantern light with nothing but ocean on the horizon.</p>
+
+                <div class="mt-5">
+                  <div class="info-row"><span class="info-ic"><i data-lucide="map-pin"></i></span><div><div class="info-k">Address</div><div class="info-v">Camí de sa Torre 12, San Rovydale</div></div></div>
+                  <div class="info-row"><span class="info-ic"><i data-lucide="shirt"></i></span><div><div class="info-k">Dress code</div><div class="info-v">Riviera formal — linen welcome, heels beware the cobbles</div></div></div>
+                  <div class="info-row"><span class="info-ic"><i data-lucide="bus"></i></span><div><div class="info-k">Getting there</div><div class="info-v">Shuttle from Hotel Mirador at 4:00 pm</div></div></div>
+                </div>
+
+                <button class="btn-ghost w-full mt-5" id="mapBtn"><i data-lucide="map"></i>View on Map</button>
+              </div>
+            </article>
+          </section>
+
+          <!-- The Day -->
+          <section id="day" class="px-6 pb-16">
+            <div class="text-center reveal">
+              <p class="kicker">Friday, 27 July</p>
+              <h3 class="h-sec mt-3">The <em>Day</em></h3>
+            </div>
+            <ol class="timeline mt-8">
+              <li class="t-item reveal"><span class="t-dot"><i data-lucide="wine"></i></span><div class="pt-1"><div class="t-time">4:30 pm</div><div class="t-title">Welcome Drinks</div><p class="t-desc">Limoncello spritz and Mallorcan almonds in the stone courtyard.</p></div></li>
+              <li class="t-item reveal"><span class="t-dot"><i data-lucide="heart"></i></span><div class="pt-1"><div class="t-time">5:00 pm</div><div class="t-title">Ceremony</div><p class="t-desc">Vows on the lemon-grove terrace, facing the open sea.</p></div></li>
+              <li class="t-item reveal"><span class="t-dot"><i data-lucide="martini"></i></span><div class="pt-1"><div class="t-time">6:00 pm</div><div class="t-title">Cocktail Hour</div><p class="t-desc">Canapés, live guitar and golden-hour portraits in the gardens.</p></div></li>
+              <li class="t-item reveal"><span class="t-dot"><i data-lucide="utensils-crossed"></i></span><div class="pt-1"><div class="t-time">7:30 pm</div><div class="t-title">Dinner &amp; Toasts</div><p class="t-desc">A long-table Mediterranean feast beneath strings of lanterns.</p></div></li>
+              <li class="t-item reveal"><span class="t-dot"><i data-lucide="music"></i></span><div class="pt-1"><div class="t-time">10:00 pm</div><div class="t-title">First Dance</div><p class="t-desc">Then the dance floor is yours until the stars fade.</p></div></li>
+            </ol>
+          </section>
+
+          <!-- RSVP CTA + footer -->
+          <section id="rsvp" class="px-6 pb-14">
+            <div class="reveal relative overflow-hidden rounded-[26px] text-center px-6 py-10" style="background:linear-gradient(170deg,#F5EDDD,#EFE4CF); border:1px solid rgba(176,141,87,.35)">
+              <svg class="olive mx-auto" style="width:80px;height:26px"><use href="#olive"/></svg>
+              <h3 class="h-sec mt-4">Will you <em>join us?</em></h3>
+              <p class="body-copy mt-3 max-w-[260px] mx-auto">Your presence would mean the world. Please let us know by June 1st, 2029.</p>
+              <button class="btn-primary mt-6" data-rsvp><i data-lucide="mail"></i>Reply now</button>
+            </div>
+
+            <footer class="text-center mt-12 reveal">
+              <p style="font:italic 400 17px/1 'Cormorant Garamond';color:#6E5E4E">Con amore,</p>
+              <p style="font:400 46px/1.1 'Pinyon Script';color:#1F3F5B;margin-top:6px">Diana &amp; Richard</p>
+              <div class="divider mt-4"><svg class="olive"><use href="#olive"/></svg></div>
+              <p class="mt-4" style="font:500 9.5px/1 Montserrat;letter-spacing:.3em;color:#B08D57">#DIANAANDRICHARD2029</p>
+            </footer>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= RSVP SHEET ================= -->
+      <div class="sheet" id="sheet" aria-hidden="true">
+        <div class="sheet-backdrop" data-close></div>
+        <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+          <div class="handle"></div>
+          <button class="absolute right-5 top-5 w-9 h-9 rounded-full grid place-items-center bg-ivory text-ink" data-close aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+
+          <form id="rsvpForm" novalidate>
+            <p class="kicker text-center">Répondez s’il vous plaît</p>
+            <h3 id="rsvpTitle" class="text-center mt-2" style="font:500 32px/1 'Cormorant Garamond';color:#1F3F5B">Kindly <em style="color:#C2643F">reply</em></h3>
+
+            <div class="mt-6">
+              <label class="field-lbl" for="fName">Full name</label>
+              <input class="field" id="fName" name="name" autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="mt-5">
+              <span class="field-lbl">Will you attend?</span>
+              <div class="choice">
+                <label><input type="radio" name="attend" value="yes" checked /><span>Joyfully accepts</span></label>
+                <label><input type="radio" name="attend" value="no" /><span>Regretfully declines</span></label>
+              </div>
+            </div>
+            <div class="reveal-grid mt-5" id="guestWrap"><div>
+              <span class="field-lbl">Guests (including you)</span>
+              <div class="stepper">
+                <button type="button" id="gMinus" aria-label="Fewer guests"><i data-lucide="minus"></i></button>
+                <span id="gCount" style="font:500 22px/1 'Cormorant Garamond'">1</span>
+                <button type="button" id="gPlus" aria-label="More guests"><i data-lucide="plus"></i></button>
+              </div>
+            </div></div>
+            <div class="mt-5">
+              <label class="field-lbl" for="fNote">A note for the couple <span style="color:#6E5E4E;letter-spacing:.1em;text-transform:none">(optional)</span></label>
+              <textarea class="field" id="fNote" rows="3" placeholder="Dietary needs, song requests, warm wishes…" style="resize:none"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full mt-6"><i data-lucide="send"></i>Send RSVP</button>
+          </form>
+
+          <div id="rsvpDone" class="text-center py-6" hidden>
+            <div class="check-wrap"><i data-lucide="check"></i></div>
+            <h3 class="mt-5" style="font:500 32px/1.1 'Cormorant Garamond';color:#1F3F5B">Grazie, <em id="doneName" style="color:#C2643F"></em></h3>
+            <p class="body-copy mt-3 max-w-[270px] mx-auto" id="doneMsg"></p>
+            <button class="btn-ghost mt-7" data-close>Back to invitation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status"><i data-lucide="sparkles"></i><span>Map link coming soon</span></div>
+    </div>
+  </div>
+  <p class="desk-caption" style="font:500 10px/1 Montserrat;letter-spacing:.3em;color:#9a8a76;text-transform:uppercase">Best experienced on your phone</p>
+</div>
+
+<script>
+  /* ---- build the cliffside town inside the watercolor symbol ---- */
+  (function(){
+    const g = document.getElementById('town'), NS = 'http://www.w3.org/2000/svg';
+    const houses = [[2,178,24,30,'#F6E7CB'],[26,186,18,26,'#E9B08A'],[44,196,22,26,'#F2D49C'],[64,210,18,24,'#F6E7CB'],
+      [6,212,20,24,'#DB8360'],[30,216,24,26,'#FBF3E4'],[56,234,22,24,'#E9B08A'],[80,240,18,26,'#F2D49C'],
+      [10,244,22,26,'#F2D49C'],[36,250,18,24,'#DB8360'],[60,264,24,24,'#FBF3E4'],[90,272,18,24,'#F6E7CB'],
+      [14,276,24,24,'#E9B08A'],[44,284,20,26,'#F6E7CB'],[70,296,22,24,'#F2D49C'],[100,304,18,22,'#DB8360']];
+    const el = (t,a)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); g.appendChild(e); return e;};
+    houses.forEach(([x,y,w,h,c])=>{
+      el('rect',{x,y,width:w,height:h,fill:c});
+      el('rect',{x:x+w*.62,y,width:w*.38,height:h,fill:'#8a4a2c',opacity:.12});
+      for(let i=0;i<2;i++) el('rect',{x:x+4+i*(w-11),y:y+6,width:3,height:4.5,rx:1,fill:'#5D7C94',opacity:.85});
+      if (h>24) el('rect',{x:x+w/2-1.5,y:y+h-9,width:3,height:6,fill:'#5D7C94',opacity:.7});
+    });
+    // church with dome
+    el('rect',{x:46,y:168,width:18,height:30,fill:'#FBF3E4'});
+    el('path',{d:'M44 170 Q55 150 66 170 Z',fill:'#7FA7B4'});
+    el('rect',{x:54.2,y:146,width:1.6,height:8,fill:'#B08D57'});
+    el('rect',{x:51.5,y:148.5,width:7,height:1.4,fill:'#B08D57'});
+    el('rect',{x:70,y:160,width:10,height:40,fill:'#F2D49C'});
+    el('path',{d:'M69 160 l6 -8 l6 8z',fill:'#C2643F'});
+  })();
+
+  lucide.createIcons();
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const intro = $('#intro'), main = $('#main'), scroller = $('#scroller');
+
+  /* ---- envelope sequence ---- */
+  let opened = false;
+  function openInvite(){
+    if (opened) return; opened = true;
+    const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = fast ? [0,50,100,200,500] : [0,650,1350,2550,3600];
+    setTimeout(()=>intro.classList.add('s1'), t[0]);
+    setTimeout(()=>intro.classList.add('s2'), t[1]);
+    setTimeout(()=>intro.classList.add('s3'), t[2]);
+    setTimeout(()=>{ intro.classList.add('s4'); main.classList.add('show'); main.removeAttribute('aria-hidden'); }, t[3]);
+    setTimeout(()=>{ intro.style.display='none'; }, t[4]);
+  }
+  $('#openBtn').addEventListener('click', openInvite);
+  $('#envelope').addEventListener('click', openInvite);
+
+  /* ---- countdown ---- */
+  const target = new Date('2029-07-27T17:00:00+02:00').getTime();
+  const cd = {d:$('#cd-d'), h:$('#cd-h'), m:$('#cd-m'), s:$('#cd-s')};
+  const setNum = (el,v)=>{ if (el.textContent!==v){ el.textContent=v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+  function tick(){
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff/864e5); diff -= d*864e5;
+    const h = Math.floor(diff/36e5);  diff -= h*36e5;
+    const m = Math.floor(diff/6e4);   diff -= m*6e4;
+    const s = Math.floor(diff/1e3);
+    setNum(cd.d, String(d).padStart(2,'0')); setNum(cd.h, String(h).padStart(2,'0'));
+    setNum(cd.m, String(m).padStart(2,'0')); setNum(cd.s, String(s).padStart(2,'0'));
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- scroll reveals, topbar, active nav ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),
+    {root: scroller, threshold: .15, rootMargin: '0px 0px -8% 0px'});
+  $$('.reveal').forEach(el => io.observe(el));
+
+  const topbar = $('#topbar');
+  scroller.addEventListener('scroll', () => topbar.classList.toggle('on', scroller.scrollTop > 520), {passive:true});
+
+  const pills = $$('.nav-pill');
+  const navIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) pills.forEach(p => p.classList.toggle('active', p.dataset.go === e.target.id));
+  }), {root: scroller, rootMargin: '-45% 0px -50% 0px'});
+  ['story','venue','day','rsvp'].forEach(id => navIO.observe(document.getElementById(id)));
+
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => {
+    const sec = document.getElementById(b.dataset.go);
+    scroller.scrollTo({top: b.dataset.go==='top' ? 0 : sec.offsetTop - 70, behavior:'smooth'});
+  }));
+
+  /* ---- toast ---- */
+  const toast = $('#toast'); let toastT;
+  $('#mapBtn').addEventListener('click', () => { toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>toast.classList.remove('on'), 2200); });
+
+  /* ---- RSVP sheet ---- */
+  const sheet = $('#sheet'), form = $('#rsvpForm'), done = $('#rsvpDone'), nameF = $('#fName');
+  let guests = 1;
+  function openSheet(){ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); setTimeout(()=>nameF.focus({preventScroll:true}), 450); }
+  function closeSheet(){
+    sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+    setTimeout(()=>{ if(!done.hidden){ done.hidden = true; form.hidden = false; form.reset(); guests = 1; $('#gCount').textContent = 1; $('#guestWrap').classList.remove('hide'); } }, 550);
+  }
+  $$('[data-rsvp]').forEach(b => b.addEventListener('click', openSheet));
+  sheet.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key==='Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+  form.addEventListener('change', e => { if (e.target.name==='attend') $('#guestWrap').classList.toggle('hide', e.target.value==='no'); });
+  $('#gMinus').addEventListener('click', () => { guests = Math.max(1, guests-1); $('#gCount').textContent = guests; });
+  $('#gPlus').addEventListener('click', () => { guests = Math.min(4, guests+1); $('#gCount').textContent = guests; });
+  nameF.addEventListener('input', () => nameF.classList.remove('err'));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = nameF.value.trim();
+    if (!name){ nameF.classList.add('err'); nameF.focus(); return; }
+    const yes = form.attend.value === 'yes';
+    $('#doneName').textContent = name.split(' ')[0] + '!';
+    $('#doneMsg').textContent = yes
+      ? `We can’t wait to celebrate with you${guests>1 ? ` and your ${guests-1===1?'guest':guests-1+' guests'}` : ''} at La Torre on July 27th.`
+      : 'We’ll miss you dearly — thank you for letting us know. You’ll be with us in spirit.';
+    form.hidden = true; done.hidden = false;
+  });
+</script>
+</body>
+</html>

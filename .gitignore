@@ -1,0 +1,27 @@
+.vercel
+.env*
+
+# Safety ignores
+.DS_Store
+node_modules/
+build/
+dist/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+.vercel
+.firebase/
+*.log
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+secrets.properties
