@@ -7,7 +7,7 @@
 <meta name="description" content="Create a painted, interactive wedding invitation and share it as a link." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Great+Vibes&family=Marcellus&family=Cinzel:wght@400;500&family=Cinzel+Decorative:wght@400;700&family=Rozha+One&family=Amita:wght@400;700&family=Tiro+Devanagari+Hindi&family=Tiro+Bangla&family=Amiri:wght@400;700&family=Poiret+One&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Italiana&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Great+Vibes&family=Marcellus&family=Cinzel:wght@400;500&family=Cinzel+Decorative:wght@400;700&family=Rozha+One&family=Amita:wght@400;700&family=Tiro+Devanagari+Hindi&family=Tiro+Bangla&family=Amiri:wght@400;700&family=Poiret+One&family=Bodoni+Moda:ital,wght@0,400;1,400&family=Italiana&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous" />
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
 /* =====================================================================
@@ -28,7 +28,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 /* =====================================================================
    INVITATION (rendered from data + theme; all colours are CSS vars)
    ===================================================================== */
-.iv{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Montserrat,sans-serif;isolation:isolate;}
+.iv{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Montserrat,Catamaran,sans-serif;isolation:isolate;}
 .iv svg.art{display:block;width:100%;height:100%;}
 .iv-fx{position:absolute;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;}
 .iv.tilt3d .iv-panel,.iv.tilt3d .iv-hero .bg,.iv.tilt3d .iv-branch{will-change:transform;}
@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 
 .iv-disp{font-family:var(--f-display);font-weight:500;}
 .iv-script{font-family:var(--f-script);font-weight:400;}
-.iv-caps{font:500 9.5px/1.6 Montserrat;letter-spacing:.32em;text-transform:uppercase;}
+.iv-caps{font:500 9.5px/1.6 Montserrat,Catamaran,sans-serif;letter-spacing:.32em;text-transform:uppercase;}
 
 /* reveal */
 .iv .rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
@@ -165,7 +165,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 /* rsvp sheet */
 .iv-sheet{position:absolute;inset:0;z-index:80;pointer-events:none;}
 .iv-sheet .bd{position:absolute;inset:0;background:rgba(20,20,30,.45);opacity:0;transition:opacity .4s;}
-.iv-sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:14px 22px 28px;transform:translateY(105%);transition:transform .55s var(--ease);font-family:Montserrat;}
+.iv-sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:90%;overflow-y:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:14px 22px 28px;transform:translateY(105%);transition:transform .55s var(--ease);font-family:Montserrat,Catamaran,sans-serif;}
 .iv-sheet.open{pointer-events:auto}.iv-sheet.open .bd{opacity:1}.iv-sheet.open .pn{transform:none}
 .iv-sheet .hdl{width:40px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 25%,transparent);margin:0 auto 14px;}
 .iv-sheet .x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);}
@@ -241,12 +241,12 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .sv-inv{font:400 17px/1.3 'Tiro Devanagari Hindi',serif;color:var(--accent);margin-top:8px;}
 .sv-caps{font:600 9px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin:10px auto 0;max-width:220px;}
 .sv-name{font:400 40px/1.05 var(--f-display);color:var(--accent);margin-top:12px;}
-.sv-par{font:italic 400 13.5px/1.4 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:6px;}
+.sv-par{font:italic 400 13.5px/1.4 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:6px;}
 .sv-weds{font:400 26px/1 var(--f-script);color:var(--gold);margin-top:10px;}
 .sv-date{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:var(--ink);}
 .sv-date span{font:600 9.5px Montserrat;letter-spacing:.22em;text-transform:uppercase;padding:8px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
 .sv-date b{font:400 46px/1 var(--f-display);color:var(--accent);}
-.sv-venue{font:italic 400 17px 'Cormorant Garamond',serif;margin-top:12px;}
+.sv-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:12px;}
 .sv-sec{padding:48px 24px;text-align:center;}
 .sv-red{background:radial-gradient(circle,rgba(255,215,130,.12) 0 2px,transparent 3px) 0 0/22px 22px,var(--accent);color:var(--dark-ink);}
 .sv-div{display:flex;align-items:center;justify-content:center;gap:12px;font:400 26px var(--f-display);color:var(--gold);}
@@ -256,14 +256,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .sv-dia::before{content:"";position:absolute;inset:7px;transform:rotate(45deg);border:1.5px solid var(--gold);background:rgba(0,0,0,.14);}
 .sv-dia b{position:relative;font:400 24px/1 var(--f-display);color:var(--dark-ink);}
 .sv-dia span{position:relative;font:600 6.5px Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:2px;}
-.sv-note{font:italic 400 15px 'Cormorant Garamond',serif;margin-top:22px;opacity:.9;}
+.sv-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:22px;opacity:.9;}
 .sv-note.dark{color:var(--ink-soft);}
 .sv-h{font:400 30px/1.1 var(--f-display);color:var(--accent);margin-bottom:16px;}
 .sv-red .sv-h{color:var(--gold);}
 .sv-scroll{position:relative;background:var(--paper2);border:2px solid var(--accent);outline:1px solid var(--gold);outline-offset:-9px;padding:36px 24px;border-radius:6px;}
 .sv-scroll::before,.sv-scroll::after{content:"";position:absolute;left:-10px;right:-10px;height:14px;border-radius:7px;background:linear-gradient(var(--gold),color-mix(in srgb,var(--gold) 60%,#000));}
 .sv-scroll::before{top:-8px;} .sv-scroll::after{bottom:-8px;}
-.sv-scroll p{font:400 17px/1.6 'Cormorant Garamond',serif;color:var(--ink);margin-bottom:12px;}
+.sv-scroll p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink);margin-bottom:12px;}
 .sv-sign{font:400 30px var(--f-script);color:var(--accent);}
 .sv-events{display:grid;gap:12px;}
 .sv-ev{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-radius:12px;border-left:6px solid var(--tab);box-shadow:0 12px 24px -16px rgba(0,0,0,.45);text-align:left;}
@@ -274,7 +274,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .sv-venuecard{position:relative;border:1.5px solid var(--gold);padding:38px 22px;border-radius:4px;}
 .sv-venuecard small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
 .sv-venuecard h2{font:400 32px var(--f-display);color:var(--gold);margin-top:8px;}
-.sv-venuecard p{font:400 16px/1.55 'Cormorant Garamond',serif;margin-top:8px;}
+.sv-venuecard p{font:400 16px/1.55 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:8px;}
 .sv-area{font-style:italic;}
 .sv-pc{position:absolute;} .sv-pc.tl{top:8px;left:8px;} .sv-pc.br{bottom:8px;right:8px;transform:rotate(180deg);}
 .sv-btn{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:14px 28px;border-radius:999px;background:var(--accent);color:var(--dark-ink);font:600 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--gold);}
@@ -300,14 +300,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .mh-n{font:500 27px/1 var(--f-display);color:var(--ink);} .mh-amp{font:400 22px/1.2 var(--f-script);color:var(--accent2);}
 .mh-inv{font:400 20px 'Tiro Devanagari Hindi',serif;color:var(--accent);margin-top:18px;}
 .m-vine{width:220px;height:22px;display:block;margin:16px auto;}
-.mh-date{font:600 11px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);} .mh-venue{font:italic 400 18px 'Cormorant Garamond',serif;margin-top:6px;} .mh-par{font:italic 400 14px 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:10px;}
+.mh-date{font:600 11px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);} .mh-venue{font:italic 400 18px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:6px;} .mh-par{font:italic 400 14px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:10px;}
 .mh-sec{padding:40px 24px;text-align:center;}
 .mh-h{font:500 32px/1.1 var(--f-display);color:var(--ink);margin-bottom:18px;}
 .mh-cd{display:flex;justify-content:center;gap:12px;}
 .mh-c{width:66px;height:66px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dotted var(--accent2);box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--accent);}
 .mh-c b{font:500 24px/1 var(--f-display);color:var(--accent);} .mh-c span{font:600 6.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
 .mh-card{position:relative;padding:32px 22px;background:var(--paper2);border-radius:22px;}
-.mh-card p,.mh-arch p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.mh-card p,.mh-arch p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .mh-corner{position:absolute;width:44px;height:44px;border:2px solid var(--accent);}
 .mh-corner.tl{top:-8px;left:-8px;border-right:0;border-bottom:0;border-radius:22px 0 0 0;} .mh-corner.br{bottom:-8px;right:-8px;border-left:0;border-top:0;border-radius:0 0 22px 0;}
 .mh-tl{list-style:none;margin:0;padding:0 0 0 40px;position:relative;text-align:left;}
@@ -346,12 +346,12 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .kj-inv{font:600 10px Montserrat;letter-spacing:.3em;color:var(--accent);margin-top:6px;}
 .kj-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;}
 .kj-name{font:400 32px/1.05 var(--f-display);color:var(--accent);margin-top:10px;}
-.kj-par{font:italic 400 13.5px 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:4px;}
+.kj-par{font:italic 400 13.5px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:4px;}
 .kj-weds{font:400 28px var(--f-script);color:var(--accent2);}
 .m-kolam{width:84px;height:84px;display:block;margin:10px auto 0;}
 .kj-date{display:flex;align-items:center;justify-content:center;gap:12px;}
 .kj-date b{font:400 40px var(--f-display);color:var(--accent);} .kj-date span{font:600 9.5px/1.5 Montserrat;letter-spacing:.2em;text-transform:uppercase;text-align:left;} .kj-date b.t{font-size:17px;color:var(--accent2);}
-.kj-venue{font:italic 400 17px 'Cormorant Garamond',serif;}
+.kj-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;}
 .kj-hero .kj-venue{margin-top:8px;}
 .kj-sec{padding:46px 22px;text-align:center;background:radial-gradient(circle,rgba(255,210,120,.14) 0 3px,transparent 4px) 0 0/26px 26px,var(--accent);color:var(--dark-ink);}
 .kj-sec.light{background:var(--paper);color:var(--ink);}
@@ -360,7 +360,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .kj-t{width:72px;padding:16px 0 10px;background:var(--paper);color:var(--accent);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);}
 .kj-t b{display:block;font:400 24px var(--f-display);} .kj-t span{font:600 7px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);}
 .kj-pallu{padding:30px 20px;border:2px solid var(--gold);background:linear-gradient(var(--paper2),var(--paper));box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 8px var(--accent2);}
-.kj-pallu p,.kj-venue p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.kj-pallu p,.kj-venue p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .kj-tl{position:relative;padding-left:30px;text-align:left;}
 .kj-tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--gold);}
 .kj-ev{position:relative;padding:12px 0;}
@@ -370,7 +370,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .kj-sec .kj-venue small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--accent2);} .kj-sec .kj-venue h2{font:400 28px var(--f-display);color:var(--accent);margin:8px 0;} .kj-area{font-style:italic;} .kj-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .kj-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;border-radius:4px;background:var(--gold);color:var(--dark);font:700 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 0 0 2px var(--accent),0 0 0 4px var(--gold);}
 .kj-btn.ghost{background:transparent;color:var(--accent);box-shadow:none;border:1px solid var(--accent);}
-.kj-note{font:italic 400 15px 'Cormorant Garamond',serif;}
+.kj-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;}
 
 /* ---------- Royal Rajputana ---------- */
 .rj-intro{background:var(--accent);}
@@ -394,10 +394,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .rj-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;}
 .rj-name{font:500 34px/1.05 var(--f-display);color:var(--ink);letter-spacing:.05em;margin-top:12px;}
 .rj-amp{font:400 34px var(--f-script);color:var(--gold);}
-.rj-par{font:italic 400 13.5px/1.5 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:8px;}
+.rj-par{font:italic 400 13.5px/1.5 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:8px;}
 .rj-date{margin-top:16px;display:flex;flex-direction:column;gap:2px;}
 .rj-date b{font:500 26px var(--f-display);color:var(--accent);} .rj-date span{font:600 9px Montserrat;letter-spacing:.24em;text-transform:uppercase;}
-.rj-venue{font:italic 400 16px 'Cormorant Garamond',serif;margin-top:10px;}
+.rj-venue{font:italic 400 16px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:10px;}
 .rj-ele{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;padding:0 4px;z-index:3;}
 .m-ele{width:120px;height:auto;} .m-ele.f{transform:scaleX(-1);}
 .rj-ele.small{position:relative;justify-content:center;gap:40px;margin-top:24px;} .rj-ele.small .m-ele{width:80px;}
@@ -408,7 +408,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .rj-w b{font:500 24px var(--f-display);color:var(--accent);} .rj-w span{font:600 6.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;}
 .rj-card{padding:32px 22px;border:1.5px solid var(--gold);background:var(--paper);border-radius:6px;}
 .rj-card.arch{border-radius:999px 999px 8px 8px;padding-top:60px;}
-.rj-card p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.rj-card p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .rj-card small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);} .rj-card h2{font:500 28px var(--f-display);color:var(--accent);margin:8px 0;} .rj-area{font-style:italic;} .rj-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .rj-ev{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px dashed var(--gold);text-align:left;}
 .rj-n{width:38px;font:600 17px var(--f-display);color:var(--gold);} .rj-ev b{display:block;font:500 17px var(--f-display);} .rj-ev small{font:600 10px Montserrat;letter-spacing:.16em;color:var(--ink-soft);} .rj-ic{margin-left:auto;color:var(--accent);}
@@ -431,13 +431,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .pk-label{font:400 30px var(--f-script);color:var(--c3);} .pk-inv{font:400 18px 'Tiro Devanagari Hindi',serif;color:var(--accent);}
 .pk-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;}
 .pk-name{font:400 40px/1 var(--f-display);color:var(--accent);margin-top:12px;}
-.pk-par{font:italic 400 13.5px 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:4px;}
+.pk-par{font:italic 400 13.5px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:4px;}
 .pk-amp{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;}
 .pk-amp i{width:40px;height:10px;background:repeating-linear-gradient(90deg,var(--accent2) 0 6px,var(--c3) 6px 12px,var(--c4) 12px 18px);transform:skewX(-30deg);} .pk-amp span{font:400 26px var(--f-display);color:var(--accent2);}
 .pk-date{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;}
 .pk-date b{font:400 60px/1 var(--f-display);color:var(--c3);} .pk-date div{display:flex;flex-direction:column;text-align:left;}
 .pk-date span:first-child{font:400 22px var(--f-display);color:var(--accent);} .pk-date span:last-child{font:600 9px Montserrat;letter-spacing:.2em;text-transform:uppercase;}
-.pk-venue{font:italic 400 17px 'Cormorant Garamond',serif;margin-top:10px;}
+.pk-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:10px;}
 .pk-sec{padding:44px 20px;text-align:center;background:var(--accent);color:var(--dark-ink);} .pk-sec.cream{background:var(--paper2);color:var(--ink);}
 .pk-h{font:400 28px/1.15 var(--f-display);color:var(--accent2);margin-bottom:20px;} .cream .pk-h{color:var(--accent);}
 .pk-cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
@@ -445,7 +445,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .pk-b:nth-child(2){border-color:var(--c3);} .pk-b:nth-child(3){border-color:var(--c4);} .pk-b:nth-child(4){border-color:var(--gold);}
 .pk-b b{display:block;font:400 28px var(--f-display);} .pk-b span{font:600 7px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);}
 .pk-story{background:var(--paper);padding:28px 20px;border:3px dashed var(--accent2);outline:3px solid var(--accent);outline-offset:4px;}
-.pk-story p,.pk-venue p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.pk-story p,.pk-venue p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .pk-ev{background:var(--paper);color:var(--ink);padding:18px 10px;border-top:8px solid var(--c);display:flex;flex-direction:column;align-items:center;gap:6px;}
 .pk-ev svg{width:22px;height:22px;color:var(--c);} .pk-ev b{font:400 17px/1.1 var(--f-display);} .pk-ev small{font:600 9.5px Montserrat;letter-spacing:.16em;color:var(--ink-soft);}
@@ -453,7 +453,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .pk-sec .pk-venue small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--c3);} .pk-sec .pk-venue h2{font:400 30px var(--f-display);color:var(--accent);margin:6px 0;} .pk-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .pk-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;background:var(--accent2);color:var(--dark);font:700 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;border:3px solid var(--paper);box-shadow:0 0 0 3px var(--c3);}
 .pk-btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent);box-shadow:none;}
-.pk-note{font:italic 400 15px 'Cormorant Garamond',serif;}
+.pk-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;}
 
 /* ---------- Noor Nikah ---------- */
 .nr-intro{background:var(--dark);}
@@ -472,10 +472,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .nr-inv{font:400 22px/1.5 'Amiri',serif;color:var(--accent);margin-top:8px;}
 .nr-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px;}
 .nr-name{font:700 36px/1.05 var(--f-display);color:var(--accent);margin-top:12px;}
-.nr-par{font:italic 400 13.5px 'Cormorant Garamond',serif;color:var(--ink-soft);margin-top:4px;}
+.nr-par{font:italic 400 13.5px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);margin-top:4px;}
 .nr-amp{font:400 30px var(--f-script);color:var(--gold);}
 .nr-date{font:600 10px Montserrat;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-top:16px;padding:9px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
-.nr-venue{font:italic 400 16px 'Cormorant Garamond',serif;margin-top:10px;}
+.nr-venue{font:italic 400 16px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:10px;}
 .nr-sec{padding:46px 22px;text-align:center;background:var(--accent);color:var(--dark-ink);} .nr-sec.light{background:var(--paper);color:var(--ink);}
 .nr-h{font:700 26px var(--f-display);color:var(--gold);margin-bottom:20px;} .light .nr-h{color:var(--accent);}
 .nr-cd{display:flex;justify-content:center;gap:8px;}
@@ -483,13 +483,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .nr-s{width:74px;height:74px;} .nr-s b{font:700 22px/1 var(--f-display);} .nr-s span{font:600 6px Montserrat;letter-spacing:.12em;text-transform:uppercase;}
 .nr-card{background:var(--paper);padding:32px 22px;border:1.5px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;}
 .nr-card.arch{border-radius:999px 999px 6px 6px;padding-top:56px;}
-.nr-card p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.nr-card p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .nr-card small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);} .nr-card h2{font:700 28px var(--f-display);color:var(--accent);margin:8px 0;} .nr-area{font-style:italic;} .nr-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .nr-ev{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);text-align:left;}
 .nr-st{flex:none;width:38px;height:38px;} .nr-ev b{flex:1;font:700 18px var(--f-display);} .nr-ev small{font:600 10px Montserrat;letter-spacing:.16em;color:var(--gold);}
 .nr-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--dark);font:700 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;}
 .nr-btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent);}
-.nr-note{font:italic 400 15px 'Cormorant Garamond',serif;}
+.nr-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;}
 
 /* ---------- Shubho Alpona ---------- */
 .al-intro{background:var(--accent);display:grid;place-items:center;}
@@ -510,21 +510,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .al-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-top:8px;}
 .al-name{font:400 42px/1.05 var(--f-display);margin-top:12px;}
 .al-fishs{width:110px;margin:10px auto;}
-.al-par{font:italic 400 14px 'Cormorant Garamond',serif;opacity:.9;margin-top:6px;}
-.al-date{font:600 10px Montserrat;letter-spacing:.24em;text-transform:uppercase;margin-top:16px;} .al-venue{font:italic 400 17px 'Cormorant Garamond',serif;margin-top:6px;}
+.al-par{font:italic 400 14px 'Cormorant Garamond','Noto Serif Tamil',serif;opacity:.9;margin-top:6px;}
+.al-date{font:600 10px Montserrat;letter-spacing:.24em;text-transform:uppercase;margin-top:16px;} .al-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:6px;}
 .al-sec{padding:26px 18px;text-align:center;background:#fff;}
 .al-sec.red{background:var(--accent);color:#fff;padding:44px 22px;}
 .al-paar{padding:32px 22px;border:10px solid var(--accent);outline:2px solid var(--accent);outline-offset:-18px;background:#fff;}
-.al-paar p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.al-paar p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .al-h{font:400 28px var(--f-display);color:var(--accent);margin-bottom:18px;}
 .al-cd{display:flex;justify-content:center;gap:10px;}
 .al-o{width:62px;height:62px;border-radius:50%;background:var(--accent);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent);}
 .al-o b{font:400 22px/1 var(--f-display);} .al-o span{font:600 6px Montserrat;letter-spacing:.12em;text-transform:uppercase;}
 .al-ev{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dotted var(--accent);text-align:left;} .al-ev span{color:var(--accent);} .al-ev b{flex:1;font:400 18px var(--f-display);} .al-ev small{font:600 10px Montserrat;letter-spacing:.16em;color:var(--ink-soft);}
-.al-venue small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;opacity:.85;} .al-venue h2{font:400 32px var(--f-display);margin:6px 0;} .al-venue p{font:400 16px/1.55 'Cormorant Garamond',serif;margin-top:4px;}
+.al-venue small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;opacity:.85;} .al-venue h2{font:400 32px var(--f-display);margin:6px 0;} .al-venue p{font:400 16px/1.55 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:4px;}
 .al-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;background:var(--accent);color:#fff;font:600 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent);}
 .al-btn.ghost{background:transparent;color:#fff;box-shadow:none;border:1px solid #fff;}
-.al-end{width:120px;margin:22px auto 0;} .al-note{font:italic 400 15px 'Cormorant Garamond',serif;}
+.al-end{width:120px;margin:22px auto 0;} .al-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;}
 
 /* ---------- Gatsby Deco ---------- */
 .dc-intro{background:var(--dark);}
@@ -556,7 +556,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .dc-s{width:72px;padding:14px 0;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);clip-path:polygon(12% 0,88% 0,100% 12%,100% 88%,88% 100%,12% 100%,0 88%,0 12%);}
 .dc-s b{display:block;font:400 30px var(--f-display);color:var(--ink);} .dc-s span{font:600 6.5px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
 .dc-box{padding:32px 22px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;}
-.dc-box p{font:400 17px/1.6 'Cormorant Garamond',serif;color:var(--ink);margin-bottom:10px;}
+.dc-box p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink);margin-bottom:10px;}
 .dc-box small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);}
 .dc-list{text-align:left;} .dc-row{display:flex;align-items:baseline;gap:10px;padding:12px 0;}
 .dc-row b{font:400 16px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);} .dc-row i{flex:1;border-bottom:1px dotted var(--gold);} .dc-row span{font:600 11px Montserrat;color:var(--gold);}
@@ -564,7 +564,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .dc-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .dc-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 30px;border:1px solid var(--gold);background:var(--gold);color:var(--dark);font:600 10.5px Montserrat;letter-spacing:.3em;text-transform:uppercase;}
 .dc-btn.ghost{background:transparent;color:var(--gold);}
-.dc-note{font:italic 400 15px 'Cormorant Garamond',serif;color:var(--ink-soft);}
+.dc-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);}
 
 /* ---------- Modern Editorial ---------- */
 .ed-intro{background:var(--paper);}
@@ -625,20 +625,20 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .bh-caps{font:600 8.5px/1.6 Montserrat;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);max-width:220px;margin:0 auto;}
 .bh-name{font:400 44px/1 var(--f-display);color:var(--ink);margin-top:14px;letter-spacing:.04em;}
 .bh-amp{font:400 34px var(--f-script);color:var(--accent);}
-.bh-date{font:600 10px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-top:18px;} .bh-venue{font:italic 400 17px 'Cormorant Garamond',serif;margin-top:6px;}
+.bh-date{font:600 10px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-top:18px;} .bh-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:6px;}
 .bh-sec{padding:42px 22px;text-align:center;}
 .bh-h{font:400 30px var(--f-display);color:var(--ink);margin-bottom:20px;letter-spacing:.04em;}
 .bh-cd{display:flex;justify-content:center;gap:8px;}
 .bh-a{width:66px;padding:20px 0 12px;border-radius:999px 999px 10px 10px;background:var(--accent);color:var(--paper);} .bh-a:nth-child(even){background:var(--accent2);}
 .bh-a b{display:block;font:400 26px var(--f-display);} .bh-a span{font:600 6.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;}
 .bh-card{padding:56px 22px 32px;border-radius:999px 999px 22px 22px;color:var(--paper);} .bh-card.sage{background:var(--accent2);} .bh-card.terra{background:var(--accent);}
-.bh-card .bh-h{color:var(--paper);} .bh-card p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.bh-card .bh-h{color:var(--paper);} .bh-card p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .bh-card small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;opacity:.85;} .bh-card h2{font:400 32px var(--f-display);margin:6px 0;} .bh-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .bh-pills{display:flex;flex-direction:column;gap:10px;}
 .bh-pill{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:999px;background:var(--paper2);text-align:left;} .bh-pill svg{width:18px;height:18px;color:var(--accent);} .bh-pill b{flex:1;font:400 18px var(--f-display);} .bh-pill span{font:600 10px Montserrat;letter-spacing:.14em;color:var(--ink-soft);}
 .bh-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;border-radius:999px;background:var(--accent);color:var(--paper);font:600 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;} .bh-btn.light{background:var(--paper);color:var(--accent);}
 .bh-end{display:flex;justify-content:center;gap:24px;margin-top:22px;} .bh-end .m-pampas{width:60px;height:130px;} .bh-end .m-pampas.f{transform:scaleX(-1);}
-.bh-note{font:italic 400 15px 'Cormorant Garamond',serif;color:var(--ink-soft);}
+.bh-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);}
 
 /* ---------- Celestial 3D ---------- */
 .t-celestial{background:radial-gradient(ellipse at 50% 0%,var(--paper2),var(--paper) 60%,var(--dark));}
@@ -662,13 +662,13 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 @keyframes shim{to{background-position:300% 0}}
 .cl-amp{font:400 30px var(--f-script);color:var(--accent2);}
 .cl-date{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;} .cl-date b{font:400 54px/1 var(--f-display);color:var(--gold);} .cl-date span{font:600 9.5px/1.5 Montserrat;letter-spacing:.2em;text-transform:uppercase;text-align:left;}
-.cl-venue{font:italic 400 17px 'Cormorant Garamond',serif;margin-top:12px;color:var(--ink-soft);}
+.cl-venue{font:italic 400 17px 'Cormorant Garamond','Noto Serif Tamil',serif;margin-top:12px;color:var(--ink-soft);}
 .cl-sec{padding:44px 20px;text-align:center;}
 .cl-h{font:400 30px var(--f-display);color:var(--ink);margin-bottom:20px;}
 .cl-cd{display:flex;justify-content:center;gap:10px;}
 .cl-o{width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 24px -4px var(--accent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 .cl-o b{font:400 24px/1 var(--f-display);color:#fff;} .cl-o span{font:600 6px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
-.cl-glass.card{max-width:none;} .cl-glass p{font:400 17px/1.6 'Cormorant Garamond',serif;margin-bottom:10px;}
+.cl-glass.card{max-width:none;} .cl-glass p{font:400 17px/1.6 'Cormorant Garamond','Noto Serif Tamil',serif;margin-bottom:10px;}
 .cl-glass small{font:600 9px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--accent2);} .cl-v{font:400 30px var(--f-display);margin:8px 0;} .cl-when{font:600 10.5px Montserrat !important;letter-spacing:.16em;}
 .cl-orbit{position:relative;padding-left:40px;text-align:left;}
 .cl-orbit::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--accent),var(--accent2));}
@@ -677,7 +677,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;paddin
 .cl-ev small{font:600 10px Montserrat;letter-spacing:.2em;color:var(--accent2);} .cl-ev b{display:block;font:400 20px var(--f-display);}
 .cl-btn{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:14px 28px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font:600 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 10px 30px -10px var(--accent);}
 .cl-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none;}
-.cl-note{font:italic 400 15px 'Cormorant Garamond',serif;color:var(--ink-soft);}
+.cl-note{font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);}
 
 /* ---------- builder: template cards ---------- */
 .b-theme .tart{position:absolute;inset:0;overflow:hidden;}
@@ -858,6 +858,93 @@ textarea.b-in{resize:vertical;line-height:1.55;}
   .b-share-grid{grid-template-columns:1fr;}
   .b-intro h1{font-size:28px;}
 }
+
+/* =====================================================================
+   BILINGUAL · GUEST GREETING · PHOTO · EXPORT
+   ===================================================================== */
+/* Tamil script: no tracking or caps, a touch more line height */
+.iv[lang="ta"] [class$="-inv"],.iv[lang="ta"] .iv-caps,.iv[lang="ta"] [class*="-caps"],.iv[lang="ta"] small,.iv[lang="ta"] .iv-btn,.iv[lang="ta"] [class*="-hint"],.iv[lang="ta"] [class*="-btn"],.iv[lang="ta"] .iv-sheet label{letter-spacing:.02em !important;text-transform:none !important;}
+.iv[lang="ta"] h1,.iv[lang="ta"] h2,.iv[lang="ta"] .iv-title{line-height:1.35;letter-spacing:0;}
+.iv[lang="ta"] .iv-caps,.iv[lang="ta"] [class$="-caps"],.iv[lang="ta"] [class*="-caps "],.iv[lang="ta"] [class*="-hint"]{font-size:12px !important;line-height:1.5 !important;}
+.iv[lang="ta"] .iv-rsvp .iv-title{font-size:26px !important;}
+.iv[lang="ta"] [data-cd] + span,.iv[lang="ta"] .l.iv-caps{font-size:10.5px !important;letter-spacing:0 !important;}
+.iv[lang="ta"] h2,.iv[lang="ta"] .iv-title{font-size:min(1em,26px);}
+.iv-lang{position:absolute;top:max(16px,env(safe-area-inset-top));right:22px;z-index:75;display:flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--paper) 82%,transparent);box-shadow:0 6px 18px -8px rgba(0,0,0,.35),inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.iv-lang button{min-width:44px;min-height:32px;padding:0 12px;border-radius:999px;font:600 12px/1 Montserrat,'Noto Serif Tamil',sans-serif;color:var(--ink);letter-spacing:.02em;}
+.iv-lang button[lang="ta"]{font-family:'Noto Serif Tamil',Catamaran,sans-serif;font-weight:600;}
+.iv-lang button[aria-pressed="true"]{background:var(--accent);color:var(--paper);}
+.b-phone .iv-lang{top:58px;right:18px;}
+.iv-dear{position:relative;z-index:2;padding:max(62px,calc(env(safe-area-inset-top) + 48px)) 24px 22px;text-align:center;background:var(--paper2,var(--paper));color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--gold) 45%,transparent);}
+.iv-dear .k{display:block;font:500 9.5px/1.6 Montserrat,Catamaran,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);}
+.iv-dear b{display:block;margin-top:6px;font-family:var(--f-display,'Cormorant Garamond'),'Noto Serif Tamil',serif;font-weight:500;font-size:24px;line-height:1.25;overflow-wrap:anywhere;}
+.iv-dear .s{display:block;margin-top:4px;font:italic 400 15px 'Cormorant Garamond','Noto Serif Tamil',serif;color:var(--ink-soft);}
+.iv[lang="ta"] .iv-dear .k{letter-spacing:.04em;text-transform:none;font-size:12px;}
+.iv-dear-env{position:absolute;left:0;right:0;top:max(64px,calc(env(safe-area-inset-top) + 48px));z-index:70;display:flex;justify-content:center;pointer-events:none;padding:0 18px;}
+.iv-dear-env span{max-width:100%;padding:9px 18px;border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font:500 16px/1.3 var(--f-display,'Cormorant Garamond'),'Noto Serif Tamil',serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.45),inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent);text-align:center;overflow-wrap:anywhere;}
+.iv-photo{padding:34px 24px 30px;display:flex;justify-content:center;background:var(--paper);}
+.iv-photo .ph-frame{margin:0;width:min(250px,74%);padding:7px;background:var(--paper);box-shadow:0 0 0 1.5px var(--gold),0 0 0 6px var(--paper),0 0 0 7px color-mix(in srgb,var(--gold) 55%,transparent),0 24px 40px -22px rgba(0,0,0,.55);}
+.iv-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;}
+.iv-photo.ph-arch .ph-frame,.iv-photo.ph-arch img{border-radius:999px 999px 14px 14px;}
+.iv-photo.ph-circle .ph-frame{border-radius:50%;width:min(230px,66%);}
+.iv-photo.ph-circle img{aspect-ratio:1;border-radius:50%;object-position:50% 30%;}
+.iv-photo.ph-rect .ph-frame{border-radius:2px;}
+.tpl.dark-sheet .iv-photo,.t-deco .iv-photo,.t-celestial .iv-photo{background:transparent;}
+.t-celestial .iv-photo .ph-frame{background:rgba(255,255,255,.08);}
+
+/* builder: photo, guests, export */
+.b-opt{font-size:11px;font-weight:500;color:var(--b-soft);margin-left:4px;}
+.b-photo{display:flex;gap:16px;align-items:center;}
+.b-photo-prev{flex:none;width:84px;height:105px;border-radius:42px 42px 12px 12px;background:var(--b-accent-2);color:var(--b-accent);display:grid;place-items:center;overflow:hidden;}
+.b-photo-prev img{width:100%;height:100%;object-fit:cover;}
+.b-photo-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;}
+.b-photo-acts .b-add{cursor:pointer;min-height:44px;}
+.b-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.b-photo-acts .b-mini{flex-basis:100%;}
+.b-mini{display:block;color:var(--b-soft);font-size:12px;line-height:1.5;margin:8px 0 0;}
+.b-guest-add{display:flex;gap:8px;align-items:stretch;}
+.b-guest-add textarea{resize:none;min-height:46px;max-height:140px;line-height:1.4;}
+.b-guest-add .b-btn{flex:none;}
+.b-guests{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.b-guest{border:1px solid var(--b-line);border-radius:14px;padding:12px 12px 12px 14px;background:#FDFCFA;}
+.b-guest .top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.b-guest .top b{font-size:14px;overflow-wrap:anywhere;min-width:0;}
+.b-evs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.b-ev{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;border:1px dashed #CFC5B9;font-size:12.5px;font-weight:500;color:var(--b-soft);background:#fff;}
+.b-ev.on{border-style:solid;border-color:var(--b-accent);background:var(--b-accent-2);color:var(--b-accent);}
+.b-ev svg{width:13px;height:13px;}
+.b-guest .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.b-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--b-line);background:#fff;font-size:12.5px;font-weight:600;color:var(--b-ink);}
+.b-chip:hover{border-color:var(--b-accent);color:var(--b-accent);}
+.b-chip.wa{color:#1E7A46;border-color:#BFE3CC;background:#F1FAF4;}
+.b-chip svg{width:14px;height:14px;}
+.b-guest-bulk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;}
+.b-guest-bulk .b-mini{margin:0;}
+.b-share-grid.b-two{grid-template-columns:1fr 1fr;}
+.b-tile.busy{opacity:.6;pointer-events:none;}
+.b-tile:disabled{cursor:progress;}
+.exp-stage{position:fixed;left:-10000px;top:0;width:390px;height:827px;overflow:hidden;pointer-events:none;}
+.exp-stage .exp-host,.exp-stage .exp-box{position:absolute;inset:0;width:390px;height:827px;}
+.exp-full{height:auto;overflow:visible;}
+.exp-full .exp-host,.exp-full .exp-box,.exp-full .iv,.exp-full .iv-scroll{position:relative;inset:auto;height:auto;overflow:visible;}
+.exp-full .iv{overflow:hidden;}
+.exp-full :is(.iv-hero,.sv-hero,.kj-hero,.rj-hero,.pk-hero,.nr-hero,.al-hero,.dc-hero,.bh-hero,.cl-hero){height:827px;min-height:0;}
+.exp-full .iv-sheet,.exp-full .iv-toast{display:none;}
+#printSheet{display:none;}
+@media (max-width:560px){
+  .b-share-grid.b-two{grid-template-columns:1fr;}
+  .b-link{flex-wrap:wrap;}
+  .b-link .b-in{flex:1 1 100%;}
+  .b-link .b-btn{flex:1 1 100%;}
+}
+@media print{
+  @page{size:99mm 210mm;margin:0;}
+  html,body{height:auto;background:#fff;}
+  body > *:not(#printSheet){display:none !important;}
+  #printSheet{display:block !important;}
+  #printSheet .pg{width:99mm;height:210mm;overflow:hidden;background:var(--pg,#fff);break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #printSheet .pg:last-child{break-after:auto;page-break-after:auto;}
+  #printSheet img{display:block;width:99mm;}
+}
 </style>
 </head>
 <body>
@@ -921,6 +1008,20 @@ textarea.b-in{resize:vertical;line-height:1.55;}
         </div>
 
         <div class="b-card">
+          <h3><span class="ic"><i data-lucide="image"></i></span>Couple photo <span class="b-opt">optional</span></h3>
+          <p class="hint">Made smaller on this device (a JPEG of about 40 KB) — it is never uploaded anywhere.</p>
+          <div class="b-photo">
+            <div class="b-photo-prev" id="photoPrev" aria-hidden="true"><i data-lucide="image-plus"></i></div>
+            <div class="b-photo-acts">
+              <label class="b-add" for="f-photo" style="margin-top:0"><i data-lucide="upload"></i><span id="photoLbl">Choose a photo</span></label>
+              <input type="file" id="f-photo" accept="image/*" class="b-file" />
+              <button class="b-add" id="photoDel" type="button" style="margin-top:0" hidden><i data-lucide="trash-2"></i>Remove</button>
+              <small class="b-mini" id="photoInfo"></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="b-card">
           <h3><span class="ic"><i data-lucide="users"></i></span>Family &amp; blessing</h3>
           <p class="hint">Shown on Indian designs — leave empty to skip.</p>
           <div class="b-grid">
@@ -929,6 +1030,26 @@ textarea.b-in{resize:vertical;line-height:1.55;}
           </div>
           <div class="b-field"><label for="f-inv">Blessing line</label><input class="b-in" id="f-inv" data-k="invocation" maxlength="80" placeholder="Empty = the design’s own (e.g. ॥ श्री गणेशाय नमः ॥)" /></div>
           <label class="b-check"><input type="checkbox" data-k="showInv" /> Show a blessing line at the top</label>
+        </div>
+
+        <div class="b-card">
+          <h3><span class="ic"><i data-lucide="languages"></i></span>Tamil &amp; English</h3>
+          <p class="hint">Guests get a தமிழ் / English switch on the invitation. Headings, dates, the countdown and RSVP change language for you.</p>
+          <label class="b-check"><input type="checkbox" data-k="bi" id="f-bi" /> Make it bilingual (தமிழ் / English)</label>
+          <div id="taFields" hidden>
+            <div class="b-field"><label for="f-bidef">Opens in</label><select class="b-in" id="f-bidef" data-k="biDef"><option value="ta">தமிழ் first</option><option value="en">English first</option></select></div>
+            <p class="hint" style="margin:16px 0 0">Your own Tamil wording, if you like. Leave a box empty to show the English there.</p>
+            <div class="b-grid" style="margin-top:12px">
+              <div class="b-field"><label for="ta-p1">First name in Tamil</label><input class="b-in" id="ta-p1" data-ta="p1" lang="ta" maxlength="40" placeholder="மீரா" /></div>
+              <div class="b-field"><label for="ta-p2">Second name in Tamil</label><input class="b-in" id="ta-p2" data-ta="p2" lang="ta" maxlength="40" placeholder="கார்த்திக்" /></div>
+              <div class="b-field"><label for="ta-par1">First partner’s parents</label><input class="b-in" id="ta-par1" data-ta="parents1" lang="ta" maxlength="80" placeholder="திரு. &amp; திருமதி. ராகவன் அவர்களின் மகள்" /></div>
+              <div class="b-field"><label for="ta-par2">Second partner’s parents</label><input class="b-in" id="ta-par2" data-ta="parents2" lang="ta" maxlength="80" placeholder="திரு. &amp; திருமதி. சுப்பிரமணியன் அவர்களின் மகன்" /></div>
+              <div class="b-field"><label for="ta-venue">Venue in Tamil</label><input class="b-in" id="ta-venue" data-ta="venue" lang="ta" maxlength="60" placeholder="லட்சுமி கல்யாண மண்டபம்" /></div>
+              <div class="b-field"><label for="ta-area">Town in Tamil</label><input class="b-in" id="ta-area" data-ta="area" lang="ta" maxlength="60" placeholder="மயிலாப்பூர், சென்னை" /></div>
+            </div>
+            <div class="b-field"><label for="ta-invite">Invitation line in Tamil</label><input class="b-in" id="ta-invite" data-ta="invite" lang="ta" maxlength="80" placeholder="எங்கள் திருமணத்திற்குத் தங்களை அன்புடன் அழைக்கிறோம்" /></div>
+            <div class="b-field"><label for="ta-kicker">Event label in Tamil</label><input class="b-in" id="ta-kicker" data-ta="kicker" lang="ta" maxlength="40" placeholder="முகூர்த்தம் &amp; விருந்து" /></div>
+          </div>
         </div>
 
         <div class="b-card">
@@ -962,7 +1083,7 @@ textarea.b-in{resize:vertical;line-height:1.55;}
           <h3><span class="ic"><i data-lucide="clock"></i></span>The day</h3>
           <p class="hint">Your programme, shown as a timeline.</p>
           <div class="b-sched" id="sched"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b-add" id="addRow" type="button"><i data-lucide="plus"></i>Add moment</button><button class="b-add" id="indianRow" type="button"><i data-lucide="sparkles"></i>Use Indian wedding events</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b-add" id="addRow" type="button"><i data-lucide="plus"></i>Add moment</button><button class="b-add" id="indianRow" type="button"><i data-lucide="sparkles"></i>Use Indian wedding events</button><button class="b-add" id="tamilRow" type="button"><i data-lucide="flame"></i>Use Tamil wedding events</button></div>
         </div>
 
         <div class="b-card">
@@ -1015,7 +1136,26 @@ textarea.b-in{resize:vertical;line-height:1.55;}
             <button class="b-tile" id="nativeShare"><i data-lucide="share-2"></i><b>Share…</b><small>WhatsApp, Messages, Mail and more.</small></button>
             <button class="b-tile" id="dlBtn"><i data-lucide="download"></i><b>Download</b><small>A single HTML file you can host or send.</small></button>
           </div>
+          <label class="b-check" id="photoLinkRow" hidden><input type="checkbox" id="photoInLink" /> Put the couple photo in the link</label>
+          <div class="b-note" id="longNote" hidden><i data-lucide="triangle-alert"></i><span></span></div>
           <div class="b-note" id="localNote" hidden><i data-lucide="info"></i><span>You’re running Invito on this computer, so this link only opens here. Once the app is hosted (e.g. Vercel or Netlify) the same link works for everyone — or share the downloaded file meanwhile.</span></div>
+        </div>
+        <div class="b-card">
+          <h3><span class="ic"><i data-lucide="user-round-check"></i></span>Personal links for guests</h3>
+          <p class="hint">Each guest gets their own link. It opens with “Dear …” and shows only the events you tick. Still no server: the name travels inside the link.</p>
+          <div class="b-guest-add"><textarea class="b-in" id="guestName" rows="1" maxlength="2000" placeholder="Ravi Mama &amp; family" aria-label="Guest name"></textarea><button class="b-btn ac" id="guestAdd" type="button"><i data-lucide="user-plus"></i>Add</button></div>
+          <p class="b-mini">Tip: paste a list with one name per line to add everyone at once.</p>
+          <div class="b-guests" id="guestList"></div>
+          <div class="b-guest-bulk" id="guestBulk" hidden><button class="b-btn gh" id="copyAll" type="button"><i data-lucide="copy"></i>Copy all links</button><span class="b-mini" id="guestCount"></span></div>
+        </div>
+        <div class="b-card">
+          <h3><span class="ic"><i data-lucide="image-down"></i></span>Image &amp; print</h3>
+          <p class="hint">Save the invitation as a picture for WhatsApp status, or print it and save it as a PDF.</p>
+          <div class="b-field" id="expLangRow" hidden style="margin:0 0 12px"><label for="expLang">Language</label><select class="b-in" id="expLang"><option value="ta">தமிழ்</option><option value="en">English</option></select></div>
+          <div class="b-share-grid b-two">
+            <button class="b-tile" id="pngBtn" type="button"><i data-lucide="image"></i><b>Save image (PNG)</b><small>The opening card, 1080 pixels wide, for WhatsApp status.</small></button>
+            <button class="b-tile" id="pdfBtn" type="button"><i data-lucide="printer"></i><b>Print or save as PDF</b><small>The whole invitation on DL card pages (99 × 210 mm).</small></button>
+          </div>
         </div>
         <div class="b-card">
           <h3><span class="ic"><i data-lucide="list-checks"></i></span>Summary</h3>
@@ -1042,6 +1182,8 @@ textarea.b-in{resize:vertical;line-height:1.55;}
   <button class="b-fab" id="fab"><i data-lucide="smartphone"></i>Preview</button>
   <div class="b-toast" id="btoast"><i data-lucide="check-circle-2"></i><span></span></div>
 </div>
+
+<div id="printSheet" aria-hidden="true"></div>
 
 <!-- ============================== VIEWER ============================== -->
 <div id="viewer" hidden><div class="v-phone"><div class="v-screen" id="viewerHost"></div></div></div>
@@ -1215,7 +1357,8 @@ const DEFAULT = {
     {t:'02:00',n:'Goodnight',i:'moon-star'}
   ],
   rsvpBy:'2027-06-01', rsvpPhone:'', rsvpEmail:'', theme:'mallorca', cw:0,
-  tpl:'shubh', invocation:'', showInv:true, parents1:'', parents2:''
+  tpl:'shubh', invocation:'', showInv:true, parents1:'', parents2:'',
+  bi:false, biDef:'ta', ta:{}, photo:'', guests:[]
 };
 
 /* =====================================================================
@@ -1224,12 +1367,81 @@ const DEFAULT = {
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parseDate = s => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
-const fmt = (d,o) => d ? new Intl.DateTimeFormat('en-GB',o).format(d) : '';
-const fmtTime = t => { const m=/^(\d{1,2}):(\d{2})$/.exec(t||''); if(!m) return t||''; return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(2000,0,1,+m[1],+m[2])); };
+const fmt = (d,o,loc) => d ? new Intl.DateTimeFormat(loc||(RL==='ta'?'ta-IN':'en-GB'),o).format(d) : '';
+const fmtTime = t => { const m=/^(\d{1,2}):(\d{2})$/.exec(t||''); if(!m) return t||''; return new Intl.DateTimeFormat(RL==='ta'?'ta-IN':'en-US',{hour:'numeric',minute:'2-digit'}).format(new Date(2000,0,1,+m[1],+m[2])); };
 const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '';
 const clone = o => JSON.parse(JSON.stringify(o));
 let uid = 0;
 const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* =====================================================================
+   LANGUAGE  — bilingual Tamil / English invitations.
+   RL is the language of the invitation being rendered right now (renders are synchronous).
+   ===================================================================== */
+let RL = 'en';
+const STR = {
+  en:{ open:'Tap to open', begin:'Tap to begin', d:'Days', h:'Hours', m:'Minutes', s:'Seconds', story:'Our Story', map:'View on map', rsvp:'RSVP', venue:'Venue', and:'and', weds:'weds', with:'with',
+    replyBy:x=>`Kindly reply by ${x}`, soon:'soon', join:'Will you join us?', title:'Wedding Invitation', dear:x=>`Dear ${x},`, dearSub:'This invitation is just for you',
+    heldAt:'To be held at', countdown:'Countdown', until:x=>`Until ${x}`, celebration:'The Celebration', theDay:'The Day', programme:x=>`Programme · ${x}`, dayLine:'Our wedding day, from the first toast to the last dance', withLove:'With love,',
+    rsvpKicker:'Répondez s’il vous plaît', rsvpTitle:'Kindly reply', yourName:'Your name', attend:'Will you attend?', yes:'Joyfully accepts', no:'Regretfully declines', guests:'Guests including you', note:'A note', optional:'(optional)',
+    viaWa:'Send via WhatsApp', viaMail:'Send via email', send:'Send RSVP', thanks:x=>`Grazie, ${x}!`, thanksYes:'We can’t wait to celebrate with you.', thanksNo:'We’ll miss you — thank you for letting us know.', photoAlt:'The couple',
+    'sv.muhurat':'Shubh Muhurat', 'sv.fest':'Wedding Festivities', 'sv.grace':'Kindly grace the occasion', 'sv.reply':x=>`Please reply by ${x}`, 'sv.foot':'With best compliments from the families of', 'sv.fam':'',
+    'mh.tap':'Tap to bloom', 'mh.cd':'Counting the days', 'mh.fest':'The Celebrations',
+    'kj.tap':'Tap to light the lamp', 'kj.cd':'The Muhurtham draws near', 'kj.fest':'Order of Ceremonies', 'kj.rsvp':'Your presence is our blessing', 'kj.inv':'|| Shubha Muhurtham ||',
+    'rj.cd':'The Royal Countdown', 'rj.fest':'Royal Itinerary', 'rj.rsvp':'Your presence is requested',
+    'pk.tap':'Tap to lift the veil', 'pk.label':'Anand Karaj', 'pk.cd':'Dhol is almost here', 'pk.fest':'Wedding Week', 'pk.rsvp':'Balle balle — will you come?',
+    'nr.cd':'Until the Nikah', 'nr.fest':'Programme', 'nr.rsvp':'With duas and love',
+    'al.cd':'Shubho Muhurto', 'al.fest':'Anushthan', 'al.rsvp':'Asbe kintu!',
+    'dc.cd':'The Countdown', 'dc.fest':'The Evening', 'dc.rsvp':'Black tie · RSVP', 'dc.btn':'Reply',
+    'ed.save':'SAVE THE DATE', 'ed.tap':'Tap to open ↓', 'ed.when':'When', 'ed.where':'Where', 'ed.cd':'02 — Countdown', 'ed.story':'03 — Our story', 'ed.fest':'04 — Programme', 'ed.venue':'05 — Venue', 'ed.rsvp':'06 — RSVP', 'ed.dir':'Directions →', 'ed.reply':x=>`Reply by ${x}.`, 'ed.btn':'Respond →',
+    'bh.cd':'Soon, under the sun', 'bh.fest':'The Day', 'bh.rsvp':'Come celebrate',
+    'cl.cd':'Written in the stars', 'cl.fest':'Orbit of the day', 'cl.rsvp':'Join our universe' },
+  ta:{ open:'திறக்கத் தொடவும்', begin:'தொடங்கத் தொடவும்', d:'நாட்கள்', h:'மணி', m:'நிமிடம்', s:'விநாடி', story:'எங்கள் கதை', map:'வரைபடத்தில் காண', rsvp:'பதில் அனுப்ப', venue:'மண்டபம்', and:'மற்றும்', weds:'மற்றும்', with:'மற்றும்',
+    replyBy:x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, soon:'விரைவில்', join:'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', title:'திருமண அழைப்பிதழ்', dear:x=>`அன்புள்ள ${x},`, dearSub:'இந்த அழைப்பிதழ் உங்களுக்காக', inviteLine:'எங்கள் திருமணத்திற்குத் தங்களை அன்புடன் அழைக்கிறோம்',
+    heldAt:'நடைபெறும் இடம்', countdown:'நாள் நெருங்குகிறது', until:x=>`${x} வரை`, celebration:'திருமண விழா', theDay:'நிகழ்ச்சி நிரல்', programme:x=>`நிகழ்ச்சிகள் · ${x}`, dayLine:'எங்கள் திருமண நாளின் நிகழ்வுகள்', withLove:'அன்புடன்,',
+    rsvpKicker:'தங்கள் பதில்', rsvpTitle:'அன்புடன் பதில் தாருங்கள்', yourName:'உங்கள் பெயர்', attend:'வருகை தருவீர்களா?', yes:'மகிழ்வுடன் வருகிறேன்', no:'வர இயலவில்லை', guests:'உங்களையும் சேர்த்து எத்தனை பேர்', note:'வாழ்த்துக்கள் / குறிப்பு', optional:'(விருப்பம்)',
+    viaWa:'வாட்ஸ்அப்பில் அனுப்பு', viaMail:'மின்னஞ்சலில் அனுப்பு', send:'பதிலை அனுப்பு', thanks:x=>`நன்றி, ${x}!`, thanksYes:'உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.', thanksNo:'உங்கள் வாழ்த்துக்களுக்கு நன்றி — தெரிவித்தமைக்கும் நன்றி.', photoAlt:'மணமக்கள்',
+    'sv.muhurat':'சுப முகூர்த்தம்', 'sv.fest':'திருமண வைபவங்கள்', 'sv.grace':'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', 'sv.reply':x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, 'sv.foot':'தங்கள் நல்வரவை விரும்பும்', 'sv.fam':' குடும்பத்தினர்',
+    'mh.tap':'மலரத் தொடவும்', 'mh.cd':'நாட்களை எண்ணுகிறோம்', 'mh.fest':'கொண்டாட்டங்கள்',
+    'kj.tap':'விளக்கேற்றத் தொடவும்', 'kj.cd':'முகூர்த்த நேரம் நெருங்குகிறது', 'kj.fest':'திருமண நிகழ்ச்சிகள்', 'kj.rsvp':'தங்கள் வருகையே எங்கள் ஆசீர்வாதம்', 'kj.inv':'|| சுப முகூர்த்தம் ||',
+    'rj.cd':'நாள் நெருங்குகிறது', 'rj.fest':'நிகழ்ச்சி நிரல்', 'rj.rsvp':'தங்கள் வருகையை அன்புடன் வேண்டுகிறோம்',
+    'pk.tap':'திரையை விலக்கத் தொடவும்', 'pk.label':'ஆனந்த் காரஜ்', 'pk.cd':'மேளதாளம் நெருங்குகிறது', 'pk.fest':'திருமண வாரம்', 'pk.rsvp':'பல்லே பல்லே — வருவீர்களா?',
+    'nr.cd':'நிக்காஹ் வரை', 'nr.fest':'நிகழ்ச்சி நிரல்', 'nr.rsvp':'துஆக்களுடனும் அன்புடனும்',
+    'al.cd':'சுப முகூர்த்தம்', 'al.fest':'நிகழ்ச்சிகள்', 'al.rsvp':'அவசியம் வாருங்கள்!',
+    'dc.cd':'நாள் நெருங்குகிறது', 'dc.fest':'மாலை நிகழ்ச்சிகள்', 'dc.rsvp':'பதில் தெரிவிக்கவும்', 'dc.btn':'பதில் அனுப்ப',
+    'ed.save':'இந்த நாளைக் குறித்துக் கொள்ளுங்கள்', 'ed.tap':'திறக்கத் தொடவும் ↓', 'ed.when':'எப்போது', 'ed.where':'எங்கே', 'ed.cd':'02 — நாட்கள்', 'ed.story':'03 — எங்கள் கதை', 'ed.fest':'04 — நிகழ்ச்சிகள்', 'ed.venue':'05 — இடம்', 'ed.rsvp':'06 — பதில்', 'ed.dir':'வழி காட்டு →', 'ed.reply':x=>`${x}-க்குள் பதில் தாருங்கள்.`, 'ed.btn':'பதில் அனுப்ப →',
+    'bh.cd':'விரைவில், சூரிய ஒளியில்', 'bh.fest':'நிகழ்ச்சி நிரல்', 'bh.rsvp':'கொண்டாட வாருங்கள்',
+    'cl.cd':'விண்மீன்களில் எழுதப்பட்டது', 'cl.fest':'நாளின் நிகழ்வுகள்', 'cl.rsvp':'எங்கள் உலகில் இணையுங்கள்' }
+};
+const tt = (k, x) => { const v = (STR[RL] && STR[RL][k] != null) ? STR[RL][k] : STR.en[k]; return typeof v === 'function' ? v(x) : v; };
+/* Fixed Tamil names for common wedding events, so the programme reads in Tamil too. */
+const EVENT_TA = {haldi:'ஹல்தி', mehendi:'மெஹந்தி', mehndi:'மெஹந்தி', sangeet:'சங்கீத்', baraat:'பாராத்', pheras:'சப்தபதி', reception:'வரவேற்பு', muhurtham:'முகூர்த்தம்', muhurtam:'முகூர்த்தம்',
+  nichayathartham:'நிச்சயதார்த்தம்', engagement:'நிச்சயதார்த்தம்', nalangu:'நலங்கு', 'kasi yatra':'காசி யாத்திரை', oonjal:'ஊஞ்சல்', 'mangalya dharanam':'மாங்கல்ய தாரணம்', janavasam:'ஜானவாசம்', vratham:'விரதம்',
+  ceremony:'திருமணச் சடங்கு', wedding:'திருமணம்', lunch:'மதிய விருந்து', dinner:'இரவு விருந்து', 'wedding lunch':'திருமண விருந்து', nikah:'நிக்காஹ்', walima:'வலீமா'};
+const TAMIL_EVENTS = [{t:'18:00',n:'Nichayathartham',i:'gem'},{t:'19:30',n:'Reception',i:'sparkles'},{t:'06:00',n:'Kasi Yatra',i:'sun'},{t:'06:45',n:'Oonjal',i:'flower'},{t:'07:30',n:'Muhurtham',i:'flame'},{t:'12:00',n:'Wedding Lunch',i:'utensils-crossed'}];
+/* The maker's own Tamil versions of names and venue; English is used where they left one empty. */
+const TA_KEYS = ['p1','p2','invite','parents1','parents2','venue','area','kicker'];
+function langText(d, k){
+  if (RL === 'ta'){
+    const v = d.ta && typeof d.ta[k] === 'string' ? d.ta[k].trim() : '';
+    if (v) return v;
+    if (k === 'invite') return STR.ta.inviteLine;
+  }
+  return d[k];
+}
+/* Tamil glyph fallback for every design font (the Tamil font itself is only fetched for bilingual invitations). */
+const taF = f => String(f||'').replace(/,\s*(serif|cursive|sans-serif)\s*$/, ", 'Noto Serif Tamil', $1");
+const eventName = n => RL === 'ta' ? (EVENT_TA[String(n||'').trim().toLowerCase()] || n) : n;
+const langOf = d => d.lang === 'ta' && d.bi ? 'ta' : 'en';
+/* Which schedule rows this guest sees: all of them, or only the indices on their personal link. */
+const visibleSched = d => (d.schedule||[]).map((s,i)=>({...s, _i:i})).filter(s => (s.n||s.t) && (!d.guest || !d.guest.ev || d.guest.ev.includes(s._i)));
+let taFontP = null;
+function loadTamilFont(){
+  if (taFontP || typeof document === 'undefined' || !document.head?.appendChild) return taFontP;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'ta-font'; l.crossOrigin = 'anonymous';
+  l.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;500;600;700&family=Catamaran:wght@400;500;600&display=swap';
+  taFontP = new Promise(r => { l.onload = l.onerror = r; }); document.head.appendChild(l); return taFontP;
+}
 
 /* =====================================================================
    ART  (procedural "painted" SVG, recoloured per theme)
@@ -1719,37 +1931,37 @@ const blob = (p,seed) => { const r=rng(seed*97+5); const pts=[]; for(let i=0;i<8
    INVITATION RENDERER
    ===================================================================== */
 function inviteHTML(d, p, intro){
-  const date=parseDate(d.date), names=[d.p1||'Partner', d.p2||'Partner'];
+  RL=langOf(d); const date=parseDate(d.date), names=[langText(d,'p1')||'Partner', langText(d,'p2')||'Partner'];
   const paras=String(d.story||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);
   const cal=[]; if(date) for(let k=-2;k<=2;k++){ const x=new Date(date); x.setDate(x.getDate()+k); cal.push(x.getDate()); }
-  const vars=`--paper:${p.paper};--paper2:${p.paper2};--ink:${p.ink};--ink-soft:${p.inkSoft};--accent:${p.accent};--accent2:${p.accent2};--gold:${p.gold};--dark:${p.dark};--dark-ink:${p.darkInk};--ribbon:${p.ribbon};--tile:${p.tile};--tile2:${p.tile2};--f-display:${p.display};--f-script:${p.script};`;
-  const sched=(d.schedule||[]).filter(s=>s.n||s.t);
+  const vars=`--paper:${p.paper};--paper2:${p.paper2};--ink:${p.ink};--ink-soft:${p.inkSoft};--accent:${p.accent};--accent2:${p.accent2};--gold:${p.gold};--dark:${p.dark};--dark-ink:${p.darkInk};--ribbon:${p.ribbon};--tile:${p.tile};--tile2:${p.tile2};--f-display:${taF(p.display)};--f-script:${taF(p.script)};`;
+  const sched=visibleSched(d);
   const hasRsvp = d.rsvpPhone || d.rsvpEmail;
   const longDate = fmt(date,{day:'numeric',month:'long',year:'numeric'});
-  return `<div class="iv${intro?'':' ready static'}${p.fx?' tilt3d':''}" style="${vars}">
+  return `<div class="iv${intro?'':' ready static'}${p.fx?' tilt3d':''}" lang="${RL}" style="${vars}">
   ${intro?`<div class="iv-env" role="button" tabindex="0" aria-label="Open the invitation">
     <div class="lining">${artScene(p)}</div>
     <div class="pocket paper"><svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 56 L100 100" fill="none" stroke="rgba(0,0,0,.08)" stroke-width=".35"/><path d="M0 99.4 L50 55.4 L100 99.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".3"/></svg><div class="pocket-flowers">${artBranch(p)}</div></div>
     <div class="flapwrap"><div class="flap"><div class="face paper"><div class="flap-flowers">${artBranch(p)}</div></div><div class="face back"></div></div></div>
     <div class="ribbon"></div>${bow(p)}
-    <div class="hint"><span>Tap to open</span></div>
+    <div class="hint"><span>${tt('open')}</span></div>${dearEnvHTML(d)}
   </div>`:''}
-  <div class="iv-scroll">
+  <div class="iv-scroll">${dearHTML(d)}
     <section class="iv-hero">
       <div class="bg" data-depth="-12" data-scale="1.08">${artScene(p)}</div>
       <div class="iv-panel" data-rot="1">
         <div class="iv-names iv-disp hz" style="--i:0">${esc(names[0])}</div>
         <div class="iv-amp hz" style="--i:1">&amp;</div>
         <div class="iv-names iv-disp hz" style="--i:1">${esc(names[1])}</div>
-        <div class="iv-caps hz" style="--i:2;margin-top:16px;max-width:210px;color:var(--ink-soft)">${esc(d.invite)}</div>
+        <div class="iv-caps hz" style="--i:2;margin-top:16px;max-width:210px;color:var(--ink-soft)">${esc(langText(d,'invite'))}</div>
         <div class="iv-dateblock hz" style="--i:3">
           <span class="iv-caps" style="color:var(--ink)">${esc(fmt(date,{month:'long'}))}</span>
           <div class="row">${bird(p)}<span class="iv-day">${date?date.getDate():''}</span>${bird(p,1)}</div>
           <span class="iv-caps" style="color:var(--ink)">${esc(fmt(date,{weekday:'long'}))}</span>
           <span class="iv-caps" style="color:var(--ink-soft)">${date?date.getFullYear():''}</span>
         </div>
-        <div class="iv-caps hz" style="--i:4;margin-top:18px;color:var(--ink-soft)">To be held at</div>
-        <div class="iv-place hz" style="--i:4">${esc(d.area || d.venue)}</div>
+        <div class="iv-caps hz" style="--i:4;margin-top:18px;color:var(--ink-soft)">${tt('heldAt')}</div>
+        <div class="iv-place hz" style="--i:4">${esc(langText(d,'area') || langText(d,'venue'))}</div>
       </div>
       <div class="iv-branch tl" data-depth="20">${artBranch(p)}</div>
       <div class="iv-branch br" data-depth="-20" data-base="rotate(180deg)">${artBranch(p)}</div>
@@ -1757,13 +1969,13 @@ function inviteHTML(d, p, intro){
 
     <div class="iv-band" style="margin-top:-1px">${artBand(p,null,p.paper)}<button class="iv-round" data-jump="cd" aria-label="Scroll to countdown"><i data-lucide="chevron-down"></i></button></div>
     <section class="iv-sec" data-id="cd">
-      <h2 class="iv-title rv">Countdown</h2>
-      <div class="iv-sub rv">${longDate?`Until ${esc(longDate)}`:''}</div>
+      <h2 class="iv-title rv">${tt('countdown')}</h2>
+      <div class="iv-sub rv">${longDate?esc(tt('until',longDate)):''}</div>
       <div class="iv-tiles rv"><div class="iv-tiles-in"><div class="iv-cd">
-        <div><div class="n" data-cd="d">0</div><div class="l iv-caps">Days</div></div>
-        <div><div class="n" data-cd="h">0</div><div class="l iv-caps">Hours</div></div>
-        <div><div class="n" data-cd="m">0</div><div class="l iv-caps">Minutes</div></div>
-        <div><div class="n" data-cd="s">0</div><div class="l iv-caps">Seconds</div></div>
+        <div><div class="n" data-cd="d">0</div><div class="l iv-caps">${tt('d')}</div></div>
+        <div><div class="n" data-cd="h">0</div><div class="l iv-caps">${tt('h')}</div></div>
+        <div><div class="n" data-cd="m">0</div><div class="l iv-caps">${tt('m')}</div></div>
+        <div><div class="n" data-cd="s">0</div><div class="l iv-caps">${tt('s')}</div></div>
       </div></div>
         <div class="iv-cluster" style="left:-26px;top:-26px">${artCluster(p,3)}</div>
         <div class="iv-cluster" style="right:-24px;top:30%">${artCluster(p,5)}</div>
@@ -1771,55 +1983,56 @@ function inviteHTML(d, p, intro){
         <div class="iv-cluster" style="right:-26px;bottom:-26px">${artCluster(p,13)}</div>
       </div>
     </section>
+    ${photoHTML(d,'circle')}
 
-    ${paras.length?`<div class="iv-band tall" style="margin-top:10px">${artClouds(p,p.paper,p.paper)}<h2 class="iv-title rv" style="position:absolute;left:0;right:0;top:44%;text-align:center">Our Story</h2></div>
+    ${paras.length?`<div class="iv-band tall" style="margin-top:10px">${artClouds(p,p.paper,p.paper)}<h2 class="iv-title rv" style="position:absolute;left:0;right:0;top:44%;text-align:center">${tt('story')}</h2></div>
     <section class="iv-sec iv-story" style="padding-top:8px">
       ${paras.map(t=>`<p class="rv">${esc(t)}</p>`).join('')}
-      <div class="iv-sign iv-script rv">${esc(names[0])} and ${esc(names[1])}</div>
+      <div class="iv-sign iv-script rv">${esc(names[0])} ${tt('and')} ${esc(names[1])}</div>
     </section>`:''}
 
     <div class="iv-band tall">${artCeleb(p,p.paper,p.dark)}</div>
     <section class="iv-sec iv-dark" style="margin-top:-1px;padding-top:20px">
-      <h2 class="iv-title rv">The Celebration</h2>
-      <div class="iv-caps rv" style="color:var(--gold);margin-top:8px">${esc(d.kicker)}</div>
+      <h2 class="iv-title rv">${tt('celebration')}</h2>
+      <div class="iv-caps rv" style="color:var(--gold);margin-top:8px">${esc(langText(d,'kicker'))}</div>
       <div class="iv-frame rv">${corner('tl')}${corner('tr')}${corner('bl')}${corner('br')}${ornament}
-        <div class="iv-venue">${esc(d.venue)}</div>
-        <div class="iv-caps" style="color:var(--gold);margin-top:8px">${esc(d.area)}</div>
+        <div class="iv-venue">${esc(langText(d,'venue'))}</div>
+        <div class="iv-caps" style="color:var(--gold);margin-top:8px">${esc(langText(d,'area'))}</div>
         ${d.venueDesc?`<p class="desc">${esc(d.venueDesc)}</p>`:''}
         <div class="iv-when">${esc(fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}<br><span style="font-style:italic;opacity:.85">${esc(fmtTime(d.time))}</span></div>
-        <button class="iv-btn-line" data-map><i data-lucide="map"></i>View on map</button>
+        <button class="iv-btn-line" data-map><i data-lucide="map"></i>${tt('map')}</button>
       </div>
     </section>
     <div class="iv-band" style="margin-top:-1px">${artBand(p,p.dark,p.paper)}</div>
 
     ${sched.length?`<section class="iv-sec" style="padding-top:10px">
       <div style="height:70px;margin:0 -26px 10px">${artGarland(p)}</div>
-      <h2 class="iv-title rv">The Day</h2>
-      <div class="iv-caps rv" style="color:var(--gold);margin-top:8px">Programme · ${esc(fmt(date,{weekday:'long',day:'numeric',month:'long'}))}</div>
-      <div class="iv-sub rv" style="max-width:250px;margin:10px auto 0">Our wedding day, from the first toast to the last dance</div>
+      <h2 class="iv-title rv">${tt('theDay')}</h2>
+      <div class="iv-caps rv" style="color:var(--gold);margin-top:8px">${esc(tt('programme',fmt(date,{weekday:'long',day:'numeric',month:'long'})))}</div>
+      <div class="iv-sub rv" style="max-width:250px;margin:10px auto 0">${tt('dayLine')}</div>
       ${date?`<div class="iv-cal rv">${cal.map((n,i)=>i===2?`<span class="hd">${heartSvg(p.accent)}<b>${n}</b></span>`:`<span>${n}</span>`).join('')}</div>`:''}
       <ol class="iv-tl">${sched.map((s,i)=>{
         const ill=`<div class="iv-ill">${blob(p,i+2)}<i data-lucide="${ICONS.includes(s.i)?s.i:'heart'}"></i></div>`;
-        const tx=side=>`<div class="tx ${side}"><div class="tm iv-caps">${esc(fmtTime(s.t))}</div><div class="nm">${esc(s.n)}</div></div>`;
+        const tx=side=>`<div class="tx ${side}"><div class="tm iv-caps">${esc(fmtTime(s.t))}</div><div class="nm">${esc(eventName(s.n))}</div></div>`;
         return `<li class="rv">${i%2? ill : tx('l')}<span class="mk">${heartSvg(p.accent)}</span>${i%2? tx('r') : ill}</li>`;
       }).join('')}</ol>
     </section>`:''}
 
     ${majolica(p)}
     <section class="iv-rsvp" style="text-align:center">
-      <h2 class="iv-title rv" style="font-size:36px">Will you join us?</h2>
-      <div class="iv-sub rv">Kindly reply by ${esc(fmt(parseDate(d.rsvpBy),{day:'numeric',month:'long',year:'numeric'})) || 'soon'}</div>
-      <button class="iv-btn rv" data-rsvp><i data-lucide="mail"></i>RSVP</button>
+      <h2 class="iv-title rv" style="font-size:36px">${tt('join')}</h2>
+      <div class="iv-sub rv">${esc(tt('replyBy',fmt(parseDate(d.rsvpBy),{day:'numeric',month:'long',year:'numeric'}) || tt('soon')))}</div>
+      <button class="iv-btn rv" data-rsvp><i data-lucide="mail"></i>${tt('rsvp')}</button>
     </section>
     ${majolica(p)}
     <footer class="iv-foot">
-      <div class="iv-sub" style="margin:0">With love,</div>
+      <div class="iv-sub" style="margin:0">${tt('withLove')}</div>
       <div class="iv-script" style="font-size:44px;color:var(--ink);margin-top:6px">${esc(names[0])} &amp; ${esc(names[1])}</div>
     </footer>
   </div>
 
   ${sheetHTML(d)}
-  <div class="iv-toast"></div>
+  <div class="iv-toast"></div>${langPillHTML(d)}
 </div>`;
 }
 
@@ -1829,21 +2042,23 @@ function inviteHTML(d, p, intro){
    'painted' wraps the original painted-destination renderer.
    ===================================================================== */
 function tplCtx(d,T){
-  const date=parseDate(d.date), paras=String(d.story||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);
-  return { date, n1:esc(d.p1||'Partner'), n2:esc(d.p2||'Partner'), i1:esc((d.p1||'P').trim()[0]||'P'), i2:esc((d.p2||'P').trim()[0]||'P'),
+  RL=langOf(d);
+  const date=parseDate(d.date), paras=String(d.story||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean), L=k=>langText(d,k);
+  const n1=L('p1')||'Partner', n2=L('p2')||'Partner', ownInv=d.invocation || (RL==='ta'&&T.id==='kanjivaram' ? tt('kj.inv') : T.invocation) || '';
+  return { date, n1:esc(n1), n2:esc(n2), i1:esc(n1.trim()[0]||'P'), i2:esc(n2.trim()[0]||'P'),
     day:date?date.getDate():'', dd:date?String(date.getDate()).padStart(2,'0'):'', mm:date?String(date.getMonth()+1).padStart(2,'0'):'', yy:date?String(date.getFullYear()).slice(2):'',
     month:esc(fmt(date,{month:'long'})), wd:esc(fmt(date,{weekday:'long'})), year:date?date.getFullYear():'',
     long:esc(fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})), short:esc(fmt(date,{day:'numeric',month:'long',year:'numeric'})),
-    time:esc(fmtTime(d.time)), invite:esc(d.invite), venue:esc(d.venue), area:esc(d.area), kicker:esc(d.kicker), desc:esc(d.venueDesc),
-    inv: d.showInv===false ? '' : esc(d.invocation || T.invocation || ''), par1:esc(d.parents1||''), par2:esc(d.parents2||''),
-    paras:paras.map(esc), sched:(d.schedule||[]).filter(s=>s.n||s.t).map(s=>({t:esc(fmtTime(s.t)), n:esc(s.n), i:ICONS.includes(s.i)?s.i:'heart'})),
-    rsvpBy: esc(fmt(parseDate(d.rsvpBy),{day:'numeric',month:'long',year:'numeric'})) || 'soon' };
+    time:esc(fmtTime(d.time)), invite:esc(L('invite')), venue:esc(L('venue')), area:esc(L('area')), kicker:esc(L('kicker')), desc:esc(d.venueDesc),
+    inv: d.showInv===false ? '' : esc(ownInv), par1:esc(L('parents1')||''), par2:esc(L('parents2')||''),
+    paras:paras.map(esc), sched:visibleSched(d).map(s=>({t:esc(fmtTime(s.t)), n:esc(eventName(s.n)), i:ICONS.includes(s.i)?s.i:'heart'})),
+    rsvpBy: esc(fmt(parseDate(d.rsvpBy),{day:'numeric',month:'long',year:'numeric'})) || tt('soon') };
 }
 const CDU=[['d','Days'],['h','Hours'],['m','Minutes'],['s','Seconds']];
-const cdHTML = cls => CDU.map(([k,l])=>`<div class="${cls}"><b data-cd="${k}">0</b><span>${l}</span></div>`).join('');
+const cdHTML = cls => CDU.map(([k])=>`<div class="${cls}"><b data-cd="${k}">0</b><span>${tt(k)}</span></div>`).join('');
 const ico = i => `<i data-lucide="${i}"></i>`;
-const mapBtn = (cls,label='View on map') => `<button class="${cls}" data-map>${ico('map-pin')}${label}</button>`;
-const rsvpBtn = (cls,label='RSVP') => `<button class="${cls}" data-rsvp>${ico('mail')}${label}</button>`;
+const mapBtn = (cls,label=tt('map')) => `<button class="${cls}" data-map>${ico('map-pin')}${label}</button>`;
+const rsvpBtn = (cls,label=tt('rsvp')) => `<button class="${cls}" data-rsvp>${ico('mail')}${label}</button>`;
 
 /* ---------- ornaments ---------- */
 function mToran(p){ let s=`<path d="M0 6 Q200 58 400 6" stroke="${p.gold}" stroke-width="2.4" fill="none"/>`;
@@ -1927,7 +2142,7 @@ shubh:{
   intro:(c,p)=>`<div class="iv-env sv-intro" data-t="${TEMPLATES.shubh.t}" role="button" tabindex="0" aria-label="Open the doors">
     <div class="sv-door l"><div class="sv-frame"></div><div class="sv-emb"><span>ॐ</span></div><i class="sv-ring"></i></div>
     <div class="sv-door r"><div class="sv-frame"></div><div class="sv-emb"><span>ॐ</span></div><i class="sv-ring"></i></div>
-    <div class="sv-top">${mToran(p)}</div><div class="sv-hint">Tap to open</div></div>`,
+    <div class="sv-top">${mToran(p)}</div><div class="sv-hint">${tt('open')}</div></div>`,
   hero:(c,p)=>`<section class="sv-hero" data-hero>
     <div class="sv-silk" data-depth="-10" data-scale="1.06"></div>
     <div class="sv-toran" data-depth="14">${mToran(p)}</div>
@@ -1938,22 +2153,22 @@ shubh:{
         ${c.inv?`<div class="sv-inv hz" style="--i:0">${c.inv}</div>`:''}
         <p class="sv-caps hz" style="--i:1">${c.invite}</p>
         <h1 class="sv-name hz" style="--i:1">${c.n1}</h1>${c.par1?`<p class="sv-par hz" style="--i:1">${c.par1}</p>`:''}
-        <div class="sv-weds hz" style="--i:2">weds</div>
+        <div class="sv-weds hz" style="--i:2">${tt('weds')}</div>
         <h1 class="sv-name hz" style="--i:2">${c.n2}</h1>${c.par2?`<p class="sv-par hz" style="--i:2">${c.par2}</p>`:''}
         <div class="sv-date hz" style="--i:3"><span>${c.wd}</span><b>${c.day}</b><span>${c.month} ${c.year}</span></div>
         <p class="sv-venue hz" style="--i:4">${c.venue}${c.area?' · '+c.area:''}</p>
       </div></div></section>`,
-  body:(c,p)=>`<section class="sv-sec sv-red"><div class="sv-div rv">${mPaisley(p.gold,p.accent2)}<span>Shubh Muhurat</span>${mPaisley(p.gold,p.accent2)}</div>
+  body:(c,p)=>`<section class="sv-sec sv-red"><div class="sv-div rv">${mPaisley(p.gold,p.accent2)}<span>${tt('sv.muhurat')}</span>${mPaisley(p.gold,p.accent2)}</div>
       <div class="sv-cd rv">${cdHTML('sv-dia')}</div><p class="sv-note rv">${c.long} · ${c.time}</p></section>
-    ${c.paras.length?`<section class="sv-sec"><div class="sv-scroll rv"><h2 class="sv-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}<div class="sv-sign">${c.n1} &amp; ${c.n2}</div></div></section>`:''}
-    ${c.sched.length?`<section class="sv-sec"><h2 class="sv-h rv">Wedding Festivities</h2><div class="sv-events">${c.sched.map((s,i)=>`<div class="sv-ev rv" style="--tab:${['#E8B020','#4E8A3A','#D04A8A',p.accent,p.gold,'#E0601E'][i%6]}"><span class="sv-ic">${ico(s.i)}</span><div><b>${s.n}</b><small>${s.t}</small></div></div>`).join('')}</div></section>`:''}
+    ${c.paras.length?`<section class="sv-sec"><div class="sv-scroll rv"><h2 class="sv-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}<div class="sv-sign">${c.n1} &amp; ${c.n2}</div></div></section>`:''}
+    ${c.sched.length?`<section class="sv-sec"><h2 class="sv-h rv">${tt('sv.fest')}</h2><div class="sv-events">${c.sched.map((s,i)=>`<div class="sv-ev rv" style="--tab:${['#E8B020','#4E8A3A','#D04A8A',p.accent,p.gold,'#E0601E'][i%6]}"><span class="sv-ic">${ico(s.i)}</span><div><b>${s.n}</b><small>${s.t}</small></div></div>`).join('')}</div></section>`:''}
     <section class="sv-sec sv-red"><div class="sv-venuecard rv"><div class="sv-pc tl">${mPaisley(p.gold,p.accent2)}</div><div class="sv-pc br">${mPaisley(p.gold,p.accent2)}</div>
-      <small>${c.kicker||'Venue'}</small><h2>${c.venue}</h2><p class="sv-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}${mapBtn('sv-btn ghost')}</div></section>
-    <section class="sv-sec"><h2 class="sv-h rv">Kindly grace the occasion</h2><p class="sv-note dark rv">Please reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('sv-btn')}</div>
-      <div class="sv-foot rv">${mToran(p)}<p>With best compliments from the families of</p><b>${c.n1} &amp; ${c.n2}</b></div></section>` },
+      <small>${c.kicker||tt('venue')}</small><h2>${c.venue}</h2><p class="sv-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}${mapBtn('sv-btn ghost')}</div></section>
+    <section class="sv-sec"><h2 class="sv-h rv">${tt('sv.grace')}</h2><p class="sv-note dark rv">${tt('sv.reply',c.rsvpBy)}</p><div class="rv">${rsvpBtn('sv-btn')}</div>
+      <div class="sv-foot rv">${mToran(p)}<p>${tt('sv.foot')}</p><b>${c.n1} &amp; ${c.n2}${tt('sv.fam')}</b></div></section>` },
 
 mehendi:{
-  intro:(c,p)=>`<div class="iv-env mh-intro" data-t="${TEMPLATES.mehendi.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="mh-bloom">${mMandala(p)}</div><div class="mh-hint">Tap to bloom</div></div>`,
+  intro:(c,p)=>`<div class="iv-env mh-intro" data-t="${TEMPLATES.mehendi.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="mh-bloom">${mMandala(p)}</div><div class="mh-hint">${tt('mh.tap')}</div></div>`,
   hero:(c,p)=>`<section class="mh-hero" data-hero><div class="mh-pat"></div>
     <div class="mh-ring hz" style="--i:0">${mMandala(p,'spin')}<svg class="mh-curve" viewBox="0 0 400 400"><defs><path id="mhc" d="M200 200 m-186 0 a186 186 0 1 1 372 0"/></defs><text><textPath href="#mhc" startOffset="50%" text-anchor="middle">${c.invite}</textPath></text></svg>
       <div class="mh-center"><span class="mh-n">${c.n1}</span><span class="mh-amp">&amp;</span><span class="mh-n">${c.n2}</span></div></div>
@@ -1961,38 +2176,38 @@ mehendi:{
     <div class="mh-vine hz" style="--i:2">${mVine(p.accent)}</div>
     <p class="mh-date hz" style="--i:2">${c.wd} · ${c.short}</p><p class="mh-venue hz" style="--i:3">${c.venue}, ${c.area}</p>
     ${c.par1||c.par2?`<p class="mh-par hz" style="--i:4">${[c.par1,c.par2].filter(Boolean).join(' &nbsp;·&nbsp; ')}</p>`:''}</section>`,
-  body:(c,p)=>`<section class="mh-sec"><div class="mh-vine rv">${mVine(p.accent)}</div><h2 class="mh-h rv">Counting the days</h2><div class="mh-cd rv">${cdHTML('mh-c')}</div></section>
-    ${c.paras.length?`<section class="mh-sec"><div class="mh-card rv"><span class="mh-corner tl"></span><span class="mh-corner br"></span><h2 class="mh-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="mh-sec"><h2 class="mh-h rv">The Celebrations</h2><ol class="mh-tl">${c.sched.map(s=>`<li class="rv"><span class="mh-leaf">${ico(s.i)}</span><div><small>${s.t}</small><b>${s.n}</b></div></li>`).join('')}</ol></section>`:''}
+  body:(c,p)=>`<section class="mh-sec"><div class="mh-vine rv">${mVine(p.accent)}</div><h2 class="mh-h rv">${tt('mh.cd')}</h2><div class="mh-cd rv">${cdHTML('mh-c')}</div></section>
+    ${c.paras.length?`<section class="mh-sec"><div class="mh-card rv"><span class="mh-corner tl"></span><span class="mh-corner br"></span><h2 class="mh-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="mh-sec"><h2 class="mh-h rv">${tt('mh.fest')}</h2><ol class="mh-tl">${c.sched.map(s=>`<li class="rv"><span class="mh-leaf">${ico(s.i)}</span><div><small>${s.t}</small><b>${s.n}</b></div></li>`).join('')}</ol></section>`:''}
     <section class="mh-sec"><div class="mh-arch rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p class="mh-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="mh-when">${c.long} · ${c.time}</p>${mapBtn('mh-btn ghost')}</div></section>
-    <section class="mh-sec mh-end"><div class="mh-vine rv">${mVine(p.accent2)}</div><h2 class="mh-h rv">Will you join us?</h2><p class="rv">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('mh-btn')}</div><p class="mh-sig rv">${c.n1} &amp; ${c.n2}</p></section>` },
+    <section class="mh-sec mh-end"><div class="mh-vine rv">${mVine(p.accent2)}</div><h2 class="mh-h rv">${tt('join')}</h2><p class="rv">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('mh-btn')}</div><p class="mh-sig rv">${c.n1} &amp; ${c.n2}</p></section>` },
 
 kanjivaram:{
   intro:(c,p)=>`<div class="iv-env kj-intro" data-t="${TEMPLATES.kanjivaram.t}" role="button" tabindex="0" aria-label="Light the lamp"><div class="kj-half l"><i class="kj-zari"></i></div><div class="kj-half r"><i class="kj-zari"></i></div>
-    <div class="kj-lampwrap">${mLamp(p)}<span class="kj-glow"></span></div><div class="kj-hint">Tap to light the lamp</div></div>`,
+    <div class="kj-lampwrap">${mLamp(p)}<span class="kj-glow"></span></div><div class="kj-hint">${tt('kj.tap')}</div></div>`,
   hero:(c,p)=>`<section class="kj-hero" data-hero><div class="kj-band top"></div>
     <div class="kj-silk" data-depth="-8" data-scale="1.05"></div>
     <div class="kj-card" data-rot="1"><div class="kj-lamp hz" style="--i:0">${mLamp(p)}<span class="kj-glow on"></span></div>
       ${c.inv?`<p class="kj-inv hz" style="--i:0">${c.inv}</p>`:''}
       <p class="kj-caps hz" style="--i:1">${c.invite}</p>
       <h1 class="kj-name hz" style="--i:1">${c.n1}</h1>${c.par1?`<p class="kj-par hz" style="--i:1">${c.par1}</p>`:''}
-      <div class="kj-weds hz" style="--i:2">with</div>
+      <div class="kj-weds hz" style="--i:2">${tt('with')}</div>
       <h1 class="kj-name hz" style="--i:2">${c.n2}</h1>${c.par2?`<p class="kj-par hz" style="--i:2">${c.par2}</p>`:''}
       <div class="kj-kolam hz" style="--i:3">${mKolam(p.gold)}</div>
       <div class="kj-date hz" style="--i:3"><b>${c.dd}</b><span>${c.month}<br>${c.year}</span><b class="t">${c.time}</b></div>
       <p class="kj-venue hz" style="--i:4">${c.venue}, ${c.area}</p></div>
     <div class="kj-band bottom"></div></section>`,
-  body:(c,p)=>`<section class="kj-sec"><h2 class="kj-h rv">The Muhurtham draws near</h2><div class="kj-cd rv">${cdHTML('kj-t')}</div></section>
-    ${c.paras.length?`<section class="kj-sec light"><div class="kj-pallu rv"><h2 class="kj-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="kj-sec"><h2 class="kj-h rv">Order of Ceremonies</h2><div class="kj-tl">${c.sched.map(s=>`<div class="kj-ev rv"><span class="kj-dot"></span><small>${s.t}</small><b>${s.n}</b></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="kj-sec"><h2 class="kj-h rv">${tt('kj.cd')}</h2><div class="kj-cd rv">${cdHTML('kj-t')}</div></section>
+    ${c.paras.length?`<section class="kj-sec light"><div class="kj-pallu rv"><h2 class="kj-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="kj-sec"><h2 class="kj-h rv">${tt('kj.fest')}</h2><div class="kj-tl">${c.sched.map(s=>`<div class="kj-ev rv"><span class="kj-dot"></span><small>${s.t}</small><b>${s.n}</b></div>`).join('')}</div></section>`:''}
     <section class="kj-sec light"><div class="kj-venue rv"><div class="kj-band thin"></div><small>${c.kicker}</small><h2>${c.venue}</h2><p class="kj-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="kj-when">${c.long}</p>${mapBtn('kj-btn ghost')}<div class="kj-band thin"></div></div></section>
-    <section class="kj-sec"><h2 class="kj-h rv">Your presence is our blessing</h2><p class="kj-note rv">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('kj-btn')}</div><div class="kj-kolam end rv">${mKolam(p.gold)}</div></section>` },
+    <section class="kj-sec"><h2 class="kj-h rv">${tt('kj.rsvp')}</h2><p class="kj-note rv">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('kj-btn')}</div><div class="kj-kolam end rv">${mKolam(p.gold)}</div></section>` },
 
 rajputana:{
   intro:(c,p)=>`<div class="iv-env rj-intro" data-t="${TEMPLATES.rajputana.t}" role="button" tabindex="0" aria-label="Open the window"><div class="rj-wall"></div>
     <div class="rj-win"><svg class="rj-winframe" viewBox="0 0 240 360" preserveAspectRatio="none"><path d="${cuspArch(240,360,9)}" fill="none" stroke="${p.gold}" stroke-width="6"/></svg>
       <div class="rj-shut l"></div><div class="rj-shut r"></div></div>
-    <div class="rj-chh">${[0,1,2].map(()=>`<span></span>`).join('')}</div><div class="rj-hint">Tap to open</div></div>`,
+    <div class="rj-chh">${[0,1,2].map(()=>`<span></span>`).join('')}</div><div class="rj-hint">${tt('open')}</div></div>`,
   hero:(c,p)=>`<section class="rj-hero" data-hero><div class="rj-sky" data-depth="-8" data-scale="1.05"></div><div class="rj-chh top">${[0,1,2,3,4].map(()=>`<span></span>`).join('')}</div>
     <div class="rj-frame" data-rot="1"><svg class="rj-arch" viewBox="0 0 300 520" preserveAspectRatio="none"><path d="${cuspArch(300,520,11)}" fill="var(--paper)" stroke="${p.gold}" stroke-width="4"/><path d="${cuspArch(300,520,11)}" fill="none" stroke="${p.accent}" stroke-width="1.2" transform="translate(14 14) scale(.906 .95)"/></svg>
       <div class="rj-in">${c.inv?`<p class="rj-inv hz" style="--i:0">${c.inv}</p>`:''}<p class="rj-caps hz" style="--i:0">${c.invite}</p>
@@ -2000,114 +2215,134 @@ rajputana:{
         ${c.par1||c.par2?`<p class="rj-par hz" style="--i:2">${[c.par1,c.par2].filter(Boolean).join('<br>')}</p>`:''}
         <div class="rj-date hz" style="--i:3"><span>${c.wd}</span><b>${c.day} ${c.month}</b><span>${c.year}</span></div><p class="rj-venue hz" style="--i:4">${c.venue} · ${c.area}</p></div></div>
     <div class="rj-ele" data-depth="16">${mElephant(p.accent,p.gold)}${mElephant(p.accent,p.gold,1)}</div></section>`,
-  body:(c,p)=>`<section class="rj-sec"><h2 class="rj-h rv">The Royal Countdown</h2><div class="rj-cd rv">${cdHTML('rj-w')}</div></section>
-    ${c.paras.length?`<section class="rj-sec"><div class="rj-card rv"><h2 class="rj-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="rj-sec tint"><h2 class="rj-h rv">Royal Itinerary</h2>${c.sched.map((s,i)=>`<div class="rj-ev rv"><span class="rj-n">${['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'][i]}</span><div><b>${s.n}</b><small>${s.t}</small></div><span class="rj-ic">${ico(s.i)}</span></div>`).join('')}</section>`:''}
+  body:(c,p)=>`<section class="rj-sec"><h2 class="rj-h rv">${tt('rj.cd')}</h2><div class="rj-cd rv">${cdHTML('rj-w')}</div></section>
+    ${c.paras.length?`<section class="rj-sec"><div class="rj-card rv"><h2 class="rj-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="rj-sec tint"><h2 class="rj-h rv">${tt('rj.fest')}</h2>${c.sched.map((s,i)=>`<div class="rj-ev rv"><span class="rj-n">${['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'][i]}</span><div><b>${s.n}</b><small>${s.t}</small></div><span class="rj-ic">${ico(s.i)}</span></div>`).join('')}</section>`:''}
     <section class="rj-sec"><div class="rj-card arch rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p class="rj-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="rj-when">${c.long} · ${c.time}</p>${mapBtn('rj-btn ghost')}</div></section>
-    <section class="rj-sec tint"><h2 class="rj-h rv">Your presence is requested</h2><p class="rv">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('rj-btn')}</div><div class="rj-ele small rv">${mElephant(p.accent,p.gold)}${mElephant(p.accent,p.gold,1)}</div></section>` },
+    <section class="rj-sec tint"><h2 class="rj-h rv">${tt('rj.rsvp')}</h2><p class="rv">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('rj-btn')}</div><div class="rj-ele small rv">${mElephant(p.accent,p.gold)}${mElephant(p.accent,p.gold,1)}</div></section>` },
 
 phulkari:{
-  intro:(c,p)=>`<div class="iv-env pk-intro" data-t="${TEMPLATES.phulkari.t}" role="button" tabindex="0" aria-label="Lift the dupatta"><div class="pk-drape"><svg class="pk-cloth" preserveAspectRatio="none"><defs>${phulTile('pki',p)}</defs><rect width="100%" height="100%" fill="url(#pki)"/></svg><div class="pk-edge"></div><div class="pk-tassels">${'<i></i>'.repeat(14)}</div></div><div class="pk-hint">Tap to lift the veil</div></div>`,
+  intro:(c,p)=>`<div class="iv-env pk-intro" data-t="${TEMPLATES.phulkari.t}" role="button" tabindex="0" aria-label="Lift the dupatta"><div class="pk-drape"><svg class="pk-cloth" preserveAspectRatio="none"><defs>${phulTile('pki',p)}</defs><rect width="100%" height="100%" fill="url(#pki)"/></svg><div class="pk-edge"></div><div class="pk-tassels">${'<i></i>'.repeat(14)}</div></div><div class="pk-hint">${tt('pk.tap')}</div></div>`,
   hero:(c,p)=>`<section class="pk-hero" data-hero><svg class="pk-band" preserveAspectRatio="none"><defs>${phulTile('pkb'+(++uid),p).replace(/id="(pkb\d+)"/,'id="$1"')}</defs><rect width="100%" height="100%" fill="url(#pkb${uid})"/></svg>
-    <div class="pk-card"><p class="pk-label hz" style="--i:0">${TEMPLATES.phulkari.label}</p>${c.inv?`<p class="pk-inv hz" style="--i:0">${c.inv}</p>`:''}
+    <div class="pk-card"><p class="pk-label hz" style="--i:0">${tt('pk.label')}</p>${c.inv?`<p class="pk-inv hz" style="--i:0">${c.inv}</p>`:''}
       <p class="pk-caps hz" style="--i:1">${c.invite}</p><h1 class="pk-name hz" style="--i:1">${c.n1}</h1>${c.par1?`<p class="pk-par hz">${c.par1}</p>`:''}
       <div class="pk-amp hz" style="--i:2"><i></i><span>&amp;</span><i></i></div><h1 class="pk-name hz" style="--i:2">${c.n2}</h1>${c.par2?`<p class="pk-par hz">${c.par2}</p>`:''}
       <div class="pk-date hz" style="--i:3"><b>${c.day}</b><div><span>${c.month}</span><span>${c.wd} · ${c.year}</span></div></div>
       <p class="pk-venue hz" style="--i:4">${c.venue}, ${c.area}</p></div></section>`,
-  body:(c,p)=>`<section class="pk-sec"><h2 class="pk-h rv">Dhol is almost here</h2><div class="pk-cd rv">${cdHTML('pk-b')}</div></section>
-    ${c.paras.length?`<section class="pk-sec cream"><div class="pk-story rv"><h2 class="pk-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="pk-sec"><h2 class="pk-h rv">Wedding Week</h2><div class="pk-grid">${c.sched.map((s,i)=>`<div class="pk-ev rv" style="--c:${[p.accent2,p.c3,p.c4,'#F2C14E'][i%4]}">${ico(s.i)}<b>${s.n}</b><small>${s.t}</small></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="pk-sec"><h2 class="pk-h rv">${tt('pk.cd')}</h2><div class="pk-cd rv">${cdHTML('pk-b')}</div></section>
+    ${c.paras.length?`<section class="pk-sec cream"><div class="pk-story rv"><h2 class="pk-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="pk-sec"><h2 class="pk-h rv">${tt('pk.fest')}</h2><div class="pk-grid">${c.sched.map((s,i)=>`<div class="pk-ev rv" style="--c:${[p.accent2,p.c3,p.c4,'#F2C14E'][i%4]}">${ico(s.i)}<b>${s.n}</b><small>${s.t}</small></div>`).join('')}</div></section>`:''}
     <section class="pk-sec cream"><div class="pk-venue rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p>${c.area}</p>${c.desc?`<p class="pk-d">${c.desc}</p>`:''}<p class="pk-when">${c.long} · ${c.time}</p>${mapBtn('pk-btn ghost')}</div></section>
-    <section class="pk-sec"><h2 class="pk-h rv">Balle balle — will you come?</h2><p class="pk-note rv">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('pk-btn')}</div></section>` },
+    <section class="pk-sec"><h2 class="pk-h rv">${tt('pk.rsvp')}</h2><p class="pk-note rv">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('pk-btn')}</div></section>` },
 
 noor:{
   intro:(c,p)=>`<div class="iv-env nr-intro" data-t="${TEMPLATES.noor.t}" role="button" tabindex="0" aria-label="Open the screen"><svg class="nr-half l" preserveAspectRatio="none"><defs>${starTile('nrl',p.gold)}</defs><rect width="100%" height="100%" fill="${p.accent}"/><rect width="100%" height="100%" fill="url(#nrl)"/></svg><svg class="nr-half r" preserveAspectRatio="none"><defs>${starTile('nrr',p.gold)}</defs><rect width="100%" height="100%" fill="${p.accent}"/><rect width="100%" height="100%" fill="url(#nrr)"/></svg>
-    <div class="nr-lamps">${[0,1,2,3,4].map(i=>`<span class="nr-l" style="--i:${i}">${mLanternSvg(p.gold,p.accent2)}</span>`).join('')}</div><div class="nr-hint">Tap to open</div></div>`,
+    <div class="nr-lamps">${[0,1,2,3,4].map(i=>`<span class="nr-l" style="--i:${i}">${mLanternSvg(p.gold,p.accent2)}</span>`).join('')}</div><div class="nr-hint">${tt('open')}</div></div>`,
   hero:(c,p)=>`<section class="nr-hero" data-hero><svg class="nr-tiles" data-depth="-8" data-scale="1.06" preserveAspectRatio="none"><defs>${starTile('nrt'+(++uid),p.gold)}</defs><rect width="100%" height="100%" fill="url(#nrt${uid})" opacity=".35"/></svg>
     <div class="nr-lamps hang" data-depth="18">${[0,1,2].map(i=>`<span class="nr-l" style="--i:${i}">${mLanternSvg(p.gold,p.accent2)}</span>`).join('')}</div>
     <div class="nr-arch" data-rot="1"><div class="nr-in">${mCrescent(p.gold)}${c.inv?`<p class="nr-inv hz" style="--i:0" dir="rtl">${c.inv}</p>`:''}<p class="nr-caps hz" style="--i:1">${c.invite}</p>
       <h1 class="nr-name hz" style="--i:1">${c.n1}</h1>${c.par1?`<p class="nr-par hz">${c.par1}</p>`:''}<div class="nr-amp hz" style="--i:2">&amp;</div><h1 class="nr-name hz" style="--i:2">${c.n2}</h1>${c.par2?`<p class="nr-par hz">${c.par2}</p>`:''}
       <div class="nr-date hz" style="--i:3">${c.wd} · ${c.short}</div><p class="nr-venue hz" style="--i:4">${c.venue}, ${c.area}</p></div></div></section>`,
-  body:(c,p)=>`<section class="nr-sec"><h2 class="nr-h rv">Until the Nikah</h2><div class="nr-cd rv">${cdHTML('nr-s')}</div></section>
-    ${c.paras.length?`<section class="nr-sec light"><div class="nr-card rv"><h2 class="nr-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="nr-sec"><h2 class="nr-h rv">Programme</h2>${c.sched.map(s=>`<div class="nr-ev rv"><span class="nr-st">${ico(s.i)}</span><b>${s.n}</b><small>${s.t}</small></div>`).join('')}</section>`:''}
+  body:(c,p)=>`<section class="nr-sec"><h2 class="nr-h rv">${tt('nr.cd')}</h2><div class="nr-cd rv">${cdHTML('nr-s')}</div></section>
+    ${c.paras.length?`<section class="nr-sec light"><div class="nr-card rv"><h2 class="nr-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="nr-sec"><h2 class="nr-h rv">${tt('nr.fest')}</h2>${c.sched.map(s=>`<div class="nr-ev rv"><span class="nr-st">${ico(s.i)}</span><b>${s.n}</b><small>${s.t}</small></div>`).join('')}</section>`:''}
     <section class="nr-sec light"><div class="nr-card arch rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p class="nr-area">${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="nr-when">${c.long} · ${c.time}</p>${mapBtn('nr-btn ghost')}</div></section>
-    <section class="nr-sec"><h2 class="nr-h rv">With duas and love</h2><p class="nr-note rv">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('nr-btn')}</div></section>` },
+    <section class="nr-sec"><h2 class="nr-h rv">${tt('nr.rsvp')}</h2><p class="nr-note rv">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('nr-btn')}</div></section>` },
 
 alpona:{
-  intro:(c,p)=>`<div class="iv-env al-intro" data-t="${TEMPLATES.alpona.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="al-draw">${mAlpona('#FFFFFF')}</div><div class="al-fish">${mFish('#FFFFFF')}</div><div class="al-hint">Tap to begin</div></div>`,
+  intro:(c,p)=>`<div class="iv-env al-intro" data-t="${TEMPLATES.alpona.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="al-draw">${mAlpona('#FFFFFF')}</div><div class="al-fish">${mFish('#FFFFFF')}</div><div class="al-hint">${tt('begin')}</div></div>`,
   hero:(c,p)=>`<section class="al-hero" data-hero><div class="al-bg">${mAlpona('rgba(255,255,255,.85)','drawn spin')}</div>
     <div class="al-in">${c.inv?`<p class="al-inv hz" style="--i:0">${c.inv}</p>`:''}<p class="al-caps hz" style="--i:1">${c.invite}</p>
       <h1 class="al-name hz" style="--i:1">${c.n1}</h1><div class="al-fishs hz" style="--i:2">${mFish('#FFFFFF')}</div><h1 class="al-name hz" style="--i:2">${c.n2}</h1>
       ${c.par1||c.par2?`<p class="al-par hz" style="--i:3">${[c.par1,c.par2].filter(Boolean).join(' · ')}</p>`:''}
       <p class="al-date hz" style="--i:3">${c.wd}, ${c.short}</p><p class="al-venue hz" style="--i:4">${c.venue} · ${c.area}</p></div></section>`,
-  body:(c,p)=>`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">Shubho Muhurto</h2><div class="al-cd">${cdHTML('al-o')}</div></div></section>
-    ${c.paras.length?`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">Anushthan</h2>${c.sched.map(s=>`<div class="al-ev"><span>${ico(s.i)}</span><b>${s.n}</b><small>${s.t}</small></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">${tt('al.cd')}</h2><div class="al-cd">${cdHTML('al-o')}</div></div></section>
+    ${c.paras.length?`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="al-sec"><div class="al-paar rv"><h2 class="al-h">${tt('al.fest')}</h2>${c.sched.map(s=>`<div class="al-ev"><span>${ico(s.i)}</span><b>${s.n}</b><small>${s.t}</small></div>`).join('')}</div></section>`:''}
     <section class="al-sec red"><div class="al-venue rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p>${c.area}</p>${c.desc?`<p class="al-d">${c.desc}</p>`:''}<p>${c.long} · ${c.time}</p>${mapBtn('al-btn ghost')}</div></section>
-    <section class="al-sec"><h2 class="al-h rv">Asbe kintu!</h2><p class="rv al-note">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('al-btn')}</div><div class="al-end rv">${mFish(p.accent)}</div></section>` },
+    <section class="al-sec"><h2 class="al-h rv">${tt('al.rsvp')}</h2><p class="rv al-note">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('al-btn')}</div><div class="al-end rv">${mFish(p.accent)}</div></section>` },
 
 deco:{
   intro:(c,p)=>`<div class="iv-env dc-intro" data-t="${TEMPLATES.deco.t}" role="button" tabindex="0" aria-label="Open the gates"><div class="dc-rays"></div><div class="dc-gate l"><i></i></div><div class="dc-gate r"><i></i></div>
-    <div class="dc-mono"><span>${c.i1}</span><span class="amp">&amp;</span><span>${c.i2}</span></div><div class="dc-hint">Tap to open</div></div>`,
+    <div class="dc-mono"><span>${c.i1}</span><span class="amp">&amp;</span><span>${c.i2}</span></div><div class="dc-hint">${tt('open')}</div></div>`,
   hero:(c,p)=>`<section class="dc-hero" data-hero><div class="dc-sun" data-depth="-10"></div>
     <div class="dc-frame" data-rot="1"><span class="dc-c tl"></span><span class="dc-c tr"></span><span class="dc-c bl"></span><span class="dc-c br"></span>
       <div class="dc-fan hz" style="--i:0">${decoFan(p.gold)}</div><p class="dc-caps hz" style="--i:0">${c.invite}</p>
-      <h1 class="dc-name hz" style="--i:1">${c.n1}</h1><div class="dc-amp hz" style="--i:1"><i></i>and<i></i></div><h1 class="dc-name hz" style="--i:2">${c.n2}</h1>
+      <h1 class="dc-name hz" style="--i:1">${c.n1}</h1><div class="dc-amp hz" style="--i:1"><i></i>${tt('and')}<i></i></div><h1 class="dc-name hz" style="--i:2">${c.n2}</h1>
       <div class="dc-date hz" style="--i:3"><span>${c.dd}</span><i></i><span>${c.mm}</span><i></i><span>${c.yy}</span></div>
       <p class="dc-venue hz" style="--i:4">${c.venue} · ${c.area}</p><div class="dc-fan flip hz" style="--i:4">${decoFan(p.gold)}</div></div></section>`,
-  body:(c,p)=>`<section class="dc-sec"><h2 class="dc-h rv">The Countdown</h2><div class="dc-cd rv">${cdHTML('dc-s')}</div></section>
-    ${c.paras.length?`<section class="dc-sec"><div class="dc-box rv"><h2 class="dc-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="dc-sec"><h2 class="dc-h rv">The Evening</h2><div class="dc-list rv">${c.sched.map(s=>`<div class="dc-row"><b>${s.n}</b><i></i><span>${s.t}</span></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="dc-sec"><h2 class="dc-h rv">${tt('dc.cd')}</h2><div class="dc-cd rv">${cdHTML('dc-s')}</div></section>
+    ${c.paras.length?`<section class="dc-sec"><div class="dc-box rv"><h2 class="dc-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="dc-sec"><h2 class="dc-h rv">${tt('dc.fest')}</h2><div class="dc-list rv">${c.sched.map(s=>`<div class="dc-row"><b>${s.n}</b><i></i><span>${s.t}</span></div>`).join('')}</div></section>`:''}
     <section class="dc-sec"><div class="dc-box rv"><div class="dc-fan">${decoFan(p.gold)}</div><small>${c.kicker}</small><h2 class="dc-v">${c.venue}</h2><p>${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="dc-when">${c.long} · ${c.time}</p>${mapBtn('dc-btn ghost')}</div></section>
-    <section class="dc-sec"><h2 class="dc-h rv">Black tie · RSVP</h2><p class="rv dc-note">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('dc-btn','Reply')}</div></section>` },
+    <section class="dc-sec"><h2 class="dc-h rv">${tt('dc.rsvp')}</h2><p class="rv dc-note">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('dc-btn',tt('dc.btn'))}</div></section>` },
 
 editorial:{
-  intro:(c,p)=>`<div class="iv-env ed-intro" data-t="${TEMPLATES.editorial.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="ed-lines"><span><i>${c.n1}</i></span><span><i class="it">and</i></span><span><i>${c.n2}</i></span></div>
-    <div class="ed-tick"><div>${('SAVE THE DATE ✦ '+c.dd+'.'+c.mm+'.'+c.yy+' ✦ ').repeat(6)}</div></div><div class="ed-hint">Tap to open ↓</div></div>`,
+  intro:(c,p)=>`<div class="iv-env ed-intro" data-t="${TEMPLATES.editorial.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="ed-lines"><span><i>${c.n1}</i></span><span><i class="it">${tt('and')}</i></span><span><i>${c.n2}</i></span></div>
+    <div class="ed-tick"><div>${(tt('ed.save')+' ✦ '+c.dd+'.'+c.mm+'.'+c.yy+' ✦ ').repeat(6)}</div></div><div class="ed-hint">${tt('ed.tap')}</div></div>`,
   hero:(c,p)=>`<section class="ed-hero" data-hero><p class="ed-top hz" style="--i:0"><span>No. 01</span><span>${c.invite}</span></p>
     <h1 class="ed-big hz" style="--i:1">${c.n1}<em>&amp;</em>${c.n2}</h1>
     <div class="ed-date hz" style="--i:2">${c.dd}<sup>.</sup>${c.mm}<sup>.</sup>${c.yy}</div>
-    <div class="ed-meta hz" style="--i:3"><div><small>When</small><b>${c.wd}, ${c.time}</b></div><div><small>Where</small><b>${c.venue}</b><span>${c.area}</span></div></div>
+    <div class="ed-meta hz" style="--i:3"><div><small>${tt('ed.when')}</small><b>${c.wd}, ${c.time}</b></div><div><small>${tt('ed.where')}</small><b>${c.venue}</b><span>${c.area}</span></div></div>
     <div class="ed-tick dark"><div>${(c.n1+' ✦ '+c.n2+' ✦ ').repeat(8)}</div></div></section>`,
-  body:(c,p)=>`<section class="ed-sec"><p class="ed-num rv">02 — Countdown</p><div class="ed-cd rv">${cdHTML('ed-u')}</div></section>
-    ${c.paras.length?`<section class="ed-sec"><p class="ed-num rv">03 — Our story</p><blockquote class="ed-pull rv">“${c.paras[0]}”</blockquote>${c.paras.slice(1).map(t=>`<p class="ed-p rv">${t}</p>`).join('')}</section>`:''}
-    ${c.sched.length?`<section class="ed-sec"><p class="ed-num rv">04 — Programme</p><table class="ed-tbl rv">${c.sched.map(s=>`<tr><td>${s.t}</td><td>${s.n}</td></tr>`).join('')}</table></section>`:''}
-    <section class="ed-sec ink"><p class="ed-num rv">05 — Venue</p><h2 class="ed-v rv">${c.venue}</h2><p class="rv">${c.area}</p>${c.desc?`<p class="ed-p rv">${c.desc}</p>`:''}<div class="rv">${mapBtn('ed-link light','Directions →')}</div></section>
-    <section class="ed-sec"><p class="ed-num rv">06 — RSVP</p><h2 class="ed-v rv">Reply by ${c.rsvpBy}.</h2><div class="rv">${rsvpBtn('ed-link','Respond →')}</div><p class="ed-sig rv">${c.n1} &amp; ${c.n2}</p></section>` },
+  body:(c,p)=>`<section class="ed-sec"><p class="ed-num rv">${tt('ed.cd')}</p><div class="ed-cd rv">${cdHTML('ed-u')}</div></section>
+    ${c.paras.length?`<section class="ed-sec"><p class="ed-num rv">${tt('ed.story')}</p><blockquote class="ed-pull rv">“${c.paras[0]}”</blockquote>${c.paras.slice(1).map(t=>`<p class="ed-p rv">${t}</p>`).join('')}</section>`:''}
+    ${c.sched.length?`<section class="ed-sec"><p class="ed-num rv">${tt('ed.fest')}</p><table class="ed-tbl rv">${c.sched.map(s=>`<tr><td>${s.t}</td><td>${s.n}</td></tr>`).join('')}</table></section>`:''}
+    <section class="ed-sec ink"><p class="ed-num rv">${tt('ed.venue')}</p><h2 class="ed-v rv">${c.venue}</h2><p class="rv">${c.area}</p>${c.desc?`<p class="ed-p rv">${c.desc}</p>`:''}<div class="rv">${mapBtn('ed-link light',tt('ed.dir'))}</div></section>
+    <section class="ed-sec"><p class="ed-num rv">${tt('ed.rsvp')}</p><h2 class="ed-v rv">${tt('ed.reply',c.rsvpBy)}</h2><div class="rv">${rsvpBtn('ed-link',tt('ed.btn'))}</div><p class="ed-sig rv">${c.n1} &amp; ${c.n2}</p></section>` },
 
 boho:{
-  intro:(c,p)=>`<div class="iv-env bh-intro" data-t="${TEMPLATES.boho.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="bh-archgrow"><span class="bh-sun"></span></div>${mPampas(p.gold)}${mPampas(p.gold,1)}<div class="bh-hint">Tap to begin</div></div>`,
+  intro:(c,p)=>`<div class="iv-env bh-intro" data-t="${TEMPLATES.boho.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="bh-archgrow"><span class="bh-sun"></span></div>${mPampas(p.gold)}${mPampas(p.gold,1)}<div class="bh-hint">${tt('begin')}</div></div>`,
   hero:(c,p)=>`<section class="bh-hero" data-hero><div class="bh-arch3"><i></i><i></i><i></i></div><span class="bh-sun big" data-depth="-8"></span>
     <div class="bh-pampas l" data-depth="14">${mPampas(p.gold)}</div><div class="bh-pampas r" data-depth="14">${mPampas(p.gold,1)}</div>
     <div class="bh-in"><p class="bh-caps hz" style="--i:0">${c.invite}</p><h1 class="bh-name hz" style="--i:1">${c.n1}</h1><div class="bh-amp hz" style="--i:1">&amp;</div><h1 class="bh-name hz" style="--i:2">${c.n2}</h1>
       <p class="bh-date hz" style="--i:3">${c.wd} · ${c.short}</p><p class="bh-venue hz" style="--i:4">${c.venue}, ${c.area}</p></div></section>`,
-  body:(c,p)=>`<section class="bh-sec"><h2 class="bh-h rv">Soon, under the sun</h2><div class="bh-cd rv">${cdHTML('bh-a')}</div></section>
-    ${c.paras.length?`<section class="bh-sec"><div class="bh-card sage rv"><h2 class="bh-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="bh-sec"><h2 class="bh-h rv">The Day</h2><div class="bh-pills">${c.sched.map(s=>`<div class="bh-pill rv">${ico(s.i)}<b>${s.n}</b><span>${s.t}</span></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="bh-sec"><h2 class="bh-h rv">${tt('bh.cd')}</h2><div class="bh-cd rv">${cdHTML('bh-a')}</div></section>
+    ${c.paras.length?`<section class="bh-sec"><div class="bh-card sage rv"><h2 class="bh-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="bh-sec"><h2 class="bh-h rv">${tt('bh.fest')}</h2><div class="bh-pills">${c.sched.map(s=>`<div class="bh-pill rv">${ico(s.i)}<b>${s.n}</b><span>${s.t}</span></div>`).join('')}</div></section>`:''}
     <section class="bh-sec"><div class="bh-card terra rv"><small>${c.kicker}</small><h2>${c.venue}</h2><p>${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="bh-when">${c.long} · ${c.time}</p>${mapBtn('bh-btn light')}</div></section>
-    <section class="bh-sec"><h2 class="bh-h rv">Come celebrate</h2><p class="rv bh-note">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('bh-btn')}</div><div class="bh-end rv">${mPampas(p.gold)}${mPampas(p.gold,1)}</div></section>` },
+    <section class="bh-sec"><h2 class="bh-h rv">${tt('bh.rsvp')}</h2><p class="rv bh-note">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('bh-btn')}</div><div class="bh-end rv">${mPampas(p.gold)}${mPampas(p.gold,1)}</div></section>` },
 
 celestial:{
   intro:(c,p)=>`<div class="iv-env cl-intro" data-t="${TEMPLATES.celestial.t}" role="button" tabindex="0" aria-label="Open the invitation"><div class="cl-warp">${Array.from({length:70},(_,i)=>`<i style="--a:${(i*137.5)%360}deg;--d:${((i*.37)%1.4).toFixed(2)}s;--l:${(40+(i*53)%90)}px"></i>`).join('')}</div>
-    <div class="cl-title"><span>${c.n1}</span><em>&amp;</em><span>${c.n2}</span></div><div class="cl-hint">Tap to begin</div><div class="cl-flash"></div></div>`,
+    <div class="cl-title"><span>${c.n1}</span><em>&amp;</em><span>${c.n2}</span></div><div class="cl-hint">${tt('begin')}</div><div class="cl-flash"></div></div>`,
   hero:(c,p)=>`<section class="cl-hero" data-hero><svg class="cl-const" data-depth="10" viewBox="0 0 300 200"><g stroke="${p.accent2}" stroke-width=".8" opacity=".6" fill="none"><path d="M20 40 L70 20 L120 60 L170 30 L230 70 L280 40"/><path d="M40 170 L90 140 L150 160 L210 130 L270 160"/></g>${[[20,40],[70,20],[120,60],[170,30],[230,70],[280,40],[40,170],[90,140],[150,160],[210,130],[270,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}</svg>
     <div class="cl-glass" data-rot="1"><p class="cl-caps hz" style="--i:0">${c.invite}</p><h1 class="cl-name hz" style="--i:1">${c.n1}</h1><div class="cl-amp hz" style="--i:1">&amp;</div><h1 class="cl-name hz" style="--i:2">${c.n2}</h1>
       <div class="cl-date hz" style="--i:3"><b>${c.day}</b><span>${c.month}<br>${c.year}</span></div><p class="cl-venue hz" style="--i:4">${c.venue} · ${c.area}</p></div></section>`,
-  body:(c,p)=>`<section class="cl-sec"><h2 class="cl-h rv">Written in the stars</h2><div class="cl-cd rv">${cdHTML('cl-o')}</div></section>
-    ${c.paras.length?`<section class="cl-sec"><div class="cl-glass card rv"><h2 class="cl-h">Our Story</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
-    ${c.sched.length?`<section class="cl-sec"><h2 class="cl-h rv">Orbit of the day</h2><div class="cl-orbit">${c.sched.map(s=>`<div class="cl-ev rv"><span class="cl-planet">${ico(s.i)}</span><div><small>${s.t}</small><b>${s.n}</b></div></div>`).join('')}</div></section>`:''}
+  body:(c,p)=>`<section class="cl-sec"><h2 class="cl-h rv">${tt('cl.cd')}</h2><div class="cl-cd rv">${cdHTML('cl-o')}</div></section>
+    ${c.paras.length?`<section class="cl-sec"><div class="cl-glass card rv"><h2 class="cl-h">${tt('story')}</h2>${c.paras.map(t=>`<p>${t}</p>`).join('')}</div></section>`:''}
+    ${c.sched.length?`<section class="cl-sec"><h2 class="cl-h rv">${tt('cl.fest')}</h2><div class="cl-orbit">${c.sched.map(s=>`<div class="cl-ev rv"><span class="cl-planet">${ico(s.i)}</span><div><small>${s.t}</small><b>${s.n}</b></div></div>`).join('')}</div></section>`:''}
     <section class="cl-sec"><div class="cl-glass card rv"><small>${c.kicker}</small><h2 class="cl-v">${c.venue}</h2><p>${c.area}</p>${c.desc?`<p>${c.desc}</p>`:''}<p class="cl-when">${c.long} · ${c.time}</p>${mapBtn('cl-btn ghost')}</div></section>
-    <section class="cl-sec"><h2 class="cl-h rv">Join our universe</h2><p class="rv cl-note">Kindly reply by ${c.rsvpBy}</p><div class="rv">${rsvpBtn('cl-btn')}</div></section>` }
+    <section class="cl-sec"><h2 class="cl-h rv">${tt('cl.rsvp')}</h2><p class="rv cl-note">${tt('replyBy',c.rsvpBy)}</p><div class="rv">${rsvpBtn('cl-btn')}</div></section>` }
 };
 
-function tplVars(p){ return `--paper:${p.paper};--paper2:${p.paper2};--ink:${p.ink};--ink-soft:${p.inkSoft};--accent:${p.accent};--accent2:${p.accent2};--gold:${p.gold};--dark:${p.dark};--dark-ink:${p.darkInk};--petal:${p.petal};--leaf:${p.leaf};--c3:${p.c3||p.petalCenter};--c4:${p.c4||p.leaf};--f-display:${p.display};--f-script:${p.script};`; }
+function tplVars(p){ return `--paper:${p.paper};--paper2:${p.paper2};--ink:${p.ink};--ink-soft:${p.inkSoft};--accent:${p.accent};--accent2:${p.accent2};--gold:${p.gold};--dark:${p.dark};--dark-ink:${p.darkInk};--petal:${p.petal};--leaf:${p.leaf};--c3:${p.c3||p.petalCenter};--c4:${p.c4||p.leaf};--f-display:${taF(p.display)};--f-script:${taF(p.script)};`; }
+const PHOTO_SHAPE = {shubh:'arch', kanjivaram:'arch', rajputana:'arch', noor:'arch', boho:'arch', mehendi:'circle', phulkari:'circle', alpona:'circle', celestial:'circle', deco:'rect', editorial:'rect'};
 function tplHTML(T,d,p,intro){
   const c=tplCtx(d,T), M=TPL[T.id];
-  return `<div class="iv tpl t-${T.id}${T.dark?' dark-sheet':''}${T.fxBehind?' fx-behind':''}${intro?'':' ready static'}${p.fx?' tilt3d':''}" style="${tplVars(p)}">
-    ${intro?M.intro(c,p):''}<div class="iv-scroll">${M.hero(c,p)}${M.body(c,p)}</div>${sheetHTML(d)}<div class="iv-toast"></div></div>`;
+  const env = intro ? M.intro(c,p).replace('>', '>'+dearEnvHTML(d)) : '';
+  return `<div class="iv tpl t-${T.id}${T.dark?' dark-sheet':''}${T.fxBehind?' fx-behind':''}${intro?'':' ready static'}${p.fx?' tilt3d':''}" lang="${RL}" style="${tplVars(p)}">
+    ${env}<div class="iv-scroll">${dearHTML(d)}${M.hero(c,p)}${photoHTML(d,PHOTO_SHAPE[T.id])}${M.body(c,p)}</div>${sheetHTML(d)}<div class="iv-toast"></div>${langPillHTML(d)}</div>`;
 }
-function tplThumb(T,d,cw){ const p=tplPalette(T,cw), c=tplCtx(d,T); return `<div class="iv tpl t-${T.id} ready static thumb" style="${tplVars(p)}"><div class="iv-scroll">${TPL[T.id].hero(c,p)}</div></div>`; }
+function tplThumb(T,d,cw){ const p=tplPalette(T,cw), c=tplCtx({...d, lang:'en', guest:null},T); return `<div class="iv tpl t-${T.id} ready static thumb" style="${tplVars(p)}"><div class="iv-scroll">${TPL[T.id].hero(c,p)}</div></div>`; }
+
+/* Personal greeting for a guest link ("Dear Ravi Mama & family,"): a band above the hero and a label on the closed envelope. */
+function dearHTML(d){
+  if (!d.guest || !d.guest.name) return '';
+  return `<div class="iv-dear"><span class="k">${esc(tt('title'))}</span><b>${esc(tt('dear', d.guest.name))}</b><span class="s">${esc(tt('dearSub'))}</span></div>`;
+}
+function dearEnvHTML(d){ return d.guest && d.guest.name ? `<div class="iv-dear-env"><span>${esc(tt('dear', d.guest.name))}</span></div>` : ''; }
+/* தமிழ் / English switch, only on bilingual invitations. */
+function langPillHTML(d){
+  if (!d.bi) return '';
+  return `<div class="iv-lang" role="group" aria-label="Language"><button type="button" data-lang="ta" lang="ta" aria-pressed="${RL==='ta'}">தமிழ்</button><button type="button" data-lang="en" lang="en" aria-pressed="${RL==='en'}">English</button></div>`;
+}
+/* The couple's photo: a small on-device JPEG, framed to suit the design. */
+const isPhoto = v => typeof v === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(v) && v.length < 200000;
+function photoHTML(d, shape='circle'){
+  if (!isPhoto(d.photo)) return '';
+  return `<section class="iv-photo ph-${shape}"><figure class="ph-frame rv"><img src="${d.photo}" alt="${esc(tt('photoAlt'))}" decoding="async" /></figure></section>`;
+}
 
 function sheetHTML(d){
   const hasRsvp = d.rsvpPhone || d.rsvpEmail;
@@ -2116,18 +2351,18 @@ function sheetHTML(d){
     <div class="pn" role="dialog" aria-modal="true" aria-label="RSVP">
       <div class="hdl"></div><button class="x" data-close aria-label="Close"><i data-lucide="x"></i></button>
       <form class="iv-form" novalidate style="text-align:center">
-        <div class="iv-caps" style="color:var(--gold)">Répondez s’il vous plaît</div>
-        <div class="iv-title" style="font-size:32px;margin-top:6px">Kindly reply</div>
-        <div class="iv-f"><label class="iv-caps">Your name<input class="iv-in" name="gname" autocomplete="name" maxlength="60" style="margin-top:8px" /></label></div>
-        <div class="iv-f"><span class="lb iv-caps">Will you attend?</span><div class="iv-ch">
-          <label><input type="radio" name="att" value="yes" checked /><span>Joyfully accepts</span></label>
-          <label><input type="radio" name="att" value="no" /><span>Regretfully declines</span></label></div></div>
-        <div class="iv-f iv-guests"><span class="lb iv-caps">Guests including you</span><div class="iv-step"><button type="button" data-g="-1" aria-label="Fewer"><i data-lucide="minus"></i></button><b class="iv-gc" style="font-family:var(--f-display);font-size:22px;font-weight:500">1</b><button type="button" data-g="1" aria-label="More"><i data-lucide="plus"></i></button></div></div>
-        <div class="iv-f"><label class="iv-caps">A note <span style="text-transform:none;letter-spacing:0;color:var(--ink-soft)">(optional)</span><textarea class="iv-in" name="note" rows="3" maxlength="400" style="resize:none;margin-top:8px"></textarea></label></div>
+        <div class="iv-caps" style="color:var(--gold)">${tt('rsvpKicker')}</div>
+        <div class="iv-title" style="font-size:32px;margin-top:6px">${tt('rsvpTitle')}</div>
+        <div class="iv-f"><label class="iv-caps">${tt('yourName')}<input class="iv-in" name="gname" autocomplete="name" maxlength="60" value="${esc(d.guest&&d.guest.name||'')}" style="margin-top:8px" /></label></div>
+        <div class="iv-f"><span class="lb iv-caps">${tt('attend')}</span><div class="iv-ch">
+          <label><input type="radio" name="att" value="yes" checked /><span>${tt('yes')}</span></label>
+          <label><input type="radio" name="att" value="no" /><span>${tt('no')}</span></label></div></div>
+        <div class="iv-f iv-guests"><span class="lb iv-caps">${tt('guests')}</span><div class="iv-step"><button type="button" data-g="-1" aria-label="Fewer"><i data-lucide="minus"></i></button><b class="iv-gc" style="font-family:var(--f-display);font-size:22px;font-weight:500">1</b><button type="button" data-g="1" aria-label="More"><i data-lucide="plus"></i></button></div></div>
+        <div class="iv-f"><label class="iv-caps">${tt('note')} <span style="text-transform:none;letter-spacing:0;color:var(--ink-soft)">${tt('optional')}</span><textarea class="iv-in" name="note" rows="3" maxlength="400" style="resize:none;margin-top:8px"></textarea></label></div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
-          ${d.rsvpPhone?`<button type="submit" class="iv-btn" data-via="wa" style="margin:0;justify-content:center"><i data-lucide="message-circle"></i>Send via WhatsApp</button>`:''}
-          ${d.rsvpEmail?`<button type="submit" class="iv-btn" data-via="mail" style="margin:0;justify-content:center;${d.rsvpPhone?'background:var(--ink)':''}"><i data-lucide="mail"></i>Send via email</button>`:''}
-          ${!hasRsvp?`<button type="submit" class="iv-btn" data-via="none" style="margin:0;justify-content:center"><i data-lucide="send"></i>Send RSVP</button>`:''}
+          ${d.rsvpPhone?`<button type="submit" class="iv-btn" data-via="wa" style="margin:0;justify-content:center"><i data-lucide="message-circle"></i>${tt('viaWa')}</button>`:''}
+          ${d.rsvpEmail?`<button type="submit" class="iv-btn" data-via="mail" style="margin:0;justify-content:center;${d.rsvpPhone?'background:var(--ink)':''}"><i data-lucide="mail"></i>${tt('viaMail')}</button>`:''}
+          ${!hasRsvp?`<button type="submit" class="iv-btn" data-via="none" style="margin:0;justify-content:center"><i data-lucide="send"></i>${tt('send')}</button>`:''}
         </div>
       </form>
       <div class="iv-done" hidden style="text-align:center;padding:20px 0">
@@ -2139,14 +2374,25 @@ function sheetHTML(d){
   </div>`;
 }
 
-function mountInvite(host, d, {intro=true, keepScroll=false}={}){
+function mountInvite(host, d, {intro=true, keepScroll=false, fx=true}={}){
   if (host._timer) clearInterval(host._timer);
+  if (d.bi && d.lang === 'ta') loadTamilFont();
   const prev = keepScroll ? (host.querySelector('.iv-scroll')?.scrollTop||0) : 0;
   const T = TEMPLATES[d.tpl] || TEMPLATES.painted;
   const p = T.painted ? themeOf(d.theme, d.cw) : tplPalette(T, d.cw);
   host.innerHTML = T.painted ? inviteHTML(d, p, intro) : tplHTML(T, d, p, intro);
-  const root = host.querySelector('.iv'), sc = root.querySelector('.iv-scroll');
+  const root = host.querySelector('.iv'), sc = root.querySelector('.iv-scroll'), lang = RL;
+  const say = (k,x) => { const was=RL; RL=lang; const v=tt(k,x); RL=was; return v; };
+  RL = 'en';
   lucide.createIcons();
+
+  // தமிழ் / English: re-render the same invitation in the other language, keeping the guest's place
+  root.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation(); if (b.dataset.lang === lang) return;
+    d.lang = b.dataset.lang; host._onLang?.(d.lang);
+    const stillClosed = !!root.querySelector('.iv-env:not(.s1)');
+    mountInvite(host, d, {intro:stillClosed, keepScroll:!stillClosed, fx});
+  }));
 
   // envelope sequence: ribbon unties → flap lifts → paper dissolves into the card
   const env = root.querySelector('.iv-env');
@@ -2165,7 +2411,7 @@ function mountInvite(host, d, {intro=true, keepScroll=false}={}){
 
   // 3D particles + card tilt (one WebGL scene per host, reused while the theme/colour stays the same)
   const fxKey = (d.tpl||'painted')+':'+(T.painted?d.theme:'')+':'+(d.cw||0);
-  if (p.fx){
+  if (p.fx && fx){
     if (host._fx && host._fx.key===fxKey) host._fx.attach(root, sc);
     else { host._fx?.dispose(); host._fx=null; const tok=host._fxTok={};
       createFx(root, sc, p, fxKey).then(fx=>{ if(!fx) return; if(host._fxTok!==tok || !root.isConnected){ fx.dispose(); return; } host._fx=fx; }); }
@@ -2205,11 +2451,11 @@ function mountInvite(host, d, {intro=true, keepScroll=false}={}){
     const nameIn=form.elements.gname, nm=nameIn.value.trim(), yes=form.elements.att.value==='yes', note=form.elements.note.value.trim();
     if(!nm){ nameIn.classList.add('err'); nameIn.focus(); return; }
     nameIn.classList.remove('err');
-    const msg = `RSVP — ${d.p1} & ${d.p2} wedding\nName: ${nm}\n${yes?`Attending: Yes (${guests} guest${guests>1?'s':''})`:'Attending: Sorry, can’t make it'}${note?`\nNote: ${note}`:''}`;
+    const msg = `RSVP — ${d.p1} & ${d.p2} wedding\nName: ${nm}\n${d.guest&&d.guest.name&&d.guest.name!==nm?`Invited as: ${d.guest.name}\n`:''}${yes?`Attending: Yes (${guests} guest${guests>1?'s':''})`:'Attending: Sorry, can’t make it'}${note?`\nNote: ${note}`:''}`;
     if (via==='wa' && d.rsvpPhone) window.open('https://wa.me/'+String(d.rsvpPhone).replace(/[^\d]/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
     else if (via==='mail' && d.rsvpEmail) location.href='mailto:'+encodeURIComponent(d.rsvpEmail)+'?subject='+encodeURIComponent(`RSVP — ${nm}`)+'&body='+encodeURIComponent(msg);
-    root.querySelector('.iv-done-t').textContent = `Grazie, ${nm.split(' ')[0]}!`;
-    root.querySelector('.iv-done-m').textContent = yes ? 'We can’t wait to celebrate with you.' : 'We’ll miss you — thank you for letting us know.';
+    root.querySelector('.iv-done-t').textContent = say('thanks', nm.split(' ')[0]);
+    root.querySelector('.iv-done-m').textContent = say(yes ? 'thanksYes' : 'thanksNo');
     form.hidden=true; done.hidden=false;
   });
   return root;
@@ -2366,28 +2612,177 @@ const unb64u = str => { str=str.replace(/-/g,'+').replace(/_/g,'/'); while(str.l
 const pack = d => ({a:d.p1,b:d.p2,c:d.invite,d:d.date,e:d.time,f:d.venue,g:d.area,h:d.kicker,k:d.venueDesc,l:d.map,m:d.story,n:(d.schedule||[]).map(s=>[s.t,s.n,s.i]),o:d.rsvpBy,q:d.rsvpPhone,r:d.rsvpEmail,t:d.theme,w:d.cw||0,x:d.tpl||'painted',y:d.invocation||'',u:d.parents1||'',v:d.parents2||'',z:d.showInv===false?0:1});
 const unpack = o => { const S=v=>typeof v==='string'?v.slice(0,2000):''; return {p1:S(o.a),p2:S(o.b),invite:S(o.c),date:S(o.d),time:S(o.e),venue:S(o.f),area:S(o.g),kicker:S(o.h),venueDesc:S(o.k),map:S(o.l),story:S(o.m),
   schedule:Array.isArray(o.n)?o.n.slice(0,16).map(r=>({t:S(r[0]),n:S(r[1]),i:S(r[2])})):[],rsvpBy:S(o.o),rsvpPhone:S(o.q),rsvpEmail:S(o.r),...(([t,w])=>({theme:t,cw:w}))(normTheme(o.t, LEGACY[o.t]?0:Math.max(0,Math.min(5,+o.w||0)))), tpl:TEMPLATES[o.x]?o.x:'painted', invocation:S(o.y), parents1:S(o.u), parents2:S(o.v), showInv:o.z!==0 }; };
-async function encode(d){
-  const json=new TextEncoder().encode(JSON.stringify(pack(d)));
-  if ('CompressionStream' in window){
-    try{ const cs=new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw')); return 'z.'+b64u(new Uint8Array(await new Response(cs).arrayBuffer())); }catch(e){}
-  }
-  return 'j.'+b64u(json);
+/* v1 links (z. / j.) are decoded by unpack() exactly as before. New links use the versioned v2 container:
+   #i=y.<base64url( flags | [3-byte JSON length] | JSON (deflate-raw if flags&1) | JPEG photo if flags&2 )>
+   so the photo's JPEG bytes are base64'd once rather than twice. A guest's personal link adds &g=<name>[.<event mask>]. */
+const LINK_V = 2;
+const packTa = ta => { const o={}; if(ta&&typeof ta==='object') TA_KEYS.forEach(k=>{ const v=String(ta[k]||'').trim(); if(v) o[k]=v; }); return o; };
+const pack2 = d => { const o=pack(d); o.V=LINK_V; if(d.bi){ o.bi = d.biDef==='en' ? 1 : 2; const t=packTa(d.ta); if(Object.keys(t).length) o.ta=t; } return o; };
+const unpack2 = o => { const d=unpack(o), S=v=>typeof v==='string'?v.slice(0,2000):''; d.bi = o.bi===1||o.bi===2; d.biDef = o.bi===1 ? 'en' : 'ta';
+  d.ta = {}; if(d.bi && o.ta && typeof o.ta==='object') TA_KEYS.forEach(k=>{ if(o.ta[k]) d.ta[k]=S(o.ta[k]); }); return d; };
+const deflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+const inflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const jpegBytes = url => isPhoto(url) ? unb64u(url.slice(url.indexOf(',')+1).replace(/\+/g,'-').replace(/\//g,'_')) : null;
+async function encode(d, {photo=true}={}){
+  let json=new TextEncoder().encode(JSON.stringify(pack2(d))), flags=0;
+  if (typeof CompressionStream !== 'undefined'){ try{ json=await deflate(json); flags|=1; }catch(e){} }
+  const img = photo ? jpegBytes(d.photo) : null;
+  if (img) flags|=2;
+  const out = new Uint8Array(1 + (img?3:0) + json.length + (img?img.length:0));
+  out[0]=flags; let o=1;
+  if (img){ out[1]=json.length>>16&255; out[2]=json.length>>8&255; out[3]=json.length&255; o=4; }
+  out.set(json,o); if(img) out.set(img,o+json.length);
+  return 'y.'+b64u(out);
 }
 async function decode(s){
   const k=s.slice(0,1), bytes=unb64u(s.slice(2));
+  if (k==='y'){
+    const flags=bytes[0], hasImg=flags&2, len=hasImg ? (bytes[1]<<16|bytes[2]<<8|bytes[3]) : bytes.length-1, o=hasImg?4:1;
+    let json=bytes.subarray(o,o+len); if(flags&1) json=await inflate(json);
+    const d=unpack2(JSON.parse(new TextDecoder().decode(json)));
+    if (hasImg){ const img=bytes.subarray(o+len); if(img[0]===0xFF && img[1]===0xD8){ let b=b64u(img).replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; d.photo='data:image/jpeg;base64,'+b; } }
+    return d;
+  }
   let txt;
   if(k==='z'){ const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); txt=await new Response(ds).text(); }
   else txt=new TextDecoder().decode(bytes);
   return unpack(JSON.parse(txt));
 }
 
+/* Guest links: &g=<base64url(name)>[.<base36 bitmask of schedule rows>]; no mask = every event. */
+const MAX_GUEST_NAME = 60;
+function guestCode(name, ev, schedule){
+  const nm = b64u(new TextEncoder().encode(String(name||'').trim().slice(0,MAX_GUEST_NAME)));
+  const rows = (schedule||[]).map((s,i)=>(s.n||s.t)?i:-1).filter(i=>i>=0&&i<16);
+  if (!Array.isArray(ev) || rows.every(i=>ev.includes(i))) return nm;
+  const mask = ev.filter(i=>Number.isInteger(i)&&i>=0&&i<16).reduce((m,i)=>m|(1<<i),0);
+  return nm+'.'+mask.toString(36);
+}
+function parseGuest(str){
+  try{
+    const [nm, m] = String(str||'').split('.');
+    const name = new TextDecoder().decode(unb64u(nm)).trim().slice(0,MAX_GUEST_NAME);
+    if (!name) return null;
+    let ev = null;
+    if (m !== undefined && /^[0-9a-z]{1,4}$/.test(m)){ const mask=parseInt(m,36); ev=[]; for(let i=0;i<16;i++) if(mask&(1<<i)) ev.push(i); }
+    return {name, ev};
+  }catch(e){ return null; }
+}
+const guestUrl = (base, g, schedule) => base + '&g=' + guestCode(g.n, g.ev, schedule);
+const readHash = h => { const i=/[#&]i=([^&]+)/.exec(h||''), g=/[#&]g=([^&]+)/.exec(h||''); return {code:i?i[1]:null, guest:g?parseGuest(g[1]):null}; };
+
 /* =====================================================================
    VIEWER (guest opens the shared link)
    ===================================================================== */
-function showViewer(d){
-  document.title = `${d.p1} & ${d.p2} — You're invited`;
+function showViewer(d, guest){
+  if (guest) d.guest = guest;
+  if (d.bi) d.lang = d.biDef === 'en' ? 'en' : 'ta';
+  const setTitle = () => { const ta = d.lang === 'ta' && d.bi, n = k => (ta && d.ta && d.ta[k]) || d[k];
+    document.title = ta ? `${n('p1')} & ${n('p2')} — ${STR.ta.title}` : `${d.p1} & ${d.p2} — You're invited`;
+    document.documentElement.lang = ta ? 'ta' : 'en'; };
+  setTitle();
   $('#viewer').hidden=false; $('#builder').remove();
-  mountInvite($('#viewerHost'), d, {intro:true});
+  const host = $('#viewerHost'); host._onLang = setTitle;
+  mountInvite(host, d, {intro:true});
+}
+
+/* =====================================================================
+   PHOTO  — crop to 4:5 and shrink on the device until it is a small JPEG
+   ===================================================================== */
+const PHOTO_MAX = 40*1024, LONG_LINK = 4000;
+const roundK = n => n >= 10000 ? (Math.round(n/1000)*1000).toLocaleString('en-GB') : n >= 1000 ? (Math.round(n/100)*100).toLocaleString('en-GB') : String(n);
+const photoBytes = url => isPhoto(url) ? Math.floor((url.length - url.indexOf(',') - 1) * 3 / 4) : 0;
+async function compressPhoto(file, maxBytes = PHOTO_MAX){
+  let src;
+  try{ src = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){ src = await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=URL.createObjectURL(file); }); }
+  const W = src.width, H = src.height, ar = 4/5;
+  let sw = W, sh = H; if (W/H > ar) sw = H*ar; else sh = W/ar;
+  const sx = (W-sw)/2, sy = (H-sh)*0.3;            // keep a little more of the top, where faces usually are
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+  let best = '';
+  for (const w of [600, 520, 440, 380, 320, 260]){
+    cv.width = w; cv.height = Math.round(w/ar);
+    cx.imageSmoothingQuality = 'high'; cx.drawImage(src, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    for (const q of [.82, .72, .62, .52, .44]){
+      best = cv.toDataURL('image/jpeg', q);
+      if (photoBytes(best) <= maxBytes) return best;
+    }
+  }
+  return best;
+}
+
+/* =====================================================================
+   IMAGE + PRINT EXPORT  (html-to-image from jsDelivr, loaded on first use)
+   ===================================================================== */
+const H2I_SRC = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js';
+const H2I_SRI = 'sha384-Tha/42qsYmpYmQ07pX+nJzkKumO0BzKJxK/uzVc7xyBQxVCUgQBhQIG8L7vXK+9C';
+let h2iP = null;
+const loadH2I = () => h2iP || (h2iP = new Promise((res, rej) => {
+  if (window.htmlToImage) return res(window.htmlToImage);
+  const sc = document.createElement('script'); sc.src = H2I_SRC; sc.integrity = H2I_SRI; sc.crossOrigin = 'anonymous';
+  sc.onload = () => res(window.htmlToImage); sc.onerror = () => { h2iP = null; sc.remove(); rej(new Error('html-to-image failed to load')); };
+  document.head.appendChild(sc);
+}));
+const EXP_W = 390, EXP_H = 827;                   // 99 × 210 mm (DL card) at phone width
+/* Renders a still copy of the invitation off-screen (no envelope, no WebGL) and hands back its scroller. */
+async function exportStage(d, full=false){
+  if (d.bi && d.lang === 'ta') await loadTamilFont();
+  const stage = document.createElement('div'); stage.className = 'exp-stage' + (full ? ' exp-full' : ''); stage.setAttribute('aria-hidden','true');
+  stage.innerHTML = `<div class="v-screen exp-host"></div>`;
+  const defs = document.querySelector('body > svg'); if (defs) stage.querySelector('.exp-host').appendChild(defs.cloneNode(true));
+  document.body.appendChild(stage);
+  const host = stage.querySelector('.exp-host'), box = document.createElement('div'); box.className = 'exp-box'; host.appendChild(box);
+  mountInvite(box, d, {intro:false, fx:false});
+  clearInterval(box._timer);
+  const root = box.querySelector('.iv'), sc = root.querySelector('.iv-scroll');
+  root.querySelector('.iv-lang')?.remove();
+  root.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  await document.fonts.ready; await Promise.all([...root.querySelectorAll('img')].map(im => im.decode?.().catch(()=>{})));
+  await new Promise(r => setTimeout(r, 120));
+  return {stage, root, sc, bg: getComputedStyle(root).backgroundColor};
+}
+async function snap(node, bg, height, ratio, style){
+  const h2i = await loadH2I();
+  const opts = {width:EXP_W, height, pixelRatio:ratio, backgroundColor:bg, cacheBust:false, ...(style ? {style} : {})};
+  if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) await h2i.toCanvas(node, opts).catch(()=>{});   // Safari paints web fonts on the second pass
+  return h2i.toCanvas(node, opts);
+}
+async function exportPng(d){
+  const {stage, sc, bg} = await exportStage(d);
+  try{ const cv = await snap(sc, bg, EXP_H, 1080/EXP_W, {position:'relative', inset:'auto', width:EXP_W+'px', height:EXP_H+'px', overflow:'hidden', opacity:'1'}); return await new Promise((r, j) => cv.toBlob(b => b ? r(b) : j(new Error('empty image')), 'image/png')); }
+  finally{ stage.remove(); }
+}
+/* Whole invitation → DL-sized page images, cut between sections where possible, then the browser's print dialog (Save as PDF). */
+function pageCuts(tops, total, page){
+  const cuts = [0];
+  while (total - cuts[cuts.length-1] > page){
+    const start = cuts[cuts.length-1], fit = tops.filter(t => t > start + page*0.35 && t <= start + page);
+    cuts.push(fit.length ? fit[fit.length-1] : start + page);
+  }
+  return cuts.concat(total);
+}
+async function printInvite(d){
+  const {stage, root, sc, bg} = await exportStage(d, true);
+  let urls;
+  try{
+    const total = Math.ceil(root.offsetHeight), ratio = Math.max(1, Math.min(2, Math.sqrt(15e6 / (EXP_W * total))));   // stay under iOS's canvas size limit
+    const tops = [...sc.children].map(el => Math.round(el.offsetTop)).filter(t => t > 0);
+    const cv = await snap(root, bg, total, ratio);
+    const k = cv.height / total, cuts = pageCuts(tops, total, EXP_H);
+    urls = cuts.slice(0, -1).map((y, i) => {
+      const h = cuts[i+1] - y, pc = document.createElement('canvas'); pc.width = cv.width; pc.height = Math.round(h*k);
+      pc.getContext('2d').drawImage(cv, 0, Math.round(y*k), cv.width, pc.height, 0, 0, pc.width, pc.height);
+      return {url: pc.toDataURL('image/jpeg', .92), h};
+    });
+  } finally { stage.remove(); }
+  const sheet = $('#printSheet');
+  sheet.style.setProperty('--pg', bg);
+  sheet.innerHTML = urls.map(u => `<div class="pg"><img src="${u.url}" alt="" style="height:${(u.h/EXP_H*210).toFixed(2)}mm" /></div>`).join('');
+  await Promise.all([...sheet.querySelectorAll('img')].map(im => im.decode?.().catch(()=>{})));
+  const done = () => { sheet.innerHTML = ''; removeEventListener('afterprint', done); };
+  addEventListener('afterprint', done);
+  window.print();
 }
 
 /* =====================================================================
@@ -2416,10 +2811,35 @@ function startBuilder(){
     lucide.createIcons();
   };
   schedEl.addEventListener('input',e=>{ const row=e.target.closest('.b-row'); if(!row||!e.target.dataset.f) return; state.schedule[+row.dataset.i][e.target.dataset.f]=e.target.value; changed(); });
-  schedEl.addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; state.schedule.splice(+b.closest('.b-row').dataset.i,1); drawSched(); changed(); });
+  schedEl.addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; const k=+b.closest('.b-row').dataset.i; state.schedule.splice(k,1);
+    state.guests.forEach(g=>{ if(Array.isArray(g.ev)) g.ev=g.ev.filter(i=>i!==k).map(i=>i>k?i-1:i); }); drawSched(); changed(); });
   $('#addRow').addEventListener('click',()=>{ if(state.schedule.length>=16) return; state.schedule.push({t:'',n:'',i:'sparkles'}); drawSched(); changed(); schedEl.lastElementChild.querySelector('[data-f="n"]').focus(); });
   drawSched();
-  $('#indianRow').addEventListener('click',()=>{ state.schedule=clone(INDIAN_EVENTS); drawSched(); changed(); });
+  const preset=list=>{ state.schedule=clone(list); state.guests.forEach(g=>g.ev=null); drawSched(); changed(); };
+  $('#indianRow').addEventListener('click',()=>preset(INDIAN_EVENTS));
+  $('#tamilRow').addEventListener('click',()=>preset(TAMIL_EVENTS));
+
+  // Tamil & English
+  if(!state.ta || typeof state.ta!=='object') state.ta={};
+  if(!Array.isArray(state.guests)) state.guests=[];
+  const syncBi=()=>{ $('#taFields').hidden=!state.bi; $('#expLangRow').hidden=!state.bi; if(state.bi){ loadTamilFont(); if(state.lang!=='ta'&&state.lang!=='en') state.lang=state.biDef; $('#expLang').value=state.lang; } };
+  $$('[data-ta]').forEach(el=>{ el.value=state.ta[el.dataset.ta]||''; el.addEventListener('input',()=>{ state.ta[el.dataset.ta]=el.value; changed(); }); });
+  $('#f-bi').addEventListener('change',()=>{ state.lang=state.biDef; syncBi(); });
+  $('#f-bidef').addEventListener('change',()=>{ state.lang=state.biDef; $('#expLang').value=state.lang; });
+  syncBi();
+
+  // couple photo: crop to 4:5 and shrink to a small JPEG on the device
+  const drawPhoto=()=>{ const has=isPhoto(state.photo);
+    $('#photoPrev').innerHTML = has ? `<img src="${state.photo}" alt="" />` : '<i data-lucide="image-plus"></i>';
+    $('#photoDel').hidden=!has; $('#photoLbl').textContent = has ? 'Change photo' : 'Choose a photo';
+    $('#photoInfo').textContent = has ? `${Math.round(photoBytes(state.photo)/1024)} KB JPEG · shown under the names on every design` : 'JPEG, PNG or HEIC from your phone';
+    if(!has) lucide.createIcons(); };
+  $('#f-photo').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+    $('#photoInfo').textContent='Making it smaller…';
+    try{ state.photo=await compressPhoto(f); state.photoInLink=true; drawPhoto(); changed(); }
+    catch(err){ console.warn(err); $('#photoInfo').textContent='That file could not be read as a picture — try a JPEG or PNG.'; } });
+  $('#photoDel').addEventListener('click',()=>{ state.photo=''; drawPhoto(); changed(); });
+  drawPhoto();
 
   // design picker
   const themesEl=$('#themes');
@@ -2456,6 +2876,7 @@ function startBuilder(){
   const host=$('#previewHost');
   const render=(intro=false)=>mountInvite(host,state,{intro,keepScroll:!intro});
   let deb; function changed(){ save(); clearTimeout(deb); deb=setTimeout(()=>render(false),300); }
+  host._onLang=l=>{ state.lang=l; $('#expLang').value=l; save(); };
   render(true);
   $('#replay').addEventListener('click',()=>render(true));
   const fit=()=>{ const wrap=$('#phoneWrap'), phone=$('#phone'); const avail=innerHeight-(innerWidth>1020?150:90); const s=Math.min(1,avail/790,(innerWidth-32)/380); phone.style.transform=`scale(${s})`; wrap.style.height=(790*s)+'px'; wrap.style.width=(380*s)+'px'; };
@@ -2486,13 +2907,72 @@ function startBuilder(){
   const say=m=>{ btoast.querySelector('span').textContent=m; btoast.classList.add('on'); clearTimeout(bt); bt=setTimeout(()=>btoast.classList.remove('on'),2200); };
   let shareUrl='';
   async function buildShare(){
-    shareUrl = location.origin + location.pathname + '#i=' + await encode(state);
+    const base = location.origin + location.pathname + '#i=', hasPhoto = isPhoto(state.photo), withPhoto = hasPhoto && state.photoInLink!==false;
+    shareUrl = base + await encode(state, {photo:withPhoto});
     $('#shareUrl').value = shareUrl;
+    $('#photoLinkRow').hidden = !hasPhoto; $('#photoInLink').checked = withPhoto;
+    const note=$('#longNote');
+    if (withPhoto && shareUrl.length > LONG_LINK){
+      const short = (base + await encode(state, {photo:false})).length;
+      note.querySelector('span').textContent = `The photo makes this link about ${roundK(shareUrl.length)} characters long. It opens in browsers and WhatsApp, but SMS, some email apps and social sites cut long links short, so guests there would see a broken invitation. For those, send the downloaded HTML file (it holds the full photo), or untick the photo for a short link of about ${roundK(short)} characters.`;
+      note.hidden=false;
+    } else note.hidden=true;
+    drawGuests();
     $('#localNote').hidden = !(location.protocol==='file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname));
     const date=parseDate(state.date);
-    $('#summary').innerHTML = [['Couple',`${state.p1} & ${state.p2}`],['Date',`${fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${fmtTime(state.time)}`],['Venue',[state.venue,state.area].filter(Boolean).join(', ')],['Design',(()=>{ const T=TEMPLATES[state.tpl]||TEMPLATES.painted; return T.painted?`${T.name} — ${themeOf(state.theme,state.cw).name} · ${themeOf(state.theme,state.cw).colorName}`:`${T.name} · ${tplPalette(T,state.cw).colorName}`; })()],['Schedule',`${state.schedule.filter(s=>s.n).length} moments`],['RSVP via',[state.rsvpPhone&&'WhatsApp',state.rsvpEmail&&'Email'].filter(Boolean).join(' & ')||'Not set — guests only see a thank-you']]
+    $('#summary').innerHTML = [['Couple',`${state.p1} & ${state.p2}`],['Date',`${fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'},'en-GB')} · ${fmtTime(state.time)}`],['Venue',[state.venue,state.area].filter(Boolean).join(', ')],['Design',(()=>{ const T=TEMPLATES[state.tpl]||TEMPLATES.painted; return T.painted?`${T.name} — ${themeOf(state.theme,state.cw).name} · ${themeOf(state.theme,state.cw).colorName}`:`${T.name} · ${tplPalette(T,state.cw).colorName}`; })()],['Schedule',`${state.schedule.filter(s=>s.n).length} moments`],['Language',state.bi?(state.biDef==='en'?'English, with a தமிழ் switch':'தமிழ், with an English switch'):'English'],['Photo',isPhoto(state.photo)?(state.photoInLink!==false?'In the link and the download':'In the download only'):'None'],['Guest links',state.guests.length?`${state.guests.length} personal link${state.guests.length>1?'s':''}`:'None yet'],['RSVP via',[state.rsvpPhone&&'WhatsApp',state.rsvpEmail&&'Email'].filter(Boolean).join(' & ')||'Not set — guests only see a thank-you']]
       .map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   }
+  $('#photoInLink').addEventListener('change',e=>{ state.photoInLink=e.target.checked; save(); buildShare(); });
+
+  // personal guest links
+  const copyText=async t=>{ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); return ok; } };
+  const gUrl=g=>guestUrl(shareUrl, g, state.schedule);
+  const gMsg=g=>{ const ta=state.bi&&state.biDef!=='en', n=k=>(ta&&state.ta[k]&&state.ta[k].trim())||state[k];
+    return ta ? `அன்புள்ள ${g.n},\n${n('p1')} & ${n('p2')} — ${STR.ta.title}\n${gUrl(g)}` : `Dear ${g.n},\nYou're invited to ${state.p1} & ${state.p2}'s wedding 💌\n${gUrl(g)}`; };
+  const evRows=()=>state.schedule.map((s,i)=>({s,i})).filter(({s,i})=>s.n&&i<16);
+  function drawGuests(){
+    const rows=evRows(), list=$('#guestList');
+    list.innerHTML = state.guests.map((g,gi)=>`<div class="b-guest" data-gi="${gi}">
+      <div class="top"><b>${esc(g.n)}</b><button class="b-icon-btn" type="button" data-gdel aria-label="Remove ${esc(g.n)}"><i data-lucide="trash-2"></i></button></div>
+      ${rows.length?`<div class="b-evs" role="group" aria-label="Events for ${esc(g.n)}">${rows.map(({s,i})=>{ const on=!Array.isArray(g.ev)||g.ev.includes(i); return `<button type="button" class="b-ev${on?' on':''}" data-ev="${i}" aria-pressed="${on}">${on?'<i data-lucide="check"></i>':''}${esc(s.n)}</button>`; }).join('')}</div>`:'<p class="b-mini" style="margin:6px 0 0">Add events under “The day” to choose which ones this guest sees.</p>'}
+      <div class="acts"><button type="button" class="b-chip" data-gcopy><i data-lucide="link"></i>Copy link</button><button type="button" class="b-chip wa" data-gwa><i data-lucide="message-circle"></i>WhatsApp</button><button type="button" class="b-chip" data-gopen><i data-lucide="eye"></i>Preview</button></div>
+    </div>`).join('');
+    $('#guestBulk').hidden=!state.guests.length;
+    $('#guestCount').textContent = state.guests.length ? `${state.guests.length} guest${state.guests.length>1?'s':''} · each link is about ${roundK(gUrl(state.guests[0]).length)} characters` : '';
+    lucide.createIcons();
+  }
+  const addGuests=()=>{ const box=$('#guestName'); const names=box.value.split(/\n+/).map(x=>x.trim().slice(0,MAX_GUEST_NAME)).filter(Boolean);
+    if(!names.length){ box.focus(); return; }
+    names.forEach(n=>state.guests.push({n, ev:null})); box.value=''; save(); drawGuests(); say(names.length>1?`${names.length} guests added`:'Guest added'); };
+  $('#guestAdd').addEventListener('click',addGuests);
+  $('#guestName').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); addGuests(); } });
+  $('#guestList').addEventListener('click',async e=>{ const row=e.target.closest('[data-gi]'); if(!row) return; const g=state.guests[+row.dataset.gi];
+    if(e.target.closest('[data-gdel]')){ state.guests.splice(+row.dataset.gi,1); save(); drawGuests(); return; }
+    const evb=e.target.closest('[data-ev]');
+    if(evb){ const i=+evb.dataset.ev, all=evRows().map(r=>r.i); let ev=Array.isArray(g.ev)?g.ev.slice():all.slice();
+      ev = ev.includes(i) ? ev.filter(x=>x!==i) : [...ev,i].sort((a,b)=>a-b);
+      g.ev = all.every(x=>ev.includes(x)) ? null : ev; save(); drawGuests(); return; }
+    if(e.target.closest('[data-gcopy]')){ await copyText(gUrl(g)); say(`Link for ${g.n} copied`); }
+    if(e.target.closest('[data-gwa]')) window.open('https://wa.me/?text='+encodeURIComponent(gMsg(g)),'_blank','noopener');
+    if(e.target.closest('[data-gopen]')) window.open(gUrl(g),'_blank','noopener');
+  });
+  $('#copyAll').addEventListener('click',async()=>{ await copyText(state.guests.map(g=>`${g.n}\n${gUrl(g)}`).join('\n\n')); say(`${state.guests.length} links copied`); });
+
+  // image + print
+  $('#expLang').addEventListener('change',e=>{ state.lang=e.target.value; save(); render(false); });
+  const expData=()=>({...clone(state), guests:undefined, guest:null, lang: state.bi ? $('#expLang').value : 'en'});
+  const fileBase=()=>`${(state.p1+'-'+state.p2).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wedding'}-invitation`;
+  const busy=(btn,on)=>{ btn.disabled=on; btn.classList.toggle('busy',on); };
+  $('#pngBtn').addEventListener('click',async e=>{ const btn=e.currentTarget; busy(btn,true); say('Making the image…');
+    try{ const blob=await exportPng(expData()); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fileBase()+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); say('Image saved'); }
+    catch(err){ console.warn(err); say('Could not make the image — check your connection and try again'); }
+    finally{ busy(btn,false); } });
+  $('#pdfBtn').addEventListener('click',async e=>{ const btn=e.currentTarget; busy(btn,true); say('Preparing pages…');
+    try{ await printInvite(expData()); }
+    catch(err){ console.warn(err); say('Could not prepare the pages — check your connection and try again'); }
+    finally{ busy(btn,false); } });
+
   $('#copyBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(shareUrl); }catch(e){ $('#shareUrl').select(); document.execCommand('copy'); } say('Link copied'); });
   $('#shareUrl').addEventListener('focus',e=>e.target.select());
   $('#openBtn').addEventListener('click',()=>window.open(shareUrl,'_blank','noopener'));
@@ -2501,7 +2981,8 @@ function startBuilder(){
     else { try{ await navigator.clipboard.writeText(shareUrl); }catch(e){} say('Sharing isn’t available here — link copied instead'); }
   });
   $('#dlBtn').addEventListener('click',()=>{
-    const data = JSON.stringify(state).replace(/</g,'\\u003c');
+    const {guests, lang, photoInLink, ...pub} = state;
+    const data = JSON.stringify(pub).replace(/</g,'\\u003c');
     const html = SOURCE.replace('</head>', `<script>window.__INVITE__=${data};<\/script>\n</head>`)
                        .replace(/<title>[^<]*<\/title>/, `<title>${esc(state.p1)} &amp; ${esc(state.p2)} — You're invited</title>`);
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
@@ -2514,9 +2995,9 @@ function startBuilder(){
    BOOT
    ===================================================================== */
 (async()=>{
-  if (window.__INVITE__) return showViewer(Object.assign(clone(DEFAULT), window.__INVITE__));
-  const m=/[#&]i=([^&]+)/.exec(location.hash);
-  if (m){ try{ return showViewer(await decode(m[1])); }catch(e){ console.warn('Invalid invitation link', e); } }
+  const h = readHash(location.hash);
+  if (window.__INVITE__) return showViewer(Object.assign(clone(DEFAULT), window.__INVITE__), h.guest);
+  if (h.code){ try{ return showViewer(await decode(h.code), h.guest); }catch(e){ console.warn('Invalid invitation link', e); } }
   try{ startBuilder(); }catch(e){ console.error("Builder failed", e); }
   lucide.createIcons();
 })();

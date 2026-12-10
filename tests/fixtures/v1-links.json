@@ -1,0 +1,364 @@
+{
+ "note": "Share links made by the app before the v2 link format (commit 42f3262), with what that version decoded them to. They must keep decoding exactly the same.",
+ "links": [
+  {
+   "name": "default (deflate)",
+   "code": "z.RVNBbtwwDPwKwUNO2mB3CzSFb22Dppe2QBMghyQHrsXYwspkSsl2t0WBPKKXfi8vKSRvkpNgkZ4ZDke_kbDB80BC6HCHDX4PbU_m0WGLDV4zBJlCZjjoCFmh5cg7o8ygo8HM3gfp0KHHBrfr7dlqfbbanqFDxgY3Z82bNTq8xwYvCa7oXitPV75V4MMoB43k4AvFqNaWWo8NfmTjQeUAJ3AeRNjQ4R4bfC-g0YPGMDEMIUagQaWD3DNkNqOWk4O5Z2OY-enxX4yQ6FClTjonoAxplMQZSDz4IAxZO849G4zi2SpUymTpFB1GbBAdDlXuUApqgRPsuAsCc8g9EDxEklP4Nlq9p5f7IaTEHrJRkEpHkHoy9jAOO-MY6fRWbuW6L6IyWWYPlECFoVWZ2BLloAI7bmlgIMi9jqkAPT3-hVjmninuk4NY1uGrUcktVH5iyaNxgplBeGKDRDO0OgTpKm8ZaHGK4rOHMx0c9MdJHx7Yw46DdMuQLVfooxymtgctxlW0rzovjhuDMfkD3KtV3ztjypzyqyY4cF5k1j88RJ2O-ap6sh4NDnnxcqzLEGxubkqk1iVSFyOnnOC9WZgowglcc2yL8nMLsk_ocA7CeOduXlL4nKoSMibLS_HdsajtPlOI8FnHEreBLAcJtWe7XjhfsjhmlhRiWrWmZclL1-aIRHuGE7hSSrnoaGm_6NhuF5hPwVKGc5KWC9GYQvtcrwClUlx_DeRlCSQ6TA9k-8iptq-PcBeqXkLX5wKmKqsSJry7c6gvb_Ltar1Bhz-WPNtyZGxweH14MzZrhz-xwdSPux4dHpa-cTmm5fiFzebPfw",
+   "decoded": {
+    "p1": "Diana",
+    "p2": "Richard",
+    "invite": "We invite you to celebrate our wedding",
+    "date": "2027-07-27",
+    "time": "17:30",
+    "venue": "Sa Tafona",
+    "area": "Son Bunyola, Mallorca",
+    "kicker": "Ceremony & Dinner",
+    "venueDesc": "An old olive mill among the terraces, where we’ll say our vows at sunset and dine together under the stars.",
+    "map": "",
+    "story": "Some stories begin with a plan. Ours began with a missed train and a shared umbrella.\n\nWhat started as one conversation became a thousand — long walks, late dinners, and adventures we never saw coming.\n\nSomewhere along the way, home stopped being a place and became each other.\n\nNow we’re ready for our greatest adventure yet, and we’d love you there to begin it with us.",
+    "schedule": [
+     {
+      "t": "17:00",
+      "n": "Guests Arrival & Welcome Drinks",
+      "i": "wine"
+     },
+     {
+      "t": "17:30",
+      "n": "Ceremony",
+      "i": "heart"
+     },
+     {
+      "t": "18:30",
+      "n": "Cocktail Hour",
+      "i": "martini"
+     },
+     {
+      "t": "20:00",
+      "n": "Dinner",
+      "i": "utensils-crossed"
+     },
+     {
+      "t": "21:30",
+      "n": "Cake & Toasts",
+      "i": "cake"
+     },
+     {
+      "t": "22:00",
+      "n": "First Dance",
+      "i": "music"
+     },
+     {
+      "t": "22:30",
+      "n": "Dancing under the Stars",
+      "i": "sparkles"
+     },
+     {
+      "t": "02:00",
+      "n": "Goodnight",
+      "i": "moon-star"
+     }
+    ],
+    "rsvpBy": "2027-06-01",
+    "rsvpPhone": "",
+    "rsvpEmail": "",
+    "theme": "mallorca",
+    "cw": 0,
+    "tpl": "shubh",
+    "invocation": "",
+    "parents1": "",
+    "parents2": "",
+    "showInv": true
+   }
+  },
+  {
+   "name": "chennai kanjivaram (deflate)",
+   "code": "z.TZJNjtQwEIWvUnqL2eCGpEHTtHf8LJBmWkLT7Fq9qElqYtOO3fgnoUFIbDkCl-BMiJOgJIDwxlJ9quf3qvwZDI2dSGQo3EPjhmM29gSFBhrvQifZSKTRZkOhRHrg3jorSdEoZP1gs9AlFMphxqO0rfUdFFporKv1ZlWtV_UaCgKNaqOfVlB4gMYtn5LpLd2wu7Bn2rFv-cw9FLrJ1MXxOURR9MqI92yhYKZ6MSVmwz1d0W3xjYHCCRovPAXXUnB2EOqtc8R98B1lI5QlRm5m00ai0Ci_vn53jhJfZtdDGBNxplR8kkzsW2qtF8p_4xffSpylUuaYHkPBQQMK_XJ56MMBdaWrKd4bdu3kNxWPozqgvl7qOzHiZ2LYtwvaLhPZs-9E8qRYkm0WtlnaXnJknlAbSz-T9Z-H3hqJnKaBOu5lQfUieCeNnLMNfvJx5nhyknA8KoR_i7leVTUUPkDj0bam7fNnVUXVdKAQl2AZGj07F2IzfZERulb4CI0T-_d24Dgv7AKNnz--QaFA4_WTQLtIV7SLie64MzzwZGOAxv5_ti_3kXv2dsafoOsvvwE",
+   "decoded": {
+    "p1": "Meera",
+    "p2": "Karthik",
+    "invite": "Together with our families, we invite you to our wedding",
+    "date": "2027-02-12",
+    "time": "07:30",
+    "venue": "Lakshmi Kalyana Mandapam",
+    "area": "Mylapore, Chennai",
+    "kicker": "Muhurtham & Lunch",
+    "venueDesc": "An old olive mill among the terraces, where we’ll say our vows at sunset and dine together under the stars.",
+    "map": "",
+    "story": "",
+    "schedule": [
+     {
+      "t": "10:00",
+      "n": "Haldi",
+      "i": "sun"
+     },
+     {
+      "t": "16:00",
+      "n": "Mehendi",
+      "i": "hand"
+     },
+     {
+      "t": "19:30",
+      "n": "Sangeet",
+      "i": "music"
+     },
+     {
+      "t": "17:00",
+      "n": "Baraat",
+      "i": "drum"
+     },
+     {
+      "t": "20:00",
+      "n": "Pheras",
+      "i": "flame"
+     },
+     {
+      "t": "21:30",
+      "n": "Reception",
+      "i": "sparkles"
+     }
+    ],
+    "rsvpBy": "2027-06-01",
+    "rsvpPhone": "+91 98400 00000",
+    "rsvpEmail": "",
+    "theme": "mallorca",
+    "cw": 1,
+    "tpl": "kanjivaram",
+    "invocation": "உ",
+    "parents1": "D/o Mr & Mrs Raghavan",
+    "parents2": "S/o Mr & Mrs Subramanian",
+    "showInv": true
+   }
+  },
+  {
+   "name": "tamil text (deflate)",
+   "code": "z.RVOxjtw2EP2VwRRXcfd0GyAXCAgCJ4c4TZLCAa44XzErjSViKc6aHEneBAEuH-DOKZLGhV250Ab-APtXBH9JQGrvriGBmeGbN28e_0DCEudpmo938_TfPH1Cg9sc-nuePqXQ8fU8vT-d0-cUP75GgxWWeM1g_WCV4SA9qEDFjreBlEH6ACPXtfUNGqyxxE2xuVwVl6vNJRpkLPHisvyqQIMvcruP8_Q2d_l3Pv6VCE2fIZP4mKPHzOYd5My7HHo7Tx8y80SnwRKfiYfve38QRwZ-JuckVIQGWyzxBw7ciT_AGVxZ7zmgwR2W-MSDuBrE2YGhs84BdeIb0JZBOQSqOBoYWw4MI3-5-8c5iHTI8w0yRiCF2PvICuRrqK1nUGlYWw7Q-5pDhopKIa7RoMMSW9V9LM_PO9rHdSPSOF5X0p1_9_LbV2iwy6N06ZEEyxG23FgPo9UWCPaO_Bp-7UOO00O8szFyDRrI-kyFILYUuIa-2wZ2jtbP_XN_3SbCSkG5BoognqESP3CIpFY8bLmijoFAW-ljAvpy9wZc0mQkt4sGXNpvnUWMZmlVD-y1DxxhZPA8cIBII1TSWd_kvmmgRUVy9_qOdDDQnibd77mGLVvfLENWnKFPdJiqFiSJmtF-kXHZRmAITPUBXkjIO2kCk3LUR05wYF1o5hc1OBlOhs18VE4CW1207POiPJY3N8mjRfLo056jRngSgh3IwRlcs6sS86tg_S6iwdF6xltz82Dre8clAzIFXZLfnJJS7ZSsg5-kT1bsKKj1NtdsiqXng097ZR-ti6sqSFryUnVxQqIdwxn8JhQ18ahot_DYbBaYH22IClfkK06N-mir-3wGSJmk-qNZnyWzosG4p7BzHHN5cYJ7KlJ727SawET8KpkJb28NysMn_3pVXKDBl1giGgzLpVhi9_gpRywLg6-wxNj22xYNHpa6frmG5fody-LP_wE",
+   "decoded": {
+    "p1": "மீரா",
+    "p2": "கார்த்திக்",
+    "invite": "We invite you to celebrate our wedding",
+    "date": "2027-07-27",
+    "time": "17:30",
+    "venue": "லட்சுமி கல்யாண மண்டபம்",
+    "area": "Son Bunyola, Mallorca",
+    "kicker": "Ceremony & Dinner",
+    "venueDesc": "An old olive mill among the terraces, where we’ll say our vows at sunset and dine together under the stars.",
+    "map": "https://maps.google.com/?q=x",
+    "story": "Some stories begin with a plan. Ours began with a missed train and a shared umbrella.\n\nWhat started as one conversation became a thousand — long walks, late dinners, and adventures we never saw coming.\n\nSomewhere along the way, home stopped being a place and became each other.\n\nNow we’re ready for our greatest adventure yet, and we’d love you there to begin it with us.",
+    "schedule": [
+     {
+      "t": "17:00",
+      "n": "Guests Arrival & Welcome Drinks",
+      "i": "wine"
+     },
+     {
+      "t": "17:30",
+      "n": "Ceremony",
+      "i": "heart"
+     },
+     {
+      "t": "18:30",
+      "n": "Cocktail Hour",
+      "i": "martini"
+     },
+     {
+      "t": "20:00",
+      "n": "Dinner",
+      "i": "utensils-crossed"
+     },
+     {
+      "t": "21:30",
+      "n": "Cake & Toasts",
+      "i": "cake"
+     },
+     {
+      "t": "22:00",
+      "n": "First Dance",
+      "i": "music"
+     },
+     {
+      "t": "22:30",
+      "n": "Dancing under the Stars",
+      "i": "sparkles"
+     },
+     {
+      "t": "02:00",
+      "n": "Goodnight",
+      "i": "moon-star"
+     }
+    ],
+    "rsvpBy": "2027-06-01",
+    "rsvpPhone": "",
+    "rsvpEmail": "",
+    "theme": "mallorca",
+    "cw": 0,
+    "tpl": "shubh",
+    "invocation": "",
+    "parents1": "",
+    "parents2": "",
+    "showInv": false
+   }
+  },
+  {
+   "name": "legacy amalfi theme (deflate)",
+   "code": "z.RVTBbtRADP0Vy4eeZqvtIlGUG1BRLoBEK_XQ9uDNuMloJ_bimSQsCKkfwYXf65egmWzbk5Wx897zm5f8RsIGLwIJocMtNvg9tD2ZR4ctNnjDEGQKmeGgI2SFliNvjTKDjgYzex-kQ4ceG9ysN-er9flqc44OGRs8O2_erNHhAzZ4RXBND1p5uvKsAh9GOWgkB18oRrW29Hps8CMbDyoHOIGLIMKGDnfY4HsBjR40holhCDECDSod5J4hsxm1nBzMPRvDzE-P_2KERIcqddI5AWVIoyTOQOLBB2HI2nHu2WAUz1ahUiZLp-gwYoPocKhyh9JQC5xgy10QmEPugWAfSU7h22j1nF7Oh5ASe8hGQSodQerJ2MM4bI1jpNM7uZObvojKZJk9UAIVhlZlYkuUgwpsuaWBgSD3OqYC9PT4F2LZe6a4Sw5iuQ5fjUpuofITSx6NE8wMwhMbJJqh1SFIV3nLQotTFJ89nOngoD9uut-zhy0H6ZYlW67QRzlMbQ9ajKtoX3VeHDcGY_IHeFCrvnfGlDnlV01w4LzIrG94iDod81X1ZD0aHPLi5VgvQ7C5vS2RWpdIXY6ccoL3ZmGiCCdww7Etyi8syC6hwzkI4727fUnhc6pKyJgsL813x6a2u0whwmcdS9wGshwk1JnNeuF8yeKYWVKIadWalkteps6OSLRjOIFrpZSLjpZ2i47NZoH5FCxluCBpuRCNKbTP_QpQOsX110BelUCiw7Qn20VOdXx9hLtU9RK6PhcwVVmVMOH9vUN9-SbfrtZn6PDHkmdbSsYGaaD4EIpb2Kwd_sQG9xQkc_kBHJa5cSnTUn5hc_bnPw",
+   "decoded": {
+    "p1": "Diana",
+    "p2": "Richard",
+    "invite": "We invite you to celebrate our wedding",
+    "date": "2027-07-27",
+    "time": "17:30",
+    "venue": "Sa Tafona",
+    "area": "Son Bunyola, Mallorca",
+    "kicker": "Ceremony & Dinner",
+    "venueDesc": "An old olive mill among the terraces, where we’ll say our vows at sunset and dine together under the stars.",
+    "map": "",
+    "story": "Some stories begin with a plan. Ours began with a missed train and a shared umbrella.\n\nWhat started as one conversation became a thousand — long walks, late dinners, and adventures we never saw coming.\n\nSomewhere along the way, home stopped being a place and became each other.\n\nNow we’re ready for our greatest adventure yet, and we’d love you there to begin it with us.",
+    "schedule": [
+     {
+      "t": "17:00",
+      "n": "Guests Arrival & Welcome Drinks",
+      "i": "wine"
+     },
+     {
+      "t": "17:30",
+      "n": "Ceremony",
+      "i": "heart"
+     },
+     {
+      "t": "18:30",
+      "n": "Cocktail Hour",
+      "i": "martini"
+     },
+     {
+      "t": "20:00",
+      "n": "Dinner",
+      "i": "utensils-crossed"
+     },
+     {
+      "t": "21:30",
+      "n": "Cake & Toasts",
+      "i": "cake"
+     },
+     {
+      "t": "22:00",
+      "n": "First Dance",
+      "i": "music"
+     },
+     {
+      "t": "22:30",
+      "n": "Dancing under the Stars",
+      "i": "sparkles"
+     },
+     {
+      "t": "02:00",
+      "n": "Goodnight",
+      "i": "moon-star"
+     }
+    ],
+    "rsvpBy": "2027-06-01",
+    "rsvpPhone": "",
+    "rsvpEmail": "",
+    "theme": "mallorca",
+    "cw": 1,
+    "tpl": "painted",
+    "invocation": "",
+    "parents1": "",
+    "parents2": "",
+    "showInv": true
+   }
+  },
+  {
+   "name": "chennai kanjivaram (plain j.)",
+   "code": "j.eyJhIjoiTWVlcmEiLCJiIjoiS2FydGhpayIsImMiOiJUb2dldGhlciB3aXRoIG91ciBmYW1pbGllcywgd2UgaW52aXRlIHlvdSB0byBvdXIgd2VkZGluZyIsImQiOiIyMDI3LTAyLTEyIiwiZSI6IjA3OjMwIiwiZiI6Ikxha3NobWkgS2FseWFuYSBNYW5kYXBhbSIsImciOiJNeWxhcG9yZSwgQ2hlbm5haSIsImgiOiJNdWh1cnRoYW0gJiBMdW5jaCIsImsiOiJBbiBvbGQgb2xpdmUgbWlsbCBhbW9uZyB0aGUgdGVycmFjZXMsIHdoZXJlIHdl4oCZbGwgc2F5IG91ciB2b3dzIGF0IHN1bnNldCBhbmQgZGluZSB0b2dldGhlciB1bmRlciB0aGUgc3RhcnMuIiwibCI6IiIsIm0iOiIiLCJuIjpbWyIxMDowMCIsIkhhbGRpIiwic3VuIl0sWyIxNjowMCIsIk1laGVuZGkiLCJoYW5kIl0sWyIxOTozMCIsIlNhbmdlZXQiLCJtdXNpYyJdLFsiMTc6MDAiLCJCYXJhYXQiLCJkcnVtIl0sWyIyMDowMCIsIlBoZXJhcyIsImZsYW1lIl0sWyIyMTozMCIsIlJlY2VwdGlvbiIsInNwYXJrbGVzIl1dLCJvIjoiMjAyNy0wNi0wMSIsInEiOiIrOTEgOTg0MDAgMDAwMDAiLCJyIjoiIiwidCI6Im1hbGxvcmNhIiwidyI6MSwieCI6ImthbmppdmFyYW0iLCJ5Ijoi4K6JIiwidSI6IkQvbyBNciAmIE1ycyBSYWdoYXZhbiIsInYiOiJTL28gTXIgJiBNcnMgU3VicmFtYW5pYW4iLCJ6IjoxfQ",
+   "decoded": {
+    "p1": "Meera",
+    "p2": "Karthik",
+    "invite": "Together with our families, we invite you to our wedding",
+    "date": "2027-02-12",
+    "time": "07:30",
+    "venue": "Lakshmi Kalyana Mandapam",
+    "area": "Mylapore, Chennai",
+    "kicker": "Muhurtham & Lunch",
+    "venueDesc": "An old olive mill among the terraces, where we’ll say our vows at sunset and dine together under the stars.",
+    "map": "",
+    "story": "",
+    "schedule": [
+     {
+      "t": "10:00",
+      "n": "Haldi",
+      "i": "sun"
+     },
+     {
+      "t": "16:00",
+      "n": "Mehendi",
+      "i": "hand"
+     },
+     {
+      "t": "19:30",
+      "n": "Sangeet",
+      "i": "music"
+     },
+     {
+      "t": "17:00",
+      "n": "Baraat",
+      "i": "drum"
+     },
+     {
+      "t": "20:00",
+      "n": "Pheras",
+      "i": "flame"
+     },
+     {
+      "t": "21:30",
+      "n": "Reception",
+      "i": "sparkles"
+     }
+    ],
+    "rsvpBy": "2027-06-01",
+    "rsvpPhone": "+91 98400 00000",
+    "rsvpEmail": "",
+    "theme": "mallorca",
+    "cw": 1,
+    "tpl": "kanjivaram",
+    "invocation": "உ",
+    "parents1": "D/o Mr & Mrs Raghavan",
+    "parents2": "S/o Mr & Mrs Subramanian",
+    "showInv": true
+   }
+  },
+  {
+   "name": "early link without template keys (plain j.)",
+   "code": "j.eyJhIjoiRGlhbmEiLCJiIjoiUmljaGFyZCIsImMiOiJXZSBpbnZpdGUgeW91IiwiZCI6IjIwMjYtMDktMDUiLCJlIjoiMTY6MDAiLCJmIjoiU2EgVGFmb25hIiwiZyI6Ik1hbGxvcmNhIiwiaCI6IkNlcmVtb255IiwiayI6IiIsImwiOiIiLCJtIjoiSGkiLCJuIjpbWyIxNjowMCIsIkNlcmVtb255IiwiaGVhcnQiXV0sIm8iOiIyMDI2LTA4LTAxIiwicSI6IiIsInIiOiJhQGIuY28iLCJ0IjoibmFwYSIsInciOjB9",
+   "decoded": {
+    "p1": "Diana",
+    "p2": "Richard",
+    "invite": "We invite you",
+    "date": "2026-09-05",
+    "time": "16:00",
+    "venue": "Sa Tafona",
+    "area": "Mallorca",
+    "kicker": "Ceremony",
+    "venueDesc": "",
+    "map": "",
+    "story": "Hi",
+    "schedule": [
+     {
+      "t": "16:00",
+      "n": "Ceremony",
+      "i": "heart"
+     }
+    ],
+    "rsvpBy": "2026-08-01",
+    "rsvpPhone": "",
+    "rsvpEmail": "a@b.co",
+    "theme": "tuscan",
+    "cw": 1,
+    "tpl": "painted",
+    "invocation": "",
+    "parents1": "",
+    "parents2": "",
+    "showInv": true
+   }
+  }
+ ]
+}
