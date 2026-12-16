@@ -90,7 +90,27 @@ try {
   await check('card layout sliders restyle the preview and travel in the link', async () => {
     await js(`(()=>{ const s=document.querySelector('#layNs'); s.value=125; s.dispatchEvent(new Event('input')); const t=document.querySelector('#layDy'); t.value=-40; t.dispatchEvent(new Event('input')); })()`); await sleep(400);
     assert.match(await js(`document.querySelector('#previewHost .iv').getAttribute('style')`), /--nk:1\.25;.*--hdy:-40px/);
-    assert.deepStrictEqual((await draft()).lay, { ns: 125, is: 100, dy: -40 });
+    assert.deepStrictEqual((await draft()).lay, { ns: 125, is: 100, dy: -40, nx: 0, ny: 0, ix: 0, iy: 0 });
+  });
+
+  await check('names and invitation line move freely by dragging them on the card', async () => {
+    await js(`document.querySelector('#layDrag').click()`); await sleep(700);
+    const a = await js(`(()=>{ const el=document.querySelector('#previewHost [data-lay-t="n"]'); if(!el) return null; const r=el.getBoundingClientRect(); return {x:r.x+r.width/2, y:r.y+r.height/2, l:r.left, t:r.top}; })()`);
+    assert.ok(a, 'no draggable names in the preview');
+    await mouse('mouseMoved', a.x, a.y); await mouse('mousePressed', a.x, a.y);
+    for (let k = 1; k <= 6; k++) await mouse('mouseMoved', a.x + 5 * k, a.y + 8 * k);
+    await mouse('mouseReleased', a.x + 30, a.y + 48); await sleep(300);
+    const b = await js(`(()=>{ const r=document.querySelector('#previewHost [data-lay-t="n"]').getBoundingClientRect(); return {l:r.left, t:r.top}; })()`);
+    // the names follow the pointer 1:1 on screen, whatever the phone scale and the name-size zoom
+    assert.ok(Math.abs(b.l - a.l - 30) < 3 && Math.abs(b.t - a.t - 48) < 3, JSON.stringify({ a, b }));
+    const lay = (await draft()).lay;
+    assert.ok(lay.nx > 0 && lay.ny > 0 && lay.ix === 0, JSON.stringify(lay));
+    await js(`(()=>{ const el=document.querySelector('#previewHost [data-lay-t="i"]'); el.focus(); el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',shiftKey:true,bubbles:true})); })()`); await sleep(200);
+    assert.equal((await draft()).lay.ix, -20);
+    assert.match(await js(`document.querySelector('#previewHost .iv').getAttribute('style')`), /--ix:\s*-20px/);
+    await shot('builder-drag');
+    await js(`document.querySelector('#layDrag').click(); document.querySelector('#closePrev')?.click()`); await sleep(300);
+    assert.ok(!(await js(`!!document.querySelector('#previewHost [data-lay-t]')`)));
   });
 
   let shareUrl = '';
@@ -100,6 +120,22 @@ try {
     shareUrl = await js(`document.querySelector('#shareUrl').value`);
     assert.ok(shareUrl.length < 2500, 'link length ' + shareUrl.length);
     assert.ok((await js(`document.querySelector('#summary').textContent`)).includes('Birthday'));
+  });
+
+  await check('turning on online replies puts the event id in the link and online replies reach the guest list', async () => {
+    // Firestore is stubbed here: nothing is written to the real project from tests.
+    await js(`window.__cloudArgs=[]; cloudCreate=async()=>({id:'A'.repeat(20), key:'B'.repeat(32)});
+      cloudWatch=(id,onList)=>{ window.__cloudArgs.push(id); setTimeout(()=>onList([fromCloud('guestUid1',{name:'Asha',as:'',yes:true,n:2,note:'See you!',at:{toMillis:()=>Date.now()}})]),50); return ()=>{}; }`);
+    await js(`document.querySelector('#cloudOn').click()`); await until(`!document.querySelector('#cloudOnBox').hidden`);
+    await until(`document.querySelector('#cloudLive').textContent.includes('1 online reply')`);
+    assert.equal(await js(`document.querySelector('#cloudManage').value.split('#')[1]`), 'rsvps=' + 'A'.repeat(20) + '.' + 'B'.repeat(32));
+    shareUrl = await js(`document.querySelector('#shareUrl').value`);
+    assert.equal(await js(`(async()=>(await decode(${JSON.stringify(shareUrl)}.split('#i=')[1])).cloud.id)()`), 'A'.repeat(20));
+    assert.ok(!shareUrl.includes('B'.repeat(8)));
+    await js(`document.querySelector('#openTracker').click()`); await sleep(300);
+    assert.ok((await js(`document.querySelector('#tList').textContent`)).includes('Online · '));
+    assert.equal(await js(`+document.querySelector('.t-stat b').textContent`), 2);
+    await js(`document.querySelector('#trackerClose').click()`);
   });
 
   await check('PNG export makes a 1080-wide image', async () => {
@@ -127,6 +163,16 @@ try {
     assert.ok(r.size > 50000, 'size ' + r.size); assert.equal(r.w, 720); assert.equal(r.h, 1280); assert.ok(r.dur > 3, 'duration ' + r.dur);
   });
 
+  await check('a WebM recording (what Firefox makes) is converted to MP4 in the browser', async () => {
+    const r = await js(`(async()=>{ const v=await recordVideo({...JSON.parse(localStorage.getItem('invito-draft')), guests:undefined, guest:null, lang:'en'}, {music:'gen', speed:6, container:'video/webm'});
+      const t0=performance.now(); let dl=0; const mp4=await toMp4(v.blob, {onDownload:x=>dl=x}); const head=new Uint8Array(await mp4.slice(0,12).arrayBuffer());
+      const el=document.createElement('video'); el.muted=true; el.src=URL.createObjectURL(mp4); await new Promise((res,rej)=>{ el.onloadedmetadata=res; el.onerror=()=>rej(new Error('mp4 does not decode')); });
+      return {inType:v.type, outType:mp4.type, box:String.fromCharCode(...head.slice(4,8)), w:el.videoWidth, h:el.videoHeight, dur:el.duration, size:mp4.size, secs:Math.round((performance.now()-t0)/1000), dl}; })()`);
+    console.log('      mp4:', JSON.stringify(r));
+    assert.equal(r.inType, 'video/webm'); assert.equal(r.outType, 'video/mp4'); assert.equal(r.box, 'ftyp');
+    assert.equal(r.w, 720); assert.equal(r.h, 1280); assert.ok(r.dur > 2, 'duration ' + r.dur);
+  });
+
   await check('video button in the Share step produces a playable file', async () => {
     await js(`window.__rv=recordVideo; recordVideo=(d,o)=>window.__rv(d,{...o, speed:8})`).catch(() => {});
     await js(`document.querySelector('#vidMusic').value='none'; document.querySelector('#vidBtn').click()`);
@@ -141,7 +187,7 @@ try {
     await until(`!!document.querySelector('#viewerHost .iv')`, 30000);
     assert.ok(await js(`!!document.querySelector('#viewerHost .iv.solo')`));
     assert.match(await js(`document.title`), /^Meera|^Diana|— You're invited$/);
-    await js(`window.open=(u)=>{ window.__wa=u; return null; }`);
+    await js(`window.open=(u)=>{ window.__wa=u; return null; }; cloudSend=async(id,r)=>{ window.__sent={id,r}; }`);
     await js(`document.querySelector('[data-rsvp]').click()`); await sleep(300);
     assert.equal(await js(`document.querySelectorAll('.iv-evs input').length`), 4);
     await js(`(()=>{ const f=document.querySelector('.iv-form'); f.elements.gname.value='Ravi'; document.querySelector('[data-g="1"]').click(); document.querySelector('[data-g="1"]').click();
@@ -150,7 +196,12 @@ try {
     assert.ok(url && url.startsWith('https://wa.me/919840000000?text='), url);
     msg = decodeURIComponent(url.split('text=')[1]);
     assert.match(msg, /^RSVP — .+ · Birthday\nName: Ravi\nInvited as: Ravi Mama & family\nAttending: Yes \(3 guests\)\nEvents: .+ · .+ · .+\nNote: Will bring the gift$/);
+    const sent = await js(`window.__sent`);
+    assert.equal(sent.id, 'A'.repeat(20));
+    assert.deepStrictEqual({ name: sent.r.name, as: sent.r.as, yes: sent.r.yes, n: sent.r.n, ev: sent.r.ev.length }, { name: 'Ravi', as: 'Ravi Mama & family', yes: true, n: 3, ev: 3 });
     await shot('guest-birthday');
+    // the host's tests below don't use online replies: forget them so nothing loads Firebase
+    await js(`(()=>{ const d=JSON.parse(localStorage.getItem('invito-draft')); delete d.cloud; localStorage.setItem('invito-draft', JSON.stringify(d)); })()`);
   });
 
   await check('the host pastes the reply into the guest list and sees headcounts', async () => {

@@ -939,8 +939,19 @@ textarea.b-in{resize:vertical;line-height:1.55;}
 .iv :is(.iv-names,.sv-name,.mh-center,.kj-name,.rj-name,.pk-name,.nr-name,.al-name,.dc-name,.ed-big,.bh-name,.cl-hero .cl-name){zoom:var(--nk,1);}
 .iv :is(.iv-inviteline,.sv-caps,.kj-caps,.rj-caps,.pk-caps,.nr-caps,.al-caps,.dc-caps,.ed-top,.bh-caps,.cl-hero .cl-caps,.mh-curve){zoom:var(--ik,1);}
 .iv :is(.iv-panel,.sv-in,.mh-hero > :not(.mh-pat),.kj-card,.rj-in,.pk-card,.nr-in,.al-in,.dc-frame,.ed-hero > :not(.ed-tick),.bh-in,.cl-hero .cl-glass){translate:0 var(--hdy,0px);}
+/* free placement: names and invitation line moved by dragging them in the preview (Step 2) */
+.iv.iv :is(.iv-names,.sv-name,.mh-center,.kj-name,.rj-name,.pk-name,.nr-name,.al-name,.dc-name,.ed-big,.bh-name,.cl-hero .cl-name){translate:var(--nx,0px) var(--ny,0px);}
+.iv.iv :is(.iv-inviteline,.sv-caps,.kj-caps,.rj-caps,.pk-caps,.nr-caps,.al-caps,.dc-caps,.ed-top,.bh-caps,.cl-hero .cl-caps,.mh-curve){translate:var(--ix,0px) var(--iy,0px);}
+.iv.iv .ed-hero > .ed-big{translate:var(--nx,0px) calc(var(--ny,0px) + var(--hdy,0px));}
+.iv.iv .ed-hero > .ed-top{translate:var(--ix,0px) calc(var(--iy,0px) + var(--hdy,0px));}
+.lay-drag .iv [data-lay-t]{cursor:grab;outline:2px dashed color-mix(in srgb,var(--accent,#b45) 70%,transparent);outline-offset:4px;border-radius:6px;touch-action:none;}
+.lay-drag .iv [data-lay-t]:focus-visible{outline-style:solid;}
+.lay-drag .iv [data-lay-t].lay-grab{cursor:grabbing;outline-style:solid;}
 
 /* builder: occasions, reordering, layout, video, RSVP tracker */
+.b-cloud{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;}
+.b-cloud-row{display:flex;gap:8px;align-items:center;}.b-cloud-row .b-in{flex:1;min-width:0;font-size:12px;}
+.t-pill.on{background:color-mix(in srgb,#2e7d32 14%,transparent);color:#2e7d32;}
 .b-occ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
 .b-occ button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;border-radius:14px;border:1px solid var(--b-line);background:#FDFCFA;font-size:12.5px;font-weight:600;color:var(--b-ink);text-align:center;line-height:1.2;transition:all .2s;}
 .b-occ button small{font-weight:400;color:var(--b-soft);font-size:11px;}
@@ -1188,7 +1199,9 @@ textarea.b-in{resize:vertical;line-height:1.55;}
         <p class="b-empty" id="noThemes" hidden>No themes match both filters yet — try another combination.</p>
         <div class="b-card" style="margin-top:18px">
           <h3><span class="ic"><i data-lucide="move"></i></span>Adjust the opening card</h3>
-          <p class="hint">Make the names bigger or smaller and move the text up or down. Watch the preview.</p>
+          <p class="hint">Drag the names and the invitation line anywhere on the card in the preview, make them bigger or smaller, and move the whole text block up or down.</p>
+          <button class="b-add" id="layDrag" type="button" aria-pressed="false"><i data-lucide="hand"></i><span>Move text by dragging</span></button>
+          <small class="b-mini" id="layDragInfo" hidden>Drag the dashed items in the preview. On a keyboard, Tab to one and use the arrow keys (Shift for bigger steps).</small>
           <label class="b-range">Name size<input type="range" id="layNs" min="70" max="140" step="5" data-lay="ns" /><output id="layNsO"></output></label>
           <label class="b-range">Invitation line<input type="range" id="layIs" min="70" max="140" step="5" data-lay="is" /><output id="layIsO"></output></label>
           <label class="b-range">Text position<input type="range" id="layDy" min="-80" max="80" step="4" data-lay="dy" /><output id="layDyO"></output></label>
@@ -1247,7 +1260,7 @@ textarea.b-in{resize:vertical;line-height:1.55;}
             <small class="b-mini" id="vidFileInfo" hidden></small>
             <button class="b-btn ac" id="vidBtn" type="button"><i data-lucide="video"></i>Make the video</button>
             <div class="b-prog" id="vidProg" hidden><i></i></div>
-            <small class="b-mini" id="vidInfo">Recording plays in real time (about 20–35 seconds) — keep this tab open.</small>
+            <small class="b-mini" id="vidInfo">Recording plays in real time (about 20–35 seconds) — keep this tab open. You always get an MP4: browsers that record WebM (Firefox) convert it here.</small>
             <video id="vidOut" controls playsinline hidden></video>
             <div class="b-share-grid b-two" id="vidActs" hidden>
               <button class="b-tile" id="vidDl" type="button"><i data-lucide="download"></i><b>Download video</b><small id="vidFmt">MP4</small></button>
@@ -1257,7 +1270,16 @@ textarea.b-in{resize:vertical;line-height:1.55;}
         </div>
         <div class="b-card">
           <h3><span class="ic"><i data-lucide="clipboard-list"></i></span>RSVP tracker</h3>
-          <p class="hint">Guests’ WhatsApp replies come as a structured message (name, how many, which events). Paste them here to see who’s coming and headcounts per event. Kept only on this device.</p>
+          <p class="hint">See who’s coming and the headcount per event. Turn on online replies and guests’ answers arrive here by themselves; WhatsApp replies can still be pasted in.</p>
+          <div class="b-cloud" id="cloudBox">
+            <button class="b-btn ac" id="cloudOn" type="button"><i data-lucide="cloud"></i>Collect replies online</button>
+            <small class="b-mini" id="cloudOffInfo">Guests reply on the invitation and it lands in your guest list straight away. Their replies are stored online (Google Firebase), readable only by you.</small>
+            <div id="cloudOnBox" hidden>
+              <p class="b-mini" style="margin:0 0 8px"><b>Online replies are on.</b> <span id="cloudLive"></span> To see them on another phone or computer, open this private link there. Don’t send it to guests.</p>
+              <div class="b-cloud-row"><input class="b-in" id="cloudManage" readonly aria-label="Private guest-list link" /><button class="b-chip" id="cloudCopy" type="button"><i data-lucide="copy"></i>Copy</button></div>
+              <button class="b-add" id="cloudOff" type="button"><i data-lucide="cloud-off"></i>Stop collecting online</button>
+            </div>
+          </div>
           <button class="b-btn gh" id="openTracker" type="button"><i data-lucide="users"></i>Open guest list <span class="b-mini" id="trackerCount" style="margin:0"></span></button>
         </div>
         <div class="b-card">
@@ -1502,7 +1524,7 @@ const STR = {
     replyBy:x=>`Kindly reply by ${x}`, soon:'soon', join:'Will you join us?', title:'Wedding Invitation', dear:x=>`Dear ${x},`, dearSub:'This invitation is just for you',
     heldAt:'To be held at', countdown:'Countdown', until:x=>`Until ${x}`, celebration:'The Celebration', theDay:'The Day', programme:x=>`Programme · ${x}`, dayLine:'Our wedding day, from the first toast to the last dance', withLove:'With love,',
     rsvpKicker:'Répondez s’il vous plaît', rsvpTitle:'Kindly reply', yourName:'Your name', attend:'Will you attend?', yes:'Joyfully accepts', no:'Regretfully declines', guests:'Guests including you', note:'A note', optional:'(optional)',
-    which:'Which events will you attend?', viaWa:'Send via WhatsApp', viaMail:'Send via email', send:'Send RSVP', thanks:x=>`Grazie, ${x}!`, thanksYes:'We can’t wait to celebrate with you.', thanksNo:'We’ll miss you — thank you for letting us know.', photoAlt:'The couple',
+    which:'Which events will you attend?', sendErr:'Couldn’t send your reply. Check your connection and try again.', viaWa:'Send via WhatsApp', viaMail:'Send via email', send:'Send RSVP', thanks:x=>`Grazie, ${x}!`, thanksYes:'We can’t wait to celebrate with you.', thanksNo:'We’ll miss you — thank you for letting us know.', photoAlt:'The couple',
     'sv.muhurat':'Shubh Muhurat', 'sv.fest':'Wedding Festivities', 'sv.grace':'Kindly grace the occasion', 'sv.reply':x=>`Please reply by ${x}`, 'sv.foot':'With best compliments from the families of', 'sv.fam':'',
     'mh.tap':'Tap to bloom', 'mh.cd':'Counting the days', 'mh.fest':'The Celebrations',
     'kj.tap':'Tap to light the lamp', 'kj.cd':'The Muhurtham draws near', 'kj.fest':'Order of Ceremonies', 'kj.rsvp':'Your presence is our blessing', 'kj.inv':'|| Shubha Muhurtham ||',
@@ -1518,7 +1540,7 @@ const STR = {
     replyBy:x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, soon:'விரைவில்', join:'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', title:'திருமண அழைப்பிதழ்', dear:x=>`அன்புள்ள ${x},`, dearSub:'இந்த அழைப்பிதழ் உங்களுக்காக', inviteLine:'எங்கள் திருமணத்திற்குத் தங்களை அன்புடன் அழைக்கிறோம்',
     heldAt:'நடைபெறும் இடம்', countdown:'நாள் நெருங்குகிறது', until:x=>`${x} வரை`, celebration:'திருமண விழா', theDay:'நிகழ்ச்சி நிரல்', programme:x=>`நிகழ்ச்சிகள் · ${x}`, dayLine:'எங்கள் திருமண நாளின் நிகழ்வுகள்', withLove:'அன்புடன்,',
     rsvpKicker:'தங்கள் பதில்', rsvpTitle:'அன்புடன் பதில் தாருங்கள்', yourName:'உங்கள் பெயர்', attend:'வருகை தருவீர்களா?', yes:'மகிழ்வுடன் வருகிறேன்', no:'வர இயலவில்லை', guests:'உங்களையும் சேர்த்து எத்தனை பேர்', note:'வாழ்த்துக்கள் / குறிப்பு', optional:'(விருப்பம்)',
-    which:'எந்த நிகழ்ச்சிகளுக்கு வருவீர்கள்?', viaWa:'வாட்ஸ்அப்பில் அனுப்பு', viaMail:'மின்னஞ்சலில் அனுப்பு', send:'பதிலை அனுப்பு', thanks:x=>`நன்றி, ${x}!`, thanksYes:'உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.', thanksNo:'உங்கள் வாழ்த்துக்களுக்கு நன்றி — தெரிவித்தமைக்கும் நன்றி.', photoAlt:'மணமக்கள்',
+    which:'எந்த நிகழ்ச்சிகளுக்கு வருவீர்கள்?', sendErr:'உங்கள் பதிலை அனுப்ப முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.', viaWa:'வாட்ஸ்அப்பில் அனுப்பு', viaMail:'மின்னஞ்சலில் அனுப்பு', send:'பதிலை அனுப்பு', thanks:x=>`நன்றி, ${x}!`, thanksYes:'உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.', thanksNo:'உங்கள் வாழ்த்துக்களுக்கு நன்றி — தெரிவித்தமைக்கும் நன்றி.', photoAlt:'மணமக்கள்',
     'sv.muhurat':'சுப முகூர்த்தம்', 'sv.fest':'திருமண வைபவங்கள்', 'sv.grace':'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', 'sv.reply':x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, 'sv.foot':'தங்கள் நல்வரவை விரும்பும்', 'sv.fam':' குடும்பத்தினர்',
     'mh.tap':'மலரத் தொடவும்', 'mh.cd':'நாட்களை எண்ணுகிறோம்', 'mh.fest':'கொண்டாட்டங்கள்',
     'kj.tap':'விளக்கேற்றத் தொடவும்', 'kj.cd':'முகூர்த்த நேரம் நெருங்குகிறது', 'kj.fest':'திருமண நிகழ்ச்சிகள்', 'kj.rsvp':'தங்கள் வருகையே எங்கள் ஆசீர்வாதம்', 'kj.inv':'|| சுப முகூர்த்தம் ||',
@@ -2514,13 +2536,21 @@ function tplHTML(T,d,p,intro){
 }
 function tplThumb(T,d,cw){ const p=tplPalette(T,cw), c=tplCtx({...d, lang:'en', guest:null},T), solo=isSolo(d);
   const html=`<div class="iv tpl t-${T.id} ready static thumb${solo?' solo':''}" style="${tplVars(p)}${layVars(d)}"><div class="iv-scroll">${TPL[T.id].hero(c,p)}</div></div>`; return solo ? soloFix(html) : html; }
-/* Card layout tweaks (Step 2): name size, invitation-line size and how high the text block sits on the opening card. */
-const LAY_DEF = {ns:100, is:100, dy:0};
+/* Card layout (Step 2): name size, invitation-line size, how high the text block sits, and where the names and the
+   invitation line are on the opening card — dragged freely in the preview (nx/ny, ix/iy: offsets in card pixels). */
+const LAY_DEF = {ns:100, is:100, dy:0, nx:0, ny:0, ix:0, iy:0};
+const LAY_MOVE = {x:170, y:340};
 const clampN = (v,lo,hi,def) => { v=Math.round(+v); return Number.isFinite(v) ? Math.max(lo,Math.min(hi,v)) : def; };
-const normLay = l => ({ ns:clampN(l&&l.ns,70,140,100), is:clampN(l&&l.is,70,140,100), dy:clampN(l&&l.dy,-80,80,0) });
-const layPack = l => { const n=normLay(l); return (n.ns===100&&n.is===100&&n.dy===0) ? null : [n.ns,n.is,n.dy]; };
-const layUnpack = a => Array.isArray(a) ? normLay({ns:a[0], is:a[1], dy:a[2]}) : {...LAY_DEF};
-const layVars = d => { const n=normLay(d.lay); return (n.ns===100&&n.is===100&&n.dy===0) ? '' : `--nk:${n.ns/100};--ik:${n.is/100};--hdy:${n.dy}px;`; };
+const normLay = l => ({ ns:clampN(l&&l.ns,70,140,100), is:clampN(l&&l.is,70,140,100), dy:clampN(l&&l.dy,-80,80,0),
+  nx:clampN(l&&l.nx,-LAY_MOVE.x,LAY_MOVE.x,0), ny:clampN(l&&l.ny,-LAY_MOVE.y,LAY_MOVE.y,0), ix:clampN(l&&l.ix,-LAY_MOVE.x,LAY_MOVE.x,0), iy:clampN(l&&l.iy,-LAY_MOVE.y,LAY_MOVE.y,0) });
+const layIsDef = n => n.ns===100 && n.is===100 && n.dy===0 && !n.nx && !n.ny && !n.ix && !n.iy;
+/* Packed as [ns,is,dy,nx,ny,ix,iy] with trailing zeros dropped, so size-only layouts stay [ns,is,dy] as before. */
+const layPack = l => { const n=normLay(l); if(layIsDef(n)) return null; const a=[n.ns,n.is,n.dy,n.nx,n.ny,n.ix,n.iy]; while(a.length>3 && a[a.length-1]===0) a.pop(); return a; };
+const layUnpack = a => Array.isArray(a) ? normLay({ns:a[0], is:a[1], dy:a[2], nx:a[3], ny:a[4], ix:a[5], iy:a[6]}) : {...LAY_DEF};
+const layVars = d => { const n=normLay(d.lay); return layIsDef(n) ? '' : `--nk:${n.ns/100};--ik:${n.is/100};--hdy:${n.dy}px;--nx:${n.nx}px;--ny:${n.ny}px;--ix:${n.ix}px;--iy:${n.iy}px;`; };
+/* What can be dragged on the opening card: the names, and the invitation line (one selector per design). */
+const LAY_NAMES = '.iv-names,.sv-name,.mh-center,.kj-name,.rj-name,.pk-name,.nr-name,.al-name,.dc-name,.ed-big,.bh-name,.cl-hero .cl-name';
+const LAY_LINE = '.iv-inviteline,.sv-caps,.kj-caps,.rj-caps,.pk-caps,.nr-caps,.al-caps,.dc-caps,.ed-top,.bh-caps,.cl-hero .cl-caps,.mh-curve';
 
 /* Personal greeting for a guest link ("Dear Ravi Mama & family,"): a band above the hero and a label on the closed envelope. */
 function dearHTML(d){
@@ -2650,12 +2680,20 @@ function mountInvite(host, d, {intro=true, keepScroll=false, fx=true}={}){
     if(!nm){ nameIn.classList.add('err'); nameIn.focus(); return; }
     nameIn.classList.remove('err');
     const evs = evf ? [...form.querySelectorAll('input[name="ev"]:checked')].map(x=>x.value) : null;
-    const msg = rsvpMessage(d, {name:nm, as:d.guest&&d.guest.name, yes, n:guests, ev:evs, note});
+    const reply = {name:nm, as:d.guest&&d.guest.name, yes, n:guests, ev:evs, note}, msg = rsvpMessage(d, reply);
     if (via==='wa' && d.rsvpPhone) window.open('https://wa.me/'+String(d.rsvpPhone).replace(/[^\d]/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
     else if (via==='mail' && d.rsvpEmail) location.href='mailto:'+encodeURIComponent(d.rsvpEmail)+'?subject='+encodeURIComponent(`RSVP — ${nm}`)+'&body='+encodeURIComponent(msg);
-    root.querySelector('.iv-done-t').textContent = say('thanks', nm.split(' ')[0]);
-    root.querySelector('.iv-done-m').textContent = say(yes ? 'thanksYes' : 'thanksNo');
-    form.hidden=true; done.hidden=false;
+    const thank = () => { root.querySelector('.iv-done-t').textContent = say('thanks', nm.split(' ')[0]);
+      root.querySelector('.iv-done-m').textContent = say(yes ? 'thanksYes' : 'thanksNo'); form.hidden=true; done.hidden=false; };
+    if (d.cloud && isCloudId(d.cloud.id) && !root.closest('#previewHost')){   // the builder's preview never sends
+      // Online replies: saved straight to the host's guest list (alongside WhatsApp / email when those are set).
+      const btns=[...form.querySelectorAll('[data-via]')]; btns.forEach(b=>b.disabled=true);
+      cloudSend(d.cloud.id, reply).then(()=>{ root.dataset.rsvpSent='1'; thank(); }).catch(err=>{ console.warn('RSVP not saved online', err);
+        if (via==='none'){ const m=form.querySelector('.iv-send-err')||form.appendChild(Object.assign(document.createElement('p'),{className:'iv-sub iv-send-err'})); m.textContent=say('sendErr'); }
+        else thank(); }).finally(()=>btns.forEach(b=>b.disabled=false));
+      return;
+    }
+    thank();
   });
   return root;
 }
@@ -2817,10 +2855,10 @@ const unpack = o => { const S=v=>typeof v==='string'?v.slice(0,2000):''; return 
 const LINK_V = 2;
 const packTa = ta => { const o={}; if(ta&&typeof ta==='object') TA_KEYS.forEach(k=>{ const v=String(ta[k]||'').trim(); if(v) o[k]=v; }); return o; };
 const pack2 = d => { const o=pack(d); o.V=LINK_V; if(d.bi){ o.bi = d.biDef==='en' ? 1 : 2; const t=packTa(d.ta); if(Object.keys(t).length) o.ta=t; }
-  if(occOf(d)!=='wedding') o.O=occOf(d); const L=layPack(d.lay); if(L) o.L=L; return o; };
+  if(occOf(d)!=='wedding') o.O=occOf(d); const L=layPack(d.lay); if(L) o.L=L; if(d.cloud && isCloudId(d.cloud.id)) o.E=d.cloud.id; return o; };
 const unpack2 = o => { const d=unpack(o), S=v=>typeof v==='string'?v.slice(0,2000):''; d.bi = o.bi===1||o.bi===2; d.biDef = o.bi===1 ? 'en' : 'ta';
   d.ta = {}; if(d.bi && o.ta && typeof o.ta==='object') TA_KEYS.forEach(k=>{ if(o.ta[k]) d.ta[k]=S(o.ta[k]); });
-  d.occ = OCCASIONS[o.O] ? o.O : 'wedding'; d.lay = layUnpack(o.L); return d; };
+  d.occ = OCCASIONS[o.O] ? o.O : 'wedding'; d.lay = layUnpack(o.L); d.cloud = isCloudId(o.E) ? {id:o.E} : null; return d; };
 const deflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
 const inflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
 const jpegBytes = url => isPhoto(url) ? unb64u(url.slice(url.indexOf(',')+1).replace(/\+/g,'-').replace(/\//g,'_')) : null;
@@ -2988,6 +3026,65 @@ async function printInvite(d){
 }
 
 /* =====================================================================
+   ONLINE RSVPs — optional. The host turns on "Collect replies online": the invitation gets an event id (link key E)
+   and guests' replies are saved to Cloud Firestore (shared Firebase project, inv_ collections, rules in
+   firebase/invito.rules), so they show up in the host's guest list by themselves, on any device the host opens
+   with the private manage link (#rsvps=<id>.<key>). Both sides use Firebase anonymous sign-in; guests can only
+   write their own reply, and only hosts can read them. The SDK loads from gstatic only when this is used.
+   ===================================================================== */
+const FB_CONFIG = { apiKey:'AIzaSyAAfa2HyBS5G2Jduael4xCK-Dx2QNncWms', authDomain:'gopinath-apps.firebaseapp.com', projectId:'gopinath-apps', storageBucket:'gopinath-apps.firebasestorage.app', messagingSenderId:'649205795156', appId:'1:649205795156:web:4c862128a89af5e98ae0c1' };
+const FB_V = '12.7.0';
+const isCloudId = v => typeof v === 'string' && /^[A-Za-z0-9]{20}$/.test(v);
+const isCloudKey = v => typeof v === 'string' && /^[A-Za-z0-9]{32}$/.test(v);
+const randId = n => { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', b = crypto.getRandomValues(new Uint8Array(n * 2)); let out = ''; for (const x of b){ if (x < 248) out += a[x % 62]; if (out.length === n) break; } return out.length === n ? out : randId(n); };
+let cloudP = null;
+function fbCloud(){
+  return cloudP || (cloudP = (async () => {
+    const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+    const [appM, authM, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+    const app = appM.getApps().find(a => a.name === 'invito') || appM.initializeApp(FB_CONFIG, 'invito');
+    const auth = authM.getAuth(app);
+    await auth.authStateReady();
+    if (!auth.currentUser) await authM.signInAnonymously(auth);
+    return { db: fs.getFirestore(app), fs, uid: auth.currentUser.uid };
+  })().catch(e => { cloudP = null; throw e; }));
+}
+/* Host: a new event id and a private key that lets the host's other devices in. */
+async function cloudCreate(){
+  const c = await fbCloud(), id = randId(20), key = randId(32), b = c.fs.writeBatch(c.db);
+  b.set(c.fs.doc(c.db, 'inv_events', id), { owner: c.uid, open: true, created: c.fs.serverTimestamp() });
+  b.set(c.fs.doc(c.db, 'inv_keys', id), { key, owner: c.uid });
+  await b.commit();
+  return { id, key };
+}
+/* Host on another device: prove the key once, then this device can read the replies too. */
+async function cloudJoin({id, key}){
+  const c = await fbCloud();
+  try { const ev = await c.fs.getDoc(c.fs.doc(c.db, 'inv_events', id)); if (ev.exists()) return true; } catch (e) { /* not a host here yet */ }
+  await c.fs.setDoc(c.fs.doc(c.db, 'inv_events', id, 'owners', c.uid), { key });
+  return true;
+}
+const cloudReply = r => { const o = { name: String(r.name||'').trim().slice(0,80), as: String(r.as||'').trim().slice(0,80), yes: !!r.yes, n: r.yes ? Math.max(1, Math.min(20, r.n|0 || 1)) : 0, note: String(r.note||'').trim().slice(0,400) };
+  if (r.yes && Array.isArray(r.ev)) o.ev = r.ev.slice(0,16).map(x => String(x).slice(0,120)); return o; };
+const fromCloud = (id, x) => ({ name: String(x.name||'').slice(0,80), as: String(x.as||'').slice(0,80), yes: !!x.yes, n: x.yes ? Math.max(1, Math.min(50, +x.n || 1)) : 0,
+  ev: Array.isArray(x.ev) ? x.ev.map(String) : null, note: String(x.note||'').slice(0,400), at: x.at && x.at.toMillis ? x.at.toMillis() : Date.now(), cloud: id });
+/* Guest: one reply per device (sending again updates it). */
+async function cloudSend(id, r){ const c = await fbCloud(); await c.fs.setDoc(c.fs.doc(c.db, 'inv_events', id, 'rsvps', c.uid), { ...cloudReply(r), at: c.fs.serverTimestamp() }); }
+function cloudWatch(id, onList, onError){
+  let unsub = () => {}, stopped = false;
+  fbCloud().then(c => { if (stopped) return; unsub = c.fs.onSnapshot(c.fs.collection(c.db, 'inv_events', id, 'rsvps'), snap => onList(snap.docs.map(d => fromCloud(d.id, d.data()))), onError); }).catch(onError);
+  return () => { stopped = true; unsub(); };
+}
+async function cloudDelete(id, replyId){ const c = await fbCloud(); await c.fs.deleteDoc(c.fs.doc(c.db, 'inv_events', id, 'rsvps', replyId)); }
+async function cloudClose(id){ const c = await fbCloud(); await c.fs.updateDoc(c.fs.doc(c.db, 'inv_events', id), { open: false }); }
+/* Local (pasted) and online replies together; a guest's newer reply wins. */
+function combineRsvps(local, online){
+  const m = new Map();
+  [...local, ...online].forEach(r => { const k = rsvpKey(r), cur = m.get(k); if (!cur || (r.at||0) >= (cur.at||0)) m.set(k, r); });
+  return [...m.values()];
+}
+
+/* =====================================================================
    RSVP — a structured WhatsApp / email reply, and the host's local tracker that reads them back.
    The reply stays human-readable; the tracker parses the labelled lines.
    ===================================================================== */
@@ -3048,9 +3145,9 @@ function rsvpTally(list, schedule, guests = []){
    ===================================================================== */
 const VID_W = 720, VID_H = 1280;
 const canRecordVideo = () => typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement !== 'undefined' && !!HTMLCanvasElement.prototype.captureStream;
-function videoMime(){
+function videoMime(only){
   if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-  return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+  return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(m => !only || m.startsWith(only)).find(m => MediaRecorder.isTypeSupported(m)) || '';
 }
 const paletteOf = d => { const T = TEMPLATES[d.tpl] || TEMPLATES.painted; return T.painted ? themeOf(d.theme, d.cw) : tplPalette(T, d.cw); };
 /* A gentle Carnatic-flavoured loop: Mohanam (S R2 G3 P D2) bell melody over a Sa–Pa drone. */
@@ -3069,7 +3166,7 @@ function genMusic(ac, out, dur){
   const phrase = [0,1,2,3, 4,3,2,1, 2,3,4,5, 4,3,2,-1,  2,3,4,6, 5,4,3,2, 1,2,3,1, 0,-1,0,-1];
   for (let i = 0, t = t0 + 1.2; t < t0 + dur - 1; i++, t += .36){ const k = phrase[i % phrase.length]; if (k >= 0) bell(t, f(scale[k]), 1.1, .16); }
 }
-async function recordVideo(d, {music='gen', audio=null, speed=1, onProgress=()=>{}, onFrame=null}={}){
+async function recordVideo(d, {music='gen', audio=null, speed=1, onProgress=()=>{}, onFrame=null, container=''}={}){
   if (!canRecordVideo()) throw new Error('Video recording is not supported in this browser');
   const p = paletteOf(d), lang = d.bi && d.lang === 'ta' ? 'ta' : 'en';
   const {stage, root, bg} = await exportStage(d, true);
@@ -3123,7 +3220,7 @@ async function recordVideo(d, {music='gen', audio=null, speed=1, onProgress=()=>
     else genMusic(ac, master, T/speed);
   }
   const stream = cv.captureStream(30); if (dest) dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
-  const mime = videoMime(), rec = new MediaRecorder(stream, mime ? {mimeType:mime, videoBitsPerSecond:4e6} : {videoBitsPerSecond:4e6});
+  const mime = videoMime(container), rec = new MediaRecorder(stream, mime ? {mimeType:mime, videoBitsPerSecond:4e6} : {videoBitsPerSecond:4e6});
   const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   const stopped = new Promise(res => rec.onstop = res);
   draw(0); rec.start(250);
@@ -3132,6 +3229,67 @@ async function recordVideo(d, {music='gen', audio=null, speed=1, onProgress=()=>
   rec.stop(); await stopped; stream.getTracks().forEach(tr => tr.stop()); ac?.close().catch(()=>{});
   const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
   return {blob: new Blob(chunks, {type}), ext: /mp4/.test(type) ? 'mp4' : 'webm', type, seconds: T/speed};
+}
+
+/* WebM → MP4, in the browser. Firefox's MediaRecorder only makes WebM, which WhatsApp refuses, so the recording is
+   re-encoded (H.264 + AAC) with ffmpeg.wasm — the single-threaded core, so it needs no special server headers.
+   The core (~32 MB) comes from jsDelivr with SRI on first use; the browser caches it. Nothing is uploaded. */
+const FF_CORE = {
+  js:   ['https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js',   'sha384-sKfkiFtvUk+vexk+0EUhEh366190/4WpgUAsUvaxEfyg7+E1Zt5Y5hrsU808g8Q9'],
+  wasm: ['https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm', 'sha384-U1VDhkPYrM3wTCT4/vjSpSsKqG/UjljYrYCI4hBSJ02svbCkxuCi6U6u/peg5vpW'],
+};
+const FF_WORKER = `let core=null;
+self.onmessage=async({data:m})=>{
+  try{
+    if(m.type==='load'){
+      importScripts(m.coreURL);
+      core=await self.createFFmpegCore({mainScriptUrlOrBlob:m.coreURL+'#'+btoa(JSON.stringify({wasmURL:m.wasmURL,workerURL:''}))});
+      core.setProgress(p=>self.postMessage({type:'progress',p}));
+      core.setLogger(()=>{});
+      self.postMessage({type:'loaded'});
+    }else if(m.type==='exec'){
+      core.FS.writeFile(m.input,new Uint8Array(m.data));
+      core.setTimeout(-1); core.exec(...m.args); const ret=core.ret; core.reset();
+      let out=null; try{ out=core.FS.readFile(m.output); core.FS.unlink(m.output); }catch(e){}
+      try{ core.FS.unlink(m.input); }catch(e){}
+      self.postMessage({type:'done',ret,out},out?[out.buffer]:[]);
+    }
+  }catch(e){ self.postMessage({type:'error',message:String(e&&e.message||e)}); }
+};`;
+async function fetchBlobURL([url, integrity], type, onBytes){
+  const r = await fetch(url, {integrity, mode:'cors', credentials:'omit'});
+  if (!r.ok) throw new Error('Could not download the video converter');
+  const total = +r.headers.get('content-length') || 0;
+  if (!onBytes || !r.body || !total) return URL.createObjectURL(new Blob([await r.arrayBuffer()], {type}));
+  const reader = r.body.getReader(), parts = []; let got = 0;
+  // content-length can be the compressed size, so the fraction is capped rather than trusted
+  for(;;){ const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; onBytes(Math.min(.99, got / total)); }
+  onBytes(1);
+  return URL.createObjectURL(new Blob(parts, {type}));
+}
+let ffP = null;
+function loadFF(onBytes){
+  if (ffP) return ffP;
+  ffP = (async () => {
+    const [coreURL, wasmURL] = await Promise.all([fetchBlobURL(FF_CORE.js, 'text/javascript'), fetchBlobURL(FF_CORE.wasm, 'application/wasm', onBytes)]);
+    const w = new Worker(URL.createObjectURL(new Blob([FF_WORKER], {type:'text/javascript'})));
+    await new Promise((res, rej) => { w.onmessage = ({data}) => data.type === 'loaded' ? res() : data.type === 'error' && rej(new Error(data.message)); w.onerror = e => rej(new Error(e.message || 'converter failed to start')); w.postMessage({type:'load', coreURL, wasmURL}); });
+    return w;
+  })();
+  ffP.catch(() => { ffP = null; });
+  return ffP;
+}
+/* MP4 that WhatsApp, Instagram and every phone play: H.264 baseline-friendly yuv420p, AAC, faststart. */
+const MP4_ARGS = ['-i', 'in.webm', '-c:v', 'libx264', '-preset', 'ultrafast', '-tune', 'stillimage', '-crf', '26', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', 'out.mp4'];
+async function toMp4(blob, {onDownload=()=>{}, onProgress=()=>{}}={}){
+  const w = await loadFF(onDownload);
+  const data = await blob.arrayBuffer();
+  const out = await new Promise((res, rej) => {
+    w.onmessage = ({data:m}) => { if (m.type === 'progress') onProgress(Math.max(0, Math.min(1, m.p.progress || 0))); else if (m.type === 'done') res(m); else if (m.type === 'error') rej(new Error(m.message)); };
+    w.postMessage({type:'exec', input:'in.webm', output:'out.mp4', data, args:MP4_ARGS}, [data]);
+  });
+  if (out.ret !== 0 || !out.out || !out.out.length) throw new Error('Conversion to MP4 failed');
+  return new Blob([out.out], {type:'video/mp4'});
 }
 
 /* Drag-to-reorder for builder lists (pointer + keyboard on the handle). onDone gets the old indices in their new order. */
@@ -3405,6 +3563,33 @@ function startBuilder(){
   $('#layReset').addEventListener('click',()=>{ state.lay={...LAY_DEF}; drawLay(); save(); render(false); });
   drawLay();
 
+  // free placement: drag the names / invitation line on the opening card in the live preview
+  let layDrag=false, grab=null;
+  const layRoot=()=>host.querySelector('.iv');
+  const layKind=el=>el.matches(LAY_NAMES)?'n':'i';
+  const markLay=()=>{ if(!layDrag) return; const hero=host.querySelector('[data-hero]')||host;
+    hero.querySelectorAll(LAY_NAMES+','+LAY_LINE).forEach(el=>{ if(el.parentElement.closest('[data-lay-t]')) return; const k=layKind(el);
+      el.dataset.layT=k; el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label', k==='n'?'Names — drag or use arrow keys to move':'Invitation line — drag or use arrow keys to move'); }); };
+  new MutationObserver(markLay).observe(host,{childList:true,subtree:true});
+  const setLay=(k,x,y)=>{ const n=normLay({...state.lay,[k+'x']:x,[k+'y']:y}); state.lay=n; const r=layRoot(); if(r){ r.style.setProperty('--'+k+'x',n[k+'x']+'px'); r.style.setProperty('--'+k+'y',n[k+'y']+'px'); } };
+  // One card pixel on screen = the phone's scale × the item's own size zoom.
+  const layScale=k=>{ const r=host.getBoundingClientRect(); return (r.width/host.offsetWidth||1)*(k==='n'?state.lay.ns:state.lay.is)/100; };
+  host.addEventListener('pointerdown',e=>{ if(!layDrag) return; const el=e.target.closest('[data-lay-t]'); if(!el) return;
+    e.preventDefault(); e.stopPropagation(); const k=el.dataset.layT;
+    grab={el,k,x:e.clientX,y:e.clientY,ox:state.lay[k+'x'],oy:state.lay[k+'y'],s:layScale(k),id:e.pointerId}; el.classList.add('lay-grab'); host.setPointerCapture?.(e.pointerId); },true);
+  host.addEventListener('pointermove',e=>{ if(!grab||e.pointerId!==grab.id) return; e.preventDefault();
+    setLay(grab.k, grab.ox+(e.clientX-grab.x)/grab.s, grab.oy+(e.clientY-grab.y)/grab.s); });
+  const drop=e=>{ if(!grab) return; grab.el.classList.remove('lay-grab'); try{ host.releasePointerCapture?.(grab.id); }catch(_){} grab=null; save(); };
+  host.addEventListener('pointerup',drop); host.addEventListener('pointercancel',drop);
+  host.addEventListener('click',e=>{ if(layDrag && e.target.closest('[data-lay-t]')){ e.preventDefault(); e.stopPropagation(); } },true);
+  host.addEventListener('keydown',e=>{ if(!layDrag) return; const el=e.target.closest&&e.target.closest('[data-lay-t]'); if(!el) return;
+    const step=e.shiftKey?20:4, d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key]; if(!d) return;
+    e.preventDefault(); const k=el.dataset.layT; setLay(k, state.lay[k+'x']+d[0], state.lay[k+'y']+d[1]); save(); });
+  $('#layDrag').addEventListener('click',()=>{ layDrag=!layDrag; const b=$('#layDrag'); b.setAttribute('aria-pressed',String(layDrag)); b.querySelector('span').textContent=layDrag?'Done moving':'Move text by dragging';
+    $('#layDragInfo').hidden=!layDrag; $('#phone').classList.toggle('lay-drag',layDrag);
+    if(layDrag){ render(false); host.querySelector('.iv-scroll')?.scrollTo({top:0}); if(getComputedStyle($('#fab')).display!=='none'){ $('#preview').classList.add('open'); fit(); } }
+    else { host.querySelectorAll('[data-lay-t]').forEach(el=>{ el.removeAttribute('data-lay-t'); el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }); render(false); } });
+
   // video invite
   let vid=null, vidAudio=null;
   const vidOk=canRecordVideo();
@@ -3419,8 +3604,18 @@ function startBuilder(){
     $('#vidInfo').textContent='Getting the invitation ready…';
     try{
       vid=await recordVideo(expData(), {music, audio:vidAudio, onProgress:x=>{ bar.style.width=(x*100).toFixed(1)+'%'; $('#vidInfo').textContent=`Recording… ${Math.round(x*100)}% — keep this tab open`; }});
+      if(vid.ext!=='mp4'){
+        // This browser records WebM (Firefox): convert it to MP4 here so WhatsApp takes it.
+        bar.style.width='0';
+        try{
+          const mp4=await toMp4(vid.blob, {
+            onDownload:x=>{ bar.style.width=(x*100).toFixed(1)+'%'; $('#vidInfo').textContent=`Getting the MP4 converter ready (first time only, about 32 MB)… ${Math.round(x*100)}%`; },
+            onProgress:x=>{ bar.style.width=(x*100).toFixed(1)+'%'; $('#vidInfo').textContent=`Converting to MP4 for WhatsApp… ${Math.round(x*100)}% — keep this tab open`; } });
+          vid={...vid, blob:mp4, ext:'mp4', type:'video/mp4'};
+        }catch(err){ console.warn('MP4 conversion failed', err); }
+      }
       const v=$('#vidOut'); if(v.src) URL.revokeObjectURL(v.src); v.src=URL.createObjectURL(vid.blob); v.hidden=false;
-      $('#vidActs').hidden=false; $('#vidFmt').textContent=vid.ext==='mp4'?`MP4 · ${(vid.blob.size/1048576).toFixed(1)} MB`:`WebM · ${(vid.blob.size/1048576).toFixed(1)} MB — WhatsApp wants MP4; Safari or a converter makes one`;
+      $('#vidActs').hidden=false; $('#vidFmt').textContent=vid.ext==='mp4'?`MP4 · ${(vid.blob.size/1048576).toFixed(1)} MB`:`WebM · ${(vid.blob.size/1048576).toFixed(1)} MB — converting to MP4 didn’t work here (check the connection and try again)`;
       $('#vidInfo').textContent=`Done — ${Math.round(vid.seconds)} seconds.`; say('Video ready');
     }catch(err){ console.warn(err); $('#vidInfo').textContent='Could not make the video — check your connection (the image library loads on first use) and try again.'; }
     finally{ btn.disabled=false; $('#vidProg').hidden=true; } });
@@ -3430,35 +3625,59 @@ function startBuilder(){
     if(navigator.canShare && navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f], title:`${namesOf(state)} — You're invited`, text:shareUrl}); }catch(e){} }
     else { $('#vidDl').click(); say('Sharing files isn’t available here — video saved instead'); } });
 
-  // RSVP tracker (local only)
+  // RSVP tracker: pasted replies (this device) + online replies (Firestore, when turned on)
   const RKEY='invito-rsvps';
   let rsvps=[]; try{ rsvps=JSON.parse(localStorage.getItem(RKEY))||[]; }catch(e){} if(!Array.isArray(rsvps)) rsvps=[];
+  let online=[], stopWatch=null, cloudErr='';
+  const allR=()=>combineRsvps(rsvps, online);
   const saveR=()=>{ try{ localStorage.setItem(RKEY, JSON.stringify(rsvps)); }catch(e){} };
-  const trackerCount=()=>{ $('#trackerCount').textContent = rsvps.length ? `· ${rsvps.length} repl${rsvps.length>1?'ies':'y'}` : ''; };
+  const trackerCount=()=>{ const n=allR().length; $('#trackerCount').textContent = n ? `· ${n} repl${n>1?'ies':'y'}` : ''; };
+  const manageUrl=()=>state.cloud?`${location.origin}${location.pathname}#rsvps=${state.cloud.id}.${state.cloud.key}`:'';
+  const drawCloud=()=>{ const on=!!(state.cloud&&isCloudId(state.cloud.id)); $('#cloudOn').hidden=on; $('#cloudOffInfo').hidden=on; $('#cloudOnBox').hidden=!on;
+    $('#cloudManage').value=manageUrl(); $('#cloudLive').textContent = cloudErr ? cloudErr : on ? `${online.length} online repl${online.length===1?'y':'ies'} so far.` : ''; };
+  const watch=()=>{ stopWatch?.(); stopWatch=null; online=[]; if(!(state.cloud&&isCloudId(state.cloud.id))) return drawCloud();
+    stopWatch=cloudWatch(state.cloud.id, list=>{ online=list; cloudErr=''; drawCloud(); trackerCount(); if(!$('#tracker').hidden) drawTracker(); },
+      err=>{ console.warn('online replies', err); cloudErr='Couldn’t load online replies right now — check the connection.'; drawCloud(); }); };
+  $('#cloudOn').addEventListener('click',async e=>{ const btn=e.currentTarget; busy(btn,true);
+    try{ state.cloud=await cloudCreate(); save(); await buildShare(); watch(); say('Online replies are on — share the new link'); }
+    catch(err){ console.warn(err); say('Couldn’t turn on online replies — check your connection and try again'); }
+    finally{ busy(btn,false); drawCloud(); } });
+  $('#cloudCopy').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(manageUrl()); }catch(e){ $('#cloudManage').select(); document.execCommand('copy'); } say('Private link copied'); });
+  $('#cloudManage').addEventListener('focus',e=>e.target.select());
+  $('#cloudOff').addEventListener('click',async()=>{ if(!state.cloud || !confirm('Stop collecting replies online? Guests who already have the link can’t reply through it any more. Replies already received stay in your guest list on this device.')) return;
+    const id=state.cloud.id; try{ await cloudClose(id); }catch(err){ console.warn(err); }
+    rsvps=combineRsvps(rsvps, online.map(({cloud,...r})=>r)); saveR(); state.cloud=null; save(); watch(); await buildShare(); trackerCount(); say('Online replies turned off'); });
   function drawTracker(){
-    const t=rsvpTally(rsvps, state.schedule, state.guests);
+    const all=allR();
+    const t=rsvpTally(all, state.schedule, state.guests);
     $('#tStats').innerHTML=[[t.heads,'coming (people)'],[t.yes,'yes replies'],[t.no,'declined'],[t.pending.length,'yet to reply']].map(([n,l])=>`<div class="t-stat"><b>${n}</b><span>${l}</span></div>`).join('');
     $('#tEvents').innerHTML = t.events.length ? t.events.map(e=>`<div class="t-ev"><span>${esc(e.n)}</span><b>${e.heads} <span class="b-mini" style="display:inline;margin:0">from ${e.replies} repl${e.replies===1?'y':'ies'}</span></b></div>`).join('') : '<p class="b-mini">Add events under “The day” to see a headcount for each.</p>';
-    const list=rsvps.slice().sort((a,b)=>(b.at||0)-(a.at||0));
-    $('#tList').innerHTML = list.length ? list.map(r=>`<div class="t-row" data-rk="${esc(rsvpKey(r))}"><div><div class="nm">${esc(r.name)}</div><small>${r.as&&r.as!==r.name?`Invited as ${esc(r.as)} · `:''}${r.yes?(Array.isArray(r.ev)?(r.ev.length?esc(r.ev.join(' · ')):'No events ticked'):'All events'):'Can’t make it'}${r.note?` · “${esc(r.note)}”`:''}</small></div><span class="t-pill${r.yes?'':' no'}">${r.yes?`${r.n} coming`:'Declined'}</span><button class="b-icon-btn" type="button" data-tdel aria-label="Remove ${esc(r.name)}"><i data-lucide="trash-2"></i></button></div>`).join('') : '<p class="b-mini">No replies yet. Paste them above.</p>';
+    const list=all.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+    $('#tList').innerHTML = list.length ? list.map(r=>`<div class="t-row" data-rk="${esc(rsvpKey(r))}"${r.cloud?` data-cloud="${esc(r.cloud)}"`:''}><div><div class="nm">${esc(r.name)}</div><small>${r.cloud?'Online · ':''}${r.as&&r.as!==r.name?`Invited as ${esc(r.as)} · `:''}${r.yes?(Array.isArray(r.ev)?(r.ev.length?esc(r.ev.join(' · ')):'No events ticked'):'All events'):'Can’t make it'}${r.note?` · “${esc(r.note)}”`:''}</small></div><span class="t-pill${r.yes?'':' no'}">${r.yes?`${r.n} coming`:'Declined'}</span><button class="b-icon-btn" type="button" data-tdel aria-label="Remove ${esc(r.name)}"><i data-lucide="trash-2"></i></button></div>`).join('') : `<p class="b-mini">No replies yet. ${state.cloud?'Online replies show up here as guests send them; you can also paste WhatsApp replies above.':'Paste them above.'}</p>`;
     $('#tPendCard').hidden=!state.guests.length;
     $('#tPend').innerHTML = t.pending.length ? t.pending.map(n=>`<span>${esc(n)}</span>`).join('') : '<p class="b-mini" style="margin:0">Everyone with a personal link has replied.</p>';
     trackerCount(); lucide.createIcons();
   }
   const openTracker=()=>{ $('#tracker').hidden=false; document.documentElement.style.overflow='hidden'; drawTracker(); };
-  const closeTracker=()=>{ $('#tracker').hidden=true; document.documentElement.style.overflow=''; if(location.hash==='#rsvps') history.replaceState(null,'',location.pathname); };
+  const closeTracker=()=>{ $('#tracker').hidden=true; document.documentElement.style.overflow=''; if(/^#rsvps/.test(location.hash)) history.replaceState(null,'',location.pathname); };
   $('#openTracker').addEventListener('click',openTracker);
   $('#trackerClose').addEventListener('click',closeTracker);
   $('#tAdd').addEventListener('click',()=>{ const found=parseRsvps($('#tPaste').value);
     $('#tMsg').textContent = found.length ? `${found.length} repl${found.length>1?'ies':'y'} added` : 'No RSVP messages found — paste the whole message, starting with “RSVP —”.';
     if(!found.length) return; rsvps=mergeRsvps(rsvps, found); saveR(); $('#tPaste').value=''; drawTracker(); });
-  $('#tList').addEventListener('click',e=>{ const b=e.target.closest('[data-tdel]'); if(!b) return; const k=b.closest('[data-rk]').dataset.rk; rsvps=rsvps.filter(r=>rsvpKey(r)!==k); saveR(); drawTracker(); });
-  $('#tClear').addEventListener('click',()=>{ if(!rsvps.length || !confirm(`Remove all ${rsvps.length} replies from this device?`)) return; rsvps=[]; saveR(); drawTracker(); });
+  $('#tList').addEventListener('click',async e=>{ const b=e.target.closest('[data-tdel]'); if(!b) return; const row=b.closest('[data-rk]'), k=row.dataset.rk, cid=row.dataset.cloud;
+    if(cid && state.cloud){ if(!confirm('Delete this online reply for good?')) return; try{ await cloudDelete(state.cloud.id, cid); }catch(err){ console.warn(err); say('Couldn’t delete it — check your connection'); return; } }
+    rsvps=rsvps.filter(r=>rsvpKey(r)!==k); saveR(); drawTracker(); });
+  $('#tClear').addEventListener('click',()=>{ if(!rsvps.length || !confirm(`Remove all ${rsvps.length} pasted replies from this device?${online.length?' Online replies stay.':''}`)) return; rsvps=[]; saveR(); drawTracker(); });
   $('#trackerCsv').addEventListener('click',()=>{ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
-    const csv=[['Name','Invited as','Attending','People','Events','Note'].map(q).join(','), ...rsvps.map(r=>[r.name,r.as,r.yes?'Yes':'No',r.n,Array.isArray(r.ev)?r.ev.join(' · '):(r.yes?'All':''),r.note].map(q).join(','))].join('\r\n');
+    const csv=[['Name','Invited as','Attending','People','Events','Note'].map(q).join(','), ...allR().map(r=>[r.name,r.as,r.yes?'Yes':'No',r.n,Array.isArray(r.ev)?r.ev.join(' · '):(r.yes?'All':''),r.note].map(q).join(','))].join('\r\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download=fileBase().replace(/-invitation$/,'')+'-rsvps.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
-  trackerCount();
-  if(location.hash==='#rsvps') openTracker();
+  // #rsvps=<id>.<key>: the host's private link, opened on another device
+  const mh=/^#rsvps=([A-Za-z0-9]{20})\.([A-Za-z0-9]{32})$/.exec(location.hash);
+  if(mh){ state.cloud={id:mh[1], key:mh[2]}; save(); cloudJoin(state.cloud).then(watch).catch(err=>{ console.warn(err); cloudErr='This private link didn’t work — it may be wrong or turned off.'; drawCloud(); }); }
+  else watch();
+  drawCloud(); trackerCount();
+  if(/^#rsvps/.test(location.hash)) openTracker();
 
   $('#copyBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(shareUrl); }catch(e){ $('#shareUrl').select(); document.execCommand('copy'); } say('Link copied'); });
   $('#shareUrl').addEventListener('focus',e=>e.target.select());
@@ -3468,7 +3687,8 @@ function startBuilder(){
     else { try{ await navigator.clipboard.writeText(shareUrl); }catch(e){} say('Sharing isn’t available here — link copied instead'); }
   });
   $('#dlBtn').addEventListener('click',()=>{
-    const {guests, lang, photoInLink, ...pub} = state;
+    const {guests, lang, photoInLink, cloud:cl, ...pub} = state;
+    if(cl && isCloudId(cl.id)) pub.cloud={id:cl.id};   // guests' replies still go online; the host key stays private
     const data = JSON.stringify(pub).replace(/</g,'\\u003c');
     const html = SOURCE.replace('</head>', `<script>window.__INVITE__=${data};<\/script>\n</head>`)
                        .replace(/<title>[^<]*<\/title>/, `<title>${esc(namesOf(state))} — You're invited</title>`);

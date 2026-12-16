@@ -62,14 +62,27 @@ test('occasion and layout round-trip in the link; wedding links carry neither', 
   const d = draft('naming', { p2: '', lay: { ns: 120, is: 90, dy: -24 } });
   const back = plain(await decode(await encode(d)));
   assert.equal(back.occ, 'naming');
-  assert.deepStrictEqual(back.lay, { ns: 120, is: 90, dy: -24 });
+  assert.deepStrictEqual(back.lay, { ns: 120, is: 90, dy: -24, nx: 0, ny: 0, ix: 0, iy: 0 });
+  // size-only layouts keep the old 3-number form, so older links and apps read them the same way
+  assert.deepStrictEqual((await rawJson(await encode(d))).L, [120, 90, -24]);
   assert.equal(plain(await decode(wed)).occ, 'wedding');
 });
 
+test('dragged positions of the names and invitation line round-trip in the link', async () => {
+  const rawJson = async code => { const b = unb64u(code.slice(2)); return JSON.parse(new TextDecoder().decode(b[0] & 1 ? await inflate(b.subarray(1)) : b.subarray(1))); };
+  const d = draft('wedding', { lay: { ns: 100, is: 100, dy: 0, nx: 24, ny: -60, ix: 0, iy: 0 } });
+  const code = await encode(d);
+  assert.deepStrictEqual((await rawJson(code)).L, [100, 100, 0, 24, -60]);
+  assert.deepStrictEqual(plain(await decode(code)).lay, { ns: 100, is: 100, dy: 0, nx: 24, ny: -60, ix: 0, iy: 0 });
+  const d2 = draft('wedding', { lay: { ix: -12, iy: 30 } });
+  assert.deepStrictEqual((await rawJson(await encode(d2))).L, [100, 100, 0, 0, 0, -12, 30]);
+  assert.equal(layVars(d2), '--nk:1;--ik:1;--hdy:0px;--nx:0px;--ny:0px;--ix:-12px;--iy:30px;');
+});
+
 test('layout values are clamped and only styled when changed', () => {
-  assert.deepStrictEqual(plain(normLay({ ns: 999, is: 'x', dy: -500 })), { ns: 140, is: 100, dy: -80 });
+  assert.deepStrictEqual(plain(normLay({ ns: 999, is: 'x', dy: -500, nx: 9999, iy: -9999 })), { ns: 140, is: 100, dy: -80, nx: 170, ny: 0, ix: 0, iy: -340 });
   assert.equal(layVars({}), '');
-  assert.equal(layVars({ lay: { ns: 120, is: 100, dy: 8 } }), '--nk:1.2;--ik:1;--hdy:8px;');
+  assert.equal(layVars({ lay: { ns: 120, is: 100, dy: 8 } }), '--nk:1.2;--ik:1;--hdy:8px;--nx:0px;--ny:0px;--ix:0px;--iy:0px;');
   const html = render('shubh', draft('wedding', { lay: { ns: 120, is: 100, dy: 8 } }));
   assert.ok(html.includes('--nk:1.2'));
 });

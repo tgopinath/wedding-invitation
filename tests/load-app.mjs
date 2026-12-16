@@ -15,7 +15,7 @@ export function loadApp(file = path.resolve(import.meta.dirname, '..', 'index.ht
   const el = () => ({ addEventListener: noop, appendChild: noop, setAttribute: noop, style: {}, classList: { add: noop, remove: noop, toggle: noop } });
   const ctx = {
     console, TextEncoder, TextDecoder, Blob, Response, CompressionStream, DecompressionStream, Uint8Array, URL,
-    btoa, atob, Intl, Date, Math, JSON, Promise, setTimeout, clearTimeout, structuredClone,
+    btoa, atob, Intl, Date, Math, JSON, Promise, setTimeout, clearTimeout, structuredClone, crypto,
     document: { documentElement: { outerHTML: '<html></html>' }, querySelector: () => null, querySelectorAll: () => [], createElement: el, head: el(), fonts: { ready: Promise.resolve() } },
     addEventListener: noop, matchMedia: () => ({ matches: false }), lucide: { createIcons: noop },
     location: { hash: '', origin: 'https://invito.example', pathname: '/', protocol: 'https:', hostname: 'invito.example' },

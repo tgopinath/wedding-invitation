@@ -1,0 +1,58 @@
+    // ── INVITO (begin) — Invito online RSVPs (tgopinath/wedding-invitation), inv_ collections.
+    // Hosts and guests both use Firebase anonymous sign-in.
+    // inv_events/{eventId}: one per invitation collecting replies online; `owner` is the host's uid.
+    // inv_events/{eventId}/owners/{uid}: the host's other devices, admitted by proving the private key.
+    // inv_events/{eventId}/rsvps/{uid}: one reply per guest device; only hosts can read them.
+    // inv_keys/{eventId}: the private key (never readable; rules compare against it).
+    match /inv_events/{eventId} {
+      function ev() { return get(/databases/$(database)/documents/inv_events/$(eventId)); }
+      function isHost() {
+        return request.auth != null && (ev().data.owner == request.auth.uid
+          || exists(/databases/$(database)/documents/inv_events/$(eventId)/owners/$(request.auth.uid)));
+      }
+      allow get: if isHost();
+      allow list: if false;
+      allow create: if request.auth != null && eventId.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['owner', 'open', 'created'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.open == true
+        && request.resource.data.created == request.time;
+      allow update: if isHost()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['open'])
+        && request.resource.data.open is bool;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+
+      match /owners/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['key'])
+          && request.resource.data.key == get(/databases/$(database)/documents/inv_keys/$(eventId)).data.key;
+        allow delete: if request.auth != null && (request.auth.uid == uid || ev().data.owner == request.auth.uid);
+      }
+
+      match /rsvps/{uid} {
+        allow list: if isHost();
+        allow get: if isHost() || (request.auth != null && request.auth.uid == uid);
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && ev().data.open == true
+          && request.resource.data.keys().hasOnly(['name', 'as', 'yes', 'n', 'ev', 'note', 'at'])
+          && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+          && request.resource.data.as is string && request.resource.data.as.size() <= 80
+          && request.resource.data.yes is bool
+          && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 20
+          && (!('ev' in request.resource.data) || (request.resource.data.ev is list && request.resource.data.ev.size() <= 16))
+          && request.resource.data.note is string && request.resource.data.note.size() <= 400
+          && request.resource.data.at == request.time;
+        allow delete: if isHost();
+      }
+    }
+    match /inv_keys/{eventId} {
+      allow read, update: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['key', 'owner'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.key is string && request.resource.data.key.matches('^[A-Za-z0-9]{32}$')
+        && getAfter(/databases/$(database)/documents/inv_events/$(eventId)).data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
+    // ── INVITO (end)

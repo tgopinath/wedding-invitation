@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { loadApp } from './load-app.mjs';
 
 const app = loadApp();
-const { rsvpMessage, parseRsvps, mergeRsvps, rsvpTally, moveItem, remapEv, clone, DEFAULT, INDIAN_EVENTS, sheetHTML } =
-  app.get('({rsvpMessage, parseRsvps, mergeRsvps, rsvpTally, moveItem, remapEv, clone, DEFAULT, INDIAN_EVENTS, sheetHTML})');
+const { rsvpMessage, parseRsvps, mergeRsvps, rsvpTally, moveItem, remapEv, clone, DEFAULT, INDIAN_EVENTS, sheetHTML, combineRsvps, cloudReply, fromCloud, isCloudId, isCloudKey, randId, encode, decode } =
+  app.get('({rsvpMessage, parseRsvps, mergeRsvps, rsvpTally, moveItem, remapEv, clone, DEFAULT, INDIAN_EVENTS, sheetHTML, combineRsvps, cloudReply, fromCloud, isCloudId, isCloudKey, randId, encode, decode})');
 const plain = o => JSON.parse(JSON.stringify(o));
 const d = Object.assign(clone(DEFAULT), { p1: 'Meera', p2: 'Karthik', schedule: clone(INDIAN_EVENTS) });
 
@@ -71,4 +71,32 @@ test('reordering keeps personal-link event masks pointing at the same events', (
   assert.deepStrictEqual(plain(order), [5, 0, 1, 2, 3, 4]);
   assert.deepStrictEqual(plain(remapEv([0, 5], order)), [0, 1]);
   assert.equal(remapEv(null, order), null);
+});
+
+test('online replies: what a guest sends is trimmed to what the rules allow', () => {
+  const r = cloudReply({ name: '  Asha  ', as: 'Asha & family', yes: true, n: 99, ev: Array.from({ length: 20 }, (_, i) => 'E' + i), note: 'x'.repeat(900) });
+  assert.equal(r.name, 'Asha'); assert.equal(r.n, 20); assert.equal(r.ev.length, 16); assert.equal(r.note.length, 400);
+  assert.deepStrictEqual(Object.keys(r).sort(), ['as', 'ev', 'n', 'name', 'note', 'yes']);
+  const no = cloudReply({ name: 'Ravi', yes: false, n: 3, ev: ['Muhurtham'] });
+  assert.equal(no.n, 0); assert.equal(no.ev, undefined);
+});
+
+test('online and pasted replies combine, newest reply per guest wins', () => {
+  const pasted = [{ name: 'Asha', as: '', yes: false, n: 0, ev: null, note: '', at: 100 }, { name: 'Ravi', as: '', yes: true, n: 2, ev: null, note: '', at: 100 }];
+  const online = [fromCloud('u1', { name: 'Asha', as: '', yes: true, n: 3, note: '', at: { toMillis: () => 200 } })];
+  const all = combineRsvps(pasted, online);
+  assert.equal(all.length, 2);
+  const asha = all.find(r => r.name === 'Asha');
+  assert.equal(asha.yes, true); assert.equal(asha.cloud, 'u1');
+  assert.equal(rsvpTally(all, [], []).heads, 5);
+});
+
+test('event ids and host keys are random and well-formed; the link carries only the id', async () => {
+  const id = randId(20), key = randId(32);
+  assert.ok(isCloudId(id)); assert.ok(isCloudKey(key)); assert.notEqual(randId(20), id);
+  assert.ok(!isCloudId('short')); assert.ok(!isCloudId('../../etc/passwd/xxxx'));
+  const withCloud = Object.assign(clone(d), { cloud: { id, key } });
+  const back = await decode(await encode(withCloud));
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(back.cloud)), { id });
+  assert.equal((await decode(await encode(clone(d)))).cloud, null);
 });
