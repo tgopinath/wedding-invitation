@@ -930,6 +930,72 @@ textarea.b-in{resize:vertical;line-height:1.55;}
 .exp-full :is(.iv-hero,.sv-hero,.kj-hero,.rj-hero,.pk-hero,.nr-hero,.al-hero,.dc-hero,.bh-hero,.cl-hero){height:827px;min-height:0;}
 .exp-full .iv-sheet,.exp-full .iv-toast{display:none;}
 #printSheet{display:none;}
+
+/* one-name occasions (birthday, housewarming…): no "&" and no empty second name */
+.iv.solo :is(.iv-amp,.sv-weds,.kj-weds,.rj-amp,.pk-amp,.nr-amp,.al-fishs,.dc-amp,.bh-amp,.cl-amp,.mh-amp,.dc-mono .amp,.cl-title em,.ed-big em),
+.iv.solo :is(.iv-names,.sv-name,.kj-name,.rj-name,.pk-name,.nr-name,.al-name,.dc-name,.bh-name,.cl-name,.mh-n,.cl-title span):empty,
+.iv.solo .ed-lines span:nth-child(n+2){display:none;}
+/* card layout tweaks (Step 2) */
+.iv :is(.iv-names,.sv-name,.mh-center,.kj-name,.rj-name,.pk-name,.nr-name,.al-name,.dc-name,.ed-big,.bh-name,.cl-hero .cl-name){zoom:var(--nk,1);}
+.iv :is(.iv-inviteline,.sv-caps,.kj-caps,.rj-caps,.pk-caps,.nr-caps,.al-caps,.dc-caps,.ed-top,.bh-caps,.cl-hero .cl-caps,.mh-curve){zoom:var(--ik,1);}
+.iv :is(.iv-panel,.sv-in,.mh-hero > :not(.mh-pat),.kj-card,.rj-in,.pk-card,.nr-in,.al-in,.dc-frame,.ed-hero > :not(.ed-tick),.bh-in,.cl-hero .cl-glass){translate:0 var(--hdy,0px);}
+
+/* builder: occasions, reordering, layout, video, RSVP tracker */
+.b-occ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.b-occ button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;border-radius:14px;border:1px solid var(--b-line);background:#FDFCFA;font-size:12.5px;font-weight:600;color:var(--b-ink);text-align:center;line-height:1.2;transition:all .2s;}
+.b-occ button small{font-weight:400;color:var(--b-soft);font-size:11px;}
+.b-occ button svg{width:20px;height:20px;color:var(--b-soft);}
+.b-occ button.on{border-color:var(--b-accent);background:var(--b-accent-2);box-shadow:0 0 0 3px var(--b-accent-2);}
+.b-occ button.on svg{color:var(--b-accent);}
+.b-grip{width:28px;height:36px;border-radius:8px;display:grid;place-items:center;color:#A39A90;cursor:grab;touch-action:none;}
+.b-grip:hover,.b-grip:focus-visible{background:var(--b-accent-2);color:var(--b-accent);}
+.b-grip svg{width:16px;height:16px;}
+.b-row{grid-template-columns:28px 110px 1fr 140px 36px;}
+.b-row.drag,.b-para.drag{position:relative;z-index:3;box-shadow:0 14px 28px -14px rgba(0,0,0,.4);background:#fff;border-radius:12px;}
+.b-sorting{user-select:none;-webkit-user-select:none;}
+.b-sorting .b-grip{cursor:grabbing;}
+.b-paras{display:flex;flex-direction:column;gap:8px;}
+.b-para{display:grid;grid-template-columns:28px 1fr 36px;gap:8px;align-items:start;}
+.b-para textarea{min-height:64px;}
+.b-range{display:grid;grid-template-columns:120px 1fr 52px;gap:12px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--b-soft);}
+.b-range input{width:100%;accent-color:var(--b-accent);height:28px;}
+.b-range output{font-variant-numeric:tabular-nums;text-align:right;color:var(--b-ink);font-weight:600;}
+.b-vid{display:grid;gap:12px;}
+.b-vid video{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:16px;background:#111;justify-self:center;}
+.b-prog{height:6px;border-radius:999px;background:var(--b-accent-2);overflow:hidden;}
+.b-prog i{display:block;height:100%;width:0;background:var(--b-accent);transition:width .2s linear;}
+#tracker{position:fixed;inset:0;z-index:120;background:var(--b-bg);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+#tracker .t-in{max-width:760px;margin:0 auto;padding:0 16px max(40px,env(safe-area-inset-bottom));}
+#tracker .t-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 0 14px;background:color-mix(in srgb,var(--b-bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+#tracker .t-head h2{margin:0;flex:1;font:500 24px/1.2 'Playfair Display',serif;}
+.t-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px;}
+.t-stat{background:#fff;border:1px solid var(--b-line);border-radius:14px;padding:12px;text-align:center;}
+.t-stat b{display:block;font:500 28px/1.1 'Playfair Display',serif;}
+.t-stat span{font-size:11.5px;color:var(--b-soft);}
+.t-ev{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--b-line);font-size:14px;}
+.t-ev:last-child{border-bottom:0;}
+.t-ev b{font-variant-numeric:tabular-nums;}
+.t-row{display:grid;grid-template-columns:1fr auto 36px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--b-line);}
+.t-row:last-child{border-bottom:0;}
+.t-row .nm{font-weight:600;font-size:14px;overflow-wrap:anywhere;}
+.t-row small{display:block;color:var(--b-soft);font-size:12px;margin-top:2px;overflow-wrap:anywhere;}
+.t-pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#E9F6EE;color:#1E7A46;white-space:nowrap;}
+.t-pill.no{background:#FBE9E7;color:#A0322A;}
+.t-pend{display:flex;flex-wrap:wrap;gap:6px;}
+.t-pend span{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px dashed #CFC5B9;color:var(--b-soft);}
+.iv-evs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px;}
+.iv-evs label{margin:0;color:inherit;}
+.iv-evs input{position:absolute;opacity:0;pointer-events:none;}
+.iv-evs span{display:inline-block;padding:8px 12px;border-radius:999px;border:1px dashed color-mix(in srgb,var(--gold) 70%,transparent);font-size:13px;background:#fff;color:var(--ink);cursor:pointer;}
+.iv-evs input:checked + span{border-style:solid;background:var(--accent);border-color:var(--accent);color:var(--paper);}
+.iv-evs input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px;}
+@media (max-width:560px){
+  .b-occ{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .b-row{grid-template-columns:28px 96px 1fr 36px;}
+  .b-row select{grid-column:2 / 4;}
+  .b-range{grid-template-columns:96px 1fr 44px;}
+  .t-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 @media (max-width:560px){
   .b-share-grid.b-two{grid-template-columns:1fr;}
   .b-link{flex-wrap:wrap;}
@@ -998,17 +1064,23 @@ textarea.b-in{resize:vertical;line-height:1.55;}
         </div>
 
         <div class="b-card">
-          <h3><span class="ic"><i data-lucide="heart"></i></span>The couple</h3>
-          <p class="hint">Names as they should appear on the invitation.</p>
+          <h3><span class="ic"><i data-lucide="party-popper"></i></span>Occasion</h3>
+          <p class="hint">Every design works for every occasion — the wording, events and blessing line change to match.</p>
+          <div class="b-occ" id="occChips" role="radiogroup" aria-label="Occasion"></div>
+        </div>
+
+        <div class="b-card">
+          <h3><span class="ic"><i data-lucide="heart"></i></span><span id="namesTitle">The couple</span></h3>
+          <p class="hint" id="namesHint">Names as they should appear on the invitation.</p>
           <div class="b-grid">
-            <div class="b-field"><label for="f-p1">First name</label><input class="b-in" id="f-p1" data-k="p1" maxlength="40" /></div>
-            <div class="b-field"><label for="f-p2">Second name</label><input class="b-in" id="f-p2" data-k="p2" maxlength="40" /></div>
+            <div class="b-field"><label for="f-p1" id="l-p1">First name</label><input class="b-in" id="f-p1" data-k="p1" maxlength="40" /></div>
+            <div class="b-field"><label for="f-p2" id="l-p2">Second name</label><input class="b-in" id="f-p2" data-k="p2" maxlength="40" /></div>
           </div>
           <div class="b-field"><label for="f-invite">Invitation line</label><input class="b-in" id="f-invite" data-k="invite" maxlength="80" /></div>
         </div>
 
         <div class="b-card">
-          <h3><span class="ic"><i data-lucide="image"></i></span>Couple photo <span class="b-opt">optional</span></h3>
+          <h3><span class="ic"><i data-lucide="image"></i></span><span id="photoTitle">Couple photo</span> <span class="b-opt">optional</span></h3>
           <p class="hint">Made smaller on this device (a JPEG of about 40 KB) — it is never uploaded anywhere.</p>
           <div class="b-photo">
             <div class="b-photo-prev" id="photoPrev" aria-hidden="true"><i data-lucide="image-plus"></i></div>
@@ -1025,8 +1097,8 @@ textarea.b-in{resize:vertical;line-height:1.55;}
           <h3><span class="ic"><i data-lucide="users"></i></span>Family &amp; blessing</h3>
           <p class="hint">Shown on Indian designs — leave empty to skip.</p>
           <div class="b-grid">
-            <div class="b-field"><label for="f-par1">First partner’s parents</label><input class="b-in" id="f-par1" data-k="parents1" maxlength="80" placeholder="D/o Mr &amp; Mrs Sharma" /></div>
-            <div class="b-field"><label for="f-par2">Second partner’s parents</label><input class="b-in" id="f-par2" data-k="parents2" maxlength="80" placeholder="S/o Mr &amp; Mrs Iyer" /></div>
+            <div class="b-field"><label for="f-par1" id="l-par1">First partner’s parents</label><input class="b-in" id="f-par1" data-k="parents1" maxlength="80" placeholder="D/o Mr &amp; Mrs Sharma" /></div>
+            <div class="b-field"><label for="f-par2" id="l-par2">Second partner’s parents</label><input class="b-in" id="f-par2" data-k="parents2" maxlength="80" placeholder="S/o Mr &amp; Mrs Iyer" /></div>
           </div>
           <div class="b-field"><label for="f-inv">Blessing line</label><input class="b-in" id="f-inv" data-k="invocation" maxlength="80" placeholder="Empty = the design’s own (e.g. ॥ श्री गणेशाय नमः ॥)" /></div>
           <label class="b-check"><input type="checkbox" data-k="showInv" /> Show a blessing line at the top</label>
@@ -1056,7 +1128,7 @@ textarea.b-in{resize:vertical;line-height:1.55;}
           <h3><span class="ic"><i data-lucide="calendar-heart"></i></span>Date &amp; time</h3>
           <p class="hint">Drives the countdown and calendar on the invitation.</p>
           <div class="b-grid">
-            <div class="b-field"><label for="f-date">Wedding date</label><input class="b-in" type="date" id="f-date" data-k="date" /></div>
+            <div class="b-field"><label for="f-date" id="l-date">Wedding date</label><input class="b-in" type="date" id="f-date" data-k="date" /></div>
             <div class="b-field"><label for="f-time">Ceremony time</label><input class="b-in" type="time" id="f-time" data-k="time" /></div>
           </div>
         </div>
@@ -1075,15 +1147,16 @@ textarea.b-in{resize:vertical;line-height:1.55;}
 
         <div class="b-card">
           <h3><span class="ic"><i data-lucide="book-heart"></i></span>Your story</h3>
-          <p class="hint">Separate paragraphs with an empty line. Leave empty to hide this section.</p>
-          <textarea class="b-in" id="f-story" data-k="story" rows="7" maxlength="1600"></textarea>
+          <p class="hint">One block per paragraph — drag the handle to reorder. Leave empty to hide this section.</p>
+          <div class="b-paras" id="storyBlocks"></div>
+          <button class="b-add" id="addPara" type="button"><i data-lucide="plus"></i>Add paragraph</button>
         </div>
 
         <div class="b-card">
           <h3><span class="ic"><i data-lucide="clock"></i></span>The day</h3>
-          <p class="hint">Your programme, shown as a timeline.</p>
+          <p class="hint">Your programme, shown as a timeline. Drag the handle (or use the arrow keys on it) to reorder.</p>
           <div class="b-sched" id="sched"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b-add" id="addRow" type="button"><i data-lucide="plus"></i>Add moment</button><button class="b-add" id="indianRow" type="button"><i data-lucide="sparkles"></i>Use Indian wedding events</button><button class="b-add" id="tamilRow" type="button"><i data-lucide="flame"></i>Use Tamil wedding events</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b-add" id="addRow" type="button"><i data-lucide="plus"></i>Add moment</button><button class="b-add wed-only" id="indianRow" type="button"><i data-lucide="sparkles"></i>Use Indian wedding events</button><button class="b-add wed-only" id="tamilRow" type="button"><i data-lucide="flame"></i>Use Tamil wedding events</button><button class="b-add" id="occRow" type="button" hidden><i data-lucide="sparkles"></i><span>Use typical events</span></button></div>
         </div>
 
         <div class="b-card">
@@ -1113,6 +1186,14 @@ textarea.b-in{resize:vertical;line-height:1.55;}
         <div class="b-filter"><span>Tradition</span><div class="b-chips" id="fTrad"></div></div>
         <div class="b-themes" id="themes"></div>
         <p class="b-empty" id="noThemes" hidden>No themes match both filters yet — try another combination.</p>
+        <div class="b-card" style="margin-top:18px">
+          <h3><span class="ic"><i data-lucide="move"></i></span>Adjust the opening card</h3>
+          <p class="hint">Make the names bigger or smaller and move the text up or down. Watch the preview.</p>
+          <label class="b-range">Name size<input type="range" id="layNs" min="70" max="140" step="5" data-lay="ns" /><output id="layNsO"></output></label>
+          <label class="b-range">Invitation line<input type="range" id="layIs" min="70" max="140" step="5" data-lay="is" /><output id="layIsO"></output></label>
+          <label class="b-range">Text position<input type="range" id="layDy" min="-80" max="80" step="4" data-lay="dy" /><output id="layDyO"></output></label>
+          <button class="b-add" id="layReset" type="button"><i data-lucide="rotate-ccw"></i>Reset layout</button>
+        </div>
         <div class="b-actions">
           <button class="b-btn gh" data-goto="1"><i data-lucide="arrow-left"></i>Back</button>
           <button class="b-btn ac" data-goto="3">Create invitation <i data-lucide="sparkles"></i></button>
@@ -1158,6 +1239,28 @@ textarea.b-in{resize:vertical;line-height:1.55;}
           </div>
         </div>
         <div class="b-card">
+          <h3><span class="ic"><i data-lucide="clapperboard"></i></span>Video invite</h3>
+          <p class="hint">A short vertical video (9:16) of your invitation — the opening card, a slow scroll through the whole invitation and a closing card — made in this browser, with music.</p>
+          <div class="b-vid">
+            <div class="b-field" style="margin:0"><label for="vidMusic">Music</label><select class="b-in" id="vidMusic"><option value="gen">Generated melody (Mohanam scale with a drone)</option><option value="file">Choose a song from this device…</option><option value="none">No music</option></select></div>
+            <input type="file" id="vidFile" accept="audio/*" class="b-file" />
+            <small class="b-mini" id="vidFileInfo" hidden></small>
+            <button class="b-btn ac" id="vidBtn" type="button"><i data-lucide="video"></i>Make the video</button>
+            <div class="b-prog" id="vidProg" hidden><i></i></div>
+            <small class="b-mini" id="vidInfo">Recording plays in real time (about 20–35 seconds) — keep this tab open.</small>
+            <video id="vidOut" controls playsinline hidden></video>
+            <div class="b-share-grid b-two" id="vidActs" hidden>
+              <button class="b-tile" id="vidDl" type="button"><i data-lucide="download"></i><b>Download video</b><small id="vidFmt">MP4</small></button>
+              <button class="b-tile" id="vidShare" type="button"><i data-lucide="share-2"></i><b>Share video</b><small>WhatsApp, Instagram and more.</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="b-card">
+          <h3><span class="ic"><i data-lucide="clipboard-list"></i></span>RSVP tracker</h3>
+          <p class="hint">Guests’ WhatsApp replies come as a structured message (name, how many, which events). Paste them here to see who’s coming and headcounts per event. Kept only on this device.</p>
+          <button class="b-btn gh" id="openTracker" type="button"><i data-lucide="users"></i>Open guest list <span class="b-mini" id="trackerCount" style="margin:0"></span></button>
+        </div>
+        <div class="b-card">
           <h3><span class="ic"><i data-lucide="list-checks"></i></span>Summary</h3>
           <dl class="b-sum" id="summary"></dl>
         </div>
@@ -1180,6 +1283,21 @@ textarea.b-in{resize:vertical;line-height:1.55;}
     </aside>
   </main>
   <button class="b-fab" id="fab"><i data-lucide="smartphone"></i>Preview</button>
+  <section id="tracker" hidden aria-label="Guest list and RSVPs">
+    <div class="t-in">
+      <header class="t-head"><button class="b-icon-btn" id="trackerClose" type="button" aria-label="Back"><i data-lucide="arrow-left"></i></button><h2>Guest list</h2><button class="b-chip" id="trackerCsv" type="button"><i data-lucide="download"></i>CSV</button></header>
+      <div class="t-stats" id="tStats"></div>
+      <div class="b-card"><h3><span class="ic"><i data-lucide="clipboard-paste"></i></span>Add replies</h3>
+        <p class="hint">In WhatsApp, long-press the RSVP messages → Copy (or forward several), then paste them all here. Replies from the same guest update their earlier answer.</p>
+        <textarea class="b-in" id="tPaste" rows="5" placeholder="RSVP — …&#10;Name: …&#10;Attending: Yes (2 guests)&#10;Events: …"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px"><button class="b-btn ac" id="tAdd" type="button"><i data-lucide="plus"></i>Add replies</button><span class="b-mini" id="tMsg" style="margin:0"></span></div>
+      </div>
+      <div class="b-card"><h3><span class="ic"><i data-lucide="calendar-check"></i></span>Headcount per event</h3><div id="tEvents"></div></div>
+      <div class="b-card"><h3><span class="ic"><i data-lucide="users"></i></span>Replies</h3><div id="tList"></div></div>
+      <div class="b-card" id="tPendCard"><h3><span class="ic"><i data-lucide="hourglass"></i></span>Still to reply</h3><p class="hint">Guests with a personal link who haven’t replied yet.</p><div class="t-pend" id="tPend"></div></div>
+      <button class="b-btn gh" id="tClear" type="button"><i data-lucide="trash-2"></i>Clear all replies</button>
+    </div>
+  </section>
   <div class="b-toast" id="btoast"><i data-lucide="check-circle-2"></i><span></span></div>
 </div>
 
@@ -1335,7 +1453,7 @@ function themeOf(id, cw){
   return _tcache[key] = o;
 }
 const normTheme = (id, cw) => LEGACY[id] ? LEGACY[id] : [THEMES[id] ? id : 'mallorca', +cw||0];
-const ICONS = ['wine','heart','martini','utensils-crossed','cake','music','sparkles','moon-star','camera','party-popper','flower-2','bus','glass-water','gem','sun','flame','drum','hand','flower','crown'];
+const ICONS = ['wine','heart','martini','utensils-crossed','cake','music','sparkles','moon-star','camera','party-popper','flower-2','bus','glass-water','gem','sun','flame','drum','hand','flower','crown','house','baby','gift','milk'];
 const INDIAN_EVENTS = [{t:'10:00',n:'Haldi',i:'sun'},{t:'16:00',n:'Mehendi',i:'hand'},{t:'19:30',n:'Sangeet',i:'music'},{t:'17:00',n:'Baraat',i:'drum'},{t:'20:00',n:'Pheras',i:'flame'},{t:'21:30',n:'Reception',i:'sparkles'}];
 
 /* Sample content — replaced by what the user types */
@@ -1384,7 +1502,7 @@ const STR = {
     replyBy:x=>`Kindly reply by ${x}`, soon:'soon', join:'Will you join us?', title:'Wedding Invitation', dear:x=>`Dear ${x},`, dearSub:'This invitation is just for you',
     heldAt:'To be held at', countdown:'Countdown', until:x=>`Until ${x}`, celebration:'The Celebration', theDay:'The Day', programme:x=>`Programme · ${x}`, dayLine:'Our wedding day, from the first toast to the last dance', withLove:'With love,',
     rsvpKicker:'Répondez s’il vous plaît', rsvpTitle:'Kindly reply', yourName:'Your name', attend:'Will you attend?', yes:'Joyfully accepts', no:'Regretfully declines', guests:'Guests including you', note:'A note', optional:'(optional)',
-    viaWa:'Send via WhatsApp', viaMail:'Send via email', send:'Send RSVP', thanks:x=>`Grazie, ${x}!`, thanksYes:'We can’t wait to celebrate with you.', thanksNo:'We’ll miss you — thank you for letting us know.', photoAlt:'The couple',
+    which:'Which events will you attend?', viaWa:'Send via WhatsApp', viaMail:'Send via email', send:'Send RSVP', thanks:x=>`Grazie, ${x}!`, thanksYes:'We can’t wait to celebrate with you.', thanksNo:'We’ll miss you — thank you for letting us know.', photoAlt:'The couple',
     'sv.muhurat':'Shubh Muhurat', 'sv.fest':'Wedding Festivities', 'sv.grace':'Kindly grace the occasion', 'sv.reply':x=>`Please reply by ${x}`, 'sv.foot':'With best compliments from the families of', 'sv.fam':'',
     'mh.tap':'Tap to bloom', 'mh.cd':'Counting the days', 'mh.fest':'The Celebrations',
     'kj.tap':'Tap to light the lamp', 'kj.cd':'The Muhurtham draws near', 'kj.fest':'Order of Ceremonies', 'kj.rsvp':'Your presence is our blessing', 'kj.inv':'|| Shubha Muhurtham ||',
@@ -1400,7 +1518,7 @@ const STR = {
     replyBy:x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, soon:'விரைவில்', join:'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', title:'திருமண அழைப்பிதழ்', dear:x=>`அன்புள்ள ${x},`, dearSub:'இந்த அழைப்பிதழ் உங்களுக்காக', inviteLine:'எங்கள் திருமணத்திற்குத் தங்களை அன்புடன் அழைக்கிறோம்',
     heldAt:'நடைபெறும் இடம்', countdown:'நாள் நெருங்குகிறது', until:x=>`${x} வரை`, celebration:'திருமண விழா', theDay:'நிகழ்ச்சி நிரல்', programme:x=>`நிகழ்ச்சிகள் · ${x}`, dayLine:'எங்கள் திருமண நாளின் நிகழ்வுகள்', withLove:'அன்புடன்,',
     rsvpKicker:'தங்கள் பதில்', rsvpTitle:'அன்புடன் பதில் தாருங்கள்', yourName:'உங்கள் பெயர்', attend:'வருகை தருவீர்களா?', yes:'மகிழ்வுடன் வருகிறேன்', no:'வர இயலவில்லை', guests:'உங்களையும் சேர்த்து எத்தனை பேர்', note:'வாழ்த்துக்கள் / குறிப்பு', optional:'(விருப்பம்)',
-    viaWa:'வாட்ஸ்அப்பில் அனுப்பு', viaMail:'மின்னஞ்சலில் அனுப்பு', send:'பதிலை அனுப்பு', thanks:x=>`நன்றி, ${x}!`, thanksYes:'உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.', thanksNo:'உங்கள் வாழ்த்துக்களுக்கு நன்றி — தெரிவித்தமைக்கும் நன்றி.', photoAlt:'மணமக்கள்',
+    which:'எந்த நிகழ்ச்சிகளுக்கு வருவீர்கள்?', viaWa:'வாட்ஸ்அப்பில் அனுப்பு', viaMail:'மின்னஞ்சலில் அனுப்பு', send:'பதிலை அனுப்பு', thanks:x=>`நன்றி, ${x}!`, thanksYes:'உங்களுடன் கொண்டாட ஆவலுடன் காத்திருக்கிறோம்.', thanksNo:'உங்கள் வாழ்த்துக்களுக்கு நன்றி — தெரிவித்தமைக்கும் நன்றி.', photoAlt:'மணமக்கள்',
     'sv.muhurat':'சுப முகூர்த்தம்', 'sv.fest':'திருமண வைபவங்கள்', 'sv.grace':'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்', 'sv.reply':x=>`பதில் தெரிவிக்க கடைசி நாள்: ${x}`, 'sv.foot':'தங்கள் நல்வரவை விரும்பும்', 'sv.fam':' குடும்பத்தினர்',
     'mh.tap':'மலரத் தொடவும்', 'mh.cd':'நாட்களை எண்ணுகிறோம்', 'mh.fest':'கொண்டாட்டங்கள்',
     'kj.tap':'விளக்கேற்றத் தொடவும்', 'kj.cd':'முகூர்த்த நேரம் நெருங்குகிறது', 'kj.fest':'திருமண நிகழ்ச்சிகள்', 'kj.rsvp':'தங்கள் வருகையே எங்கள் ஆசீர்வாதம்', 'kj.inv':'|| சுப முகூர்த்தம் ||',
@@ -1413,11 +1531,77 @@ const STR = {
     'bh.cd':'விரைவில், சூரிய ஒளியில்', 'bh.fest':'நிகழ்ச்சி நிரல்', 'bh.rsvp':'கொண்டாட வாருங்கள்',
     'cl.cd':'விண்மீன்களில் எழுதப்பட்டது', 'cl.fest':'நாளின் நிகழ்வுகள்', 'cl.rsvp':'எங்கள் உலகில் இணையுங்கள்' }
 };
-const tt = (k, x) => { const v = (STR[RL] && STR[RL][k] != null) ? STR[RL][k] : STR.en[k]; return typeof v === 'function' ? v(x) : v; };
+/* =====================================================================
+   OCCASIONS — the same 12 designs and theme engine, with each occasion's own wording.
+   str: overrides for STR (only the lines that say "wedding" or name a wedding rite).
+   pair: two names are expected; otherwise the second name is optional and the card shows one name.
+   inv: blessing lines that would otherwise say "wedding" (शुभ विवाह / শুভ বিবাহ).
+   OC is the occasion of the invitation being rendered right now (set with RL).
+   ===================================================================== */
+const OCCASIONS = {
+  wedding:{ name:'Wedding', ta:'திருமணம்', icon:'heart', pair:true, phrase:'wedding', str:{} },
+  engagement:{ name:'Engagement', ta:'நிச்சயதார்த்தம்', icon:'gem', pair:true, phrase:'engagement',
+    invite:'With the blessings of our families, we invite you to our engagement', inviteTa:'எங்கள் நிச்சயதார்த்த விழாவிற்குத் தங்களை அன்புடன் அழைக்கிறோம்', kicker:'Ring Ceremony & Dinner',
+    sched:[{t:'17:00',n:'Ganapathi Pooja',i:'flame'},{t:'18:00',n:'Nichayathartham',i:'gem'},{t:'18:45',n:'Ring Exchange',i:'gem'},{t:'20:00',n:'Dinner',i:'utensils-crossed'}],
+    inv:{rajputana:'॥ शुभ सगाई ॥', alpona:'শুভ আশীর্বাদ'},
+    str:{ en:{ title:'Engagement Invitation', weds:'and', dayLine:'Our engagement, from the first blessing to dinner', 'sv.fest':'Engagement Festivities', 'pk.label':'Kurmai', 'pk.fest':'The Kurmai', 'nr.cd':'Until the Mangni', 'mh.fest':'The Celebration' },
+          ta:{ title:'நிச்சயதார்த்த அழைப்பிதழ்', dayLine:'எங்கள் நிச்சயதார்த்த நிகழ்வுகள்', 'sv.fest':'நிச்சயதார்த்த நிகழ்ச்சிகள்', 'pk.label':'நிச்சயதார்த்தம்', 'nr.cd':'நிச்சயதார்த்தம் வரை', celebration:'நிச்சயதார்த்த விழா' } } },
+  birthday:{ name:'Birthday', ta:'பிறந்தநாள்', icon:'cake', pair:false, phrase:'birthday celebration',
+    invite:'Join us to celebrate a special birthday', inviteTa:'பிறந்தநாள் விழாவிற்குத் தங்களை அன்புடன் அழைக்கிறோம்', kicker:'Cake, Games & Dinner',
+    sched:[{t:'18:00',n:'Welcome',i:'party-popper'},{t:'18:30',n:'Cake Cutting',i:'cake'},{t:'19:00',n:'Games & Music',i:'music'},{t:'20:00',n:'Dinner',i:'utensils-crossed'}],
+    inv:{shubh:'', rajputana:'', noor:'', alpona:'শুভ জন্মদিন', kanjivaram:''},
+    str:{ en:{ title:'Birthday Invitation', story:'A Few Words', dayLine:'The party, from the first hello to the last slice of cake', 'sv.muhurat':'The Big Day', 'sv.fest':'Birthday Celebrations', 'kj.cd':'The big day draws near', 'kj.fest':'The Celebration', 'pk.label':'Janamdin', 'pk.cd':'The party is almost here', 'pk.fest':'The Party', 'nr.cd':'Until the celebration', 'al.cd':'Shubho Jonmodin', 'mh.fest':'The Party', celebration:'The Party', 'sv.foot':'With love from', join:'Will you come?' },
+          ta:{ title:'பிறந்தநாள் அழைப்பிதழ்', story:'சில வார்த்தைகள்', dayLine:'பிறந்தநாள் விழா நிகழ்வுகள்', 'sv.muhurat':'பிறந்தநாள்', 'sv.fest':'பிறந்தநாள் கொண்டாட்டம்', 'kj.cd':'பிறந்தநாள் நெருங்குகிறது', 'pk.label':'பிறந்தநாள்', 'nr.cd':'கொண்டாட்டம் வரை', 'al.cd':'பிறந்தநாள்', celebration:'பிறந்தநாள் விழா', 'sv.foot':'அன்புடன்' } } },
+  housewarming:{ name:'Housewarming', ta:'புதுமனை புகுவிழா', icon:'house', pair:false, phrase:'housewarming (Gruhapravesam)',
+    invite:'We invite you with your family to our Gruhapravesam', inviteTa:'எங்கள் புதுமனை புகுவிழாவிற்குத் தங்களைக் குடும்பத்துடன் அன்புடன் அழைக்கிறோம்', kicker:'Pooja & Lunch',
+    sched:[{t:'06:00',n:'Ganapathi Homam',i:'flame'},{t:'06:45',n:'Go Pooja',i:'sun'},{t:'07:15',n:'Gruhapravesam',i:'house'},{t:'07:30',n:'Paal Kaachuthal',i:'milk'},{t:'12:00',n:'Lunch',i:'utensils-crossed'}],
+    inv:{rajputana:'॥ शुभ गृह प्रवेश ॥', alpona:'শুভ গৃহপ্রবেশ'},
+    str:{ en:{ title:'Gruhapravesam Invitation', story:'Our New Home', dayLine:'The pooja and the celebration at our new home', 'sv.fest':'Gruhapravesam', 'kj.fest':'Order of Poojas', 'pk.label':'Griha Pravesh', 'pk.fest':'The Pooja', 'nr.cd':'Until we move in', 'mh.fest':'The Pooja', celebration:'The Gruhapravesam', 'sv.foot':'With warm regards from' },
+          ta:{ title:'புதுமனை புகுவிழா அழைப்பிதழ்', story:'எங்கள் புதிய இல்லம்', dayLine:'புதுமனை புகுவிழா நிகழ்ச்சிகள்', 'sv.fest':'புதுமனை புகுவிழா', 'kj.fest':'பூஜை நிகழ்ச்சிகள்', 'pk.label':'கிரகப்பிரவேசம்', 'nr.cd':'புதுமனை புகுவிழா வரை', celebration:'புதுமனை புகுவிழா' } } },
+  naming:{ name:'Naming ceremony', ta:'பெயர் சூட்டு விழா', icon:'baby', pair:false, phrase:'naming ceremony',
+    invite:'We invite you to bless our little one at the naming ceremony', inviteTa:'எங்கள் குழந்தையின் பெயர் சூட்டு விழாவிற்குத் தங்களை அன்புடன் அழைக்கிறோம்', kicker:'Namakaranam & Lunch',
+    sched:[{t:'09:00',n:'Punyahavachanam',i:'flame'},{t:'10:00',n:'Namakaranam',i:'baby'},{t:'10:30',n:'Thottil',i:'moon-star'},{t:'12:00',n:'Lunch',i:'utensils-crossed'}],
+    inv:{rajputana:'॥ श्री गणेशाय नमः ॥', alpona:'শুভ নামকরণ'},
+    str:{ en:{ title:'Naming Ceremony Invitation', story:'Our Little One', dayLine:'The ceremony, from the first blessing to lunch', 'sv.fest':'Namakaranam', 'kj.fest':'Order of Ceremonies', 'pk.label':'Naam Karan', 'pk.fest':'The Ceremony', 'nr.cd':'Until the Aqiqah', 'nr.fest':'Programme', 'mh.fest':'The Ceremony', celebration:'The Naming Ceremony', 'sv.foot':'With love from the family of' },
+          ta:{ title:'பெயர் சூட்டு விழா அழைப்பிதழ்', story:'எங்கள் செல்லம்', dayLine:'பெயர் சூட்டு விழா நிகழ்ச்சிகள்', 'sv.fest':'நாமகரணம்', 'pk.label':'பெயர் சூட்டு விழா', 'nr.cd':'விழா வரை', celebration:'பெயர் சூட்டு விழா' } } },
+  puberty:{ name:'Puberty function', ta:'மஞ்சள் நீராட்டு விழா', icon:'flower', pair:false, phrase:'Manjal Neerattu Vizha',
+    invite:'We invite you with your family to the Manjal Neerattu Vizha of our daughter', inviteTa:'எங்கள் மகளின் மஞ்சள் நீராட்டு விழாவிற்குத் தங்களைக் குடும்பத்துடன் அன்புடன் அழைக்கிறோம்', kicker:'Ceremony & Lunch',
+    sched:[{t:'09:00',n:'Manjal Neerattu',i:'flower'},{t:'10:00',n:'Seer Varisai',i:'gift'},{t:'10:30',n:'Aarathi & Blessings',i:'flame'},{t:'12:00',n:'Lunch',i:'utensils-crossed'}],
+    inv:{rajputana:'॥ श्री गणेशाय नमः ॥', alpona:'শুভ অনুষ্ঠান'},
+    str:{ en:{ title:'Manjal Neerattu Vizha', story:'A Few Words', dayLine:'The ceremony, from the turmeric bath to lunch', 'sv.fest':'The Ceremony', 'kj.fest':'Order of Ceremonies', 'pk.label':'Manjal Neerattu', 'pk.fest':'The Ceremony', 'nr.cd':'Until the ceremony', 'mh.fest':'The Ceremony', celebration:'The Ceremony', 'sv.foot':'With best compliments from the family of' },
+          ta:{ title:'மஞ்சள் நீராட்டு விழா அழைப்பிதழ்', story:'சில வார்த்தைகள்', dayLine:'மஞ்சள் நீராட்டு விழா நிகழ்ச்சிகள்', 'sv.fest':'விழா நிகழ்ச்சிகள்', 'pk.label':'மஞ்சள் நீராட்டு விழா', 'nr.cd':'விழா வரை', celebration:'மஞ்சள் நீராட்டு விழா' } } },
+  babyshower:{ name:'Baby shower', ta:'வளைகாப்பு', icon:'baby', pair:false, phrase:'Valaikaapu & Seemantham',
+    invite:'We invite you to bless the mother-to-be at her Valaikaapu & Seemantham', inviteTa:'வளைகாப்பு மற்றும் சீமந்த விழாவிற்குத் தங்களை அன்புடன் அழைக்கிறோம்', kicker:'Ceremony & Lunch',
+    sched:[{t:'10:00',n:'Valaikaapu',i:'gem'},{t:'10:45',n:'Seemantham',i:'flame'},{t:'12:30',n:'Lunch',i:'utensils-crossed'}],
+    inv:{rajputana:'॥ श्री गणेशाय नमः ॥', alpona:'শুভ সাধ'},
+    str:{ en:{ title:'Valaikaapu Invitation', weds:'and', story:'Our Journey', dayLine:'The ceremony, from the first bangle to lunch', 'sv.fest':'Valaikaapu & Seemantham', 'kj.fest':'Order of Ceremonies', 'pk.label':'Godh Bharai', 'pk.fest':'The Godh Bharai', 'nr.cd':'Until the celebration', 'mh.fest':'The Ceremony', celebration:'The Celebration', 'sv.foot':'With best compliments from the family of' },
+          ta:{ title:'வளைகாப்பு அழைப்பிதழ்', story:'எங்கள் பயணம்', dayLine:'வளைகாப்பு விழா நிகழ்ச்சிகள்', 'sv.fest':'வளைகாப்பு & சீமந்தம்', 'pk.label':'வளைகாப்பு', 'nr.cd':'விழா வரை', celebration:'வளைகாப்பு விழா' } } },
+  anniversary:{ name:'Anniversary', ta:'திருமண நாள்', icon:'heart', pair:true, phrase:'wedding anniversary',
+    invite:'Join us as we celebrate our wedding anniversary', inviteTa:'எங்கள் திருமண நாள் விழாவிற்குத் தங்களை அன்புடன் அழைக்கிறோம்', kicker:'Dinner & Music',
+    sched:[{t:'19:00',n:'Welcome',i:'wine'},{t:'19:30',n:'Cake & Toasts',i:'cake'},{t:'20:00',n:'Dinner',i:'utensils-crossed'},{t:'21:00',n:'Music',i:'music'}],
+    inv:{rajputana:'॥ श्री गणेशाय नमः ॥', alpona:'শুভ বিবাহবার্ষিকী'},
+    str:{ en:{ title:'Anniversary Invitation', weds:'and', dayLine:'The evening, from the first toast to the last dance', 'sv.muhurat':'Shubh Avsar', 'sv.fest':'Anniversary Celebrations', 'kj.cd':'The day draws near', 'kj.fest':'The Celebration', 'pk.label':'Anniversary', 'pk.fest':'The Evening', 'nr.cd':'Until the celebration', 'mh.fest':'The Celebration' },
+          ta:{ title:'திருமண நாள் அழைப்பிதழ்', dayLine:'திருமண நாள் விழா நிகழ்வுகள்', 'sv.muhurat':'திருமண நாள்', 'sv.fest':'திருமண நாள் கொண்டாட்டம்', 'kj.cd':'நாள் நெருங்குகிறது', 'pk.label':'திருமண நாள்', 'nr.cd':'கொண்டாட்டம் வரை', celebration:'திருமண நாள் விழா' } } }
+};
+Object.entries(OCCASIONS).forEach(([id,o])=>{ o.id=id; if(id==='wedding') return;
+  const ta=o.str.ta, en=o.str.en;                 // neutral Tamil headings where the wedding wording would otherwise show
+  ta['kj.fest'] ??= 'நிகழ்ச்சிகள்'; ta['pk.fest'] ??= 'நிகழ்ச்சிகள்'; ta['mh.fest'] ??= 'கொண்டாட்டங்கள்';
+  if(!ta['al.cd'] && en['al.cd']==null && (id==='anniversary')){ en['al.cd']='The day draws near'; ta['al.cd']='நாள் நெருங்குகிறது'; } });
+let OC = 'wedding';
+const occOf = d => OCCASIONS[d && d.occ] ? d.occ : 'wedding';
+const isSolo = d => !OCCASIONS[occOf(d)].pair && !String(d.p2||'').trim();
+/* "Meera & Karthik" or just "Aarav" when the occasion has one name. */
+const namesOf = (d, ta) => { const n = k => (ta && d.ta && String(d.ta[k]||'').trim()) || d[k]; return isSolo(d) ? n('p1') : `${n('p1')} & ${n('p2')}`; };
+/* Removes the "&" / "and" that joins two names when there is only one (the elements are hidden by .iv.solo). */
+const soloFix = html => html.replace(/\s*&amp;\s*(?=<)/g, '').replace(/ ✦ {2}✦ /g, ' ✦ ');
+const tt = (k, x) => { const o = OCCASIONS[OC].str[RL]; const v = (o && o[k] != null) ? o[k] : (STR[RL] && STR[RL][k] != null) ? STR[RL][k] : STR.en[k]; return typeof v === 'function' ? v(x) : v; };
 /* Fixed Tamil names for common wedding events, so the programme reads in Tamil too. */
 const EVENT_TA = {haldi:'ஹல்தி', mehendi:'மெஹந்தி', mehndi:'மெஹந்தி', sangeet:'சங்கீத்', baraat:'பாராத்', pheras:'சப்தபதி', reception:'வரவேற்பு', muhurtham:'முகூர்த்தம்', muhurtam:'முகூர்த்தம்',
   nichayathartham:'நிச்சயதார்த்தம்', engagement:'நிச்சயதார்த்தம்', nalangu:'நலங்கு', 'kasi yatra':'காசி யாத்திரை', oonjal:'ஊஞ்சல்', 'mangalya dharanam':'மாங்கல்ய தாரணம்', janavasam:'ஜானவாசம்', vratham:'விரதம்',
-  ceremony:'திருமணச் சடங்கு', wedding:'திருமணம்', lunch:'மதிய விருந்து', dinner:'இரவு விருந்து', 'wedding lunch':'திருமண விருந்து', nikah:'நிக்காஹ்', walima:'வலீமா'};
+  ceremony:'திருமணச் சடங்கு', wedding:'திருமணம்', lunch:'மதிய விருந்து', dinner:'இரவு விருந்து', 'wedding lunch':'திருமண விருந்து', nikah:'நிக்காஹ்', walima:'வலீமா',
+  'ganapathi pooja':'கணபதி பூஜை', 'ganapathi homam':'கணபதி ஹோமம்', 'ring exchange':'மோதிரம் மாற்றுதல்', 'go pooja':'கோ பூஜை', gruhapravesam:'கிரகப்பிரவேசம்', 'paal kaachuthal':'பால் காய்ச்சுதல்',
+  punyahavachanam:'புண்யாகவாசனம்', namakaranam:'நாமகரணம்', thottil:'தொட்டில் இடுதல்', 'manjal neerattu':'மஞ்சள் நீராட்டு', 'seer varisai':'சீர் வரிசை', 'aarathi & blessings':'ஆரத்தி & ஆசீர்வாதம்',
+  valaikaapu:'வளைகாப்பு', seemantham:'சீமந்தம்', welcome:'வரவேற்பு', 'cake cutting':'கேக் வெட்டுதல்', 'games & music':'விளையாட்டு & இசை', 'cake & toasts':'கேக் & வாழ்த்துகள்', music:'இசை'};
 const TAMIL_EVENTS = [{t:'18:00',n:'Nichayathartham',i:'gem'},{t:'19:30',n:'Reception',i:'sparkles'},{t:'06:00',n:'Kasi Yatra',i:'sun'},{t:'06:45',n:'Oonjal',i:'flower'},{t:'07:30',n:'Muhurtham',i:'flame'},{t:'12:00',n:'Wedding Lunch',i:'utensils-crossed'}];
 /* The maker's own Tamil versions of names and venue; English is used where they left one empty. */
 const TA_KEYS = ['p1','p2','invite','parents1','parents2','venue','area','kicker'];
@@ -1425,7 +1609,7 @@ function langText(d, k){
   if (RL === 'ta'){
     const v = d.ta && typeof d.ta[k] === 'string' ? d.ta[k].trim() : '';
     if (v) return v;
-    if (k === 'invite') return STR.ta.inviteLine;
+    if (k === 'invite') return OCCASIONS[OC].inviteTa || STR.ta.inviteLine;
   }
   return d[k];
 }
@@ -1931,14 +2115,14 @@ const blob = (p,seed) => { const r=rng(seed*97+5); const pts=[]; for(let i=0;i<8
    INVITATION RENDERER
    ===================================================================== */
 function inviteHTML(d, p, intro){
-  RL=langOf(d); const date=parseDate(d.date), names=[langText(d,'p1')||'Partner', langText(d,'p2')||'Partner'];
+  RL=langOf(d); OC=occOf(d); const solo=isSolo(d), date=parseDate(d.date), names=[langText(d,'p1')||'Partner', solo ? '' : (langText(d,'p2')||'Partner')];
   const paras=String(d.story||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);
   const cal=[]; if(date) for(let k=-2;k<=2;k++){ const x=new Date(date); x.setDate(x.getDate()+k); cal.push(x.getDate()); }
   const vars=`--paper:${p.paper};--paper2:${p.paper2};--ink:${p.ink};--ink-soft:${p.inkSoft};--accent:${p.accent};--accent2:${p.accent2};--gold:${p.gold};--dark:${p.dark};--dark-ink:${p.darkInk};--ribbon:${p.ribbon};--tile:${p.tile};--tile2:${p.tile2};--f-display:${taF(p.display)};--f-script:${taF(p.script)};`;
   const sched=visibleSched(d);
   const hasRsvp = d.rsvpPhone || d.rsvpEmail;
   const longDate = fmt(date,{day:'numeric',month:'long',year:'numeric'});
-  return `<div class="iv${intro?'':' ready static'}${p.fx?' tilt3d':''}" lang="${RL}" style="${vars}">
+  const html = `<div class="iv${intro?'':' ready static'}${p.fx?' tilt3d':''}${solo?' solo':''}" lang="${RL}" style="${vars}${layVars(d)}">
   ${intro?`<div class="iv-env" role="button" tabindex="0" aria-label="Open the invitation">
     <div class="lining">${artScene(p)}</div>
     <div class="pocket paper"><svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 56 L100 100" fill="none" stroke="rgba(0,0,0,.08)" stroke-width=".35"/><path d="M0 99.4 L50 55.4 L100 99.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".3"/></svg><div class="pocket-flowers">${artBranch(p)}</div></div>
@@ -1953,7 +2137,7 @@ function inviteHTML(d, p, intro){
         <div class="iv-names iv-disp hz" style="--i:0">${esc(names[0])}</div>
         <div class="iv-amp hz" style="--i:1">&amp;</div>
         <div class="iv-names iv-disp hz" style="--i:1">${esc(names[1])}</div>
-        <div class="iv-caps hz" style="--i:2;margin-top:16px;max-width:210px;color:var(--ink-soft)">${esc(langText(d,'invite'))}</div>
+        <div class="iv-caps iv-inviteline hz" style="--i:2;margin-top:16px;max-width:210px;color:var(--ink-soft)">${esc(langText(d,'invite'))}</div>
         <div class="iv-dateblock hz" style="--i:3">
           <span class="iv-caps" style="color:var(--ink)">${esc(fmt(date,{month:'long'}))}</span>
           <div class="row">${bird(p)}<span class="iv-day">${date?date.getDate():''}</span>${bird(p,1)}</div>
@@ -1988,7 +2172,7 @@ function inviteHTML(d, p, intro){
     ${paras.length?`<div class="iv-band tall" style="margin-top:10px">${artClouds(p,p.paper,p.paper)}<h2 class="iv-title rv" style="position:absolute;left:0;right:0;top:44%;text-align:center">${tt('story')}</h2></div>
     <section class="iv-sec iv-story" style="padding-top:8px">
       ${paras.map(t=>`<p class="rv">${esc(t)}</p>`).join('')}
-      <div class="iv-sign iv-script rv">${esc(names[0])} ${tt('and')} ${esc(names[1])}</div>
+      <div class="iv-sign iv-script rv">${esc(names[0])}${solo?'':` ${tt('and')} ${esc(names[1])}`}</div>
     </section>`:''}
 
     <div class="iv-band tall">${artCeleb(p,p.paper,p.dark)}</div>
@@ -2034,6 +2218,7 @@ function inviteHTML(d, p, intro){
   ${sheetHTML(d)}
   <div class="iv-toast"></div>${langPillHTML(d)}
 </div>`;
+  return solo ? soloFix(html) : html;
 }
 
 /* =====================================================================
@@ -2042,9 +2227,10 @@ function inviteHTML(d, p, intro){
    'painted' wraps the original painted-destination renderer.
    ===================================================================== */
 function tplCtx(d,T){
-  RL=langOf(d);
+  RL=langOf(d); OC=occOf(d);
   const date=parseDate(d.date), paras=String(d.story||'').split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean), L=k=>langText(d,k);
-  const n1=L('p1')||'Partner', n2=L('p2')||'Partner', ownInv=d.invocation || (RL==='ta'&&T.id==='kanjivaram' ? tt('kj.inv') : T.invocation) || '';
+  const occInv=(OCCASIONS[OC].inv||{})[T.id];
+  const n1=L('p1')||'Partner', n2=isSolo(d)?'':(L('p2')||'Partner'), ownInv=d.invocation || (occInv!=null ? occInv : RL==='ta'&&T.id==='kanjivaram' ? tt('kj.inv') : T.invocation) || '';
   return { date, n1:esc(n1), n2:esc(n2), i1:esc(n1.trim()[0]||'P'), i2:esc(n2.trim()[0]||'P'),
     day:date?date.getDate():'', dd:date?String(date.getDate()).padStart(2,'0'):'', mm:date?String(date.getMonth()+1).padStart(2,'0'):'', yy:date?String(date.getFullYear()).slice(2):'',
     month:esc(fmt(date,{month:'long'})), wd:esc(fmt(date,{weekday:'long'})), year:date?date.getFullYear():'',
@@ -2321,10 +2507,20 @@ const PHOTO_SHAPE = {shubh:'arch', kanjivaram:'arch', rajputana:'arch', noor:'ar
 function tplHTML(T,d,p,intro){
   const c=tplCtx(d,T), M=TPL[T.id];
   const env = intro ? M.intro(c,p).replace('>', '>'+dearEnvHTML(d)) : '';
-  return `<div class="iv tpl t-${T.id}${T.dark?' dark-sheet':''}${T.fxBehind?' fx-behind':''}${intro?'':' ready static'}${p.fx?' tilt3d':''}" lang="${RL}" style="${tplVars(p)}">
+  const solo=isSolo(d);
+  const html = `<div class="iv tpl t-${T.id}${T.dark?' dark-sheet':''}${T.fxBehind?' fx-behind':''}${intro?'':' ready static'}${p.fx?' tilt3d':''}${solo?' solo':''}" lang="${RL}" style="${tplVars(p)}${layVars(d)}">
     ${env}<div class="iv-scroll">${dearHTML(d)}${M.hero(c,p)}${photoHTML(d,PHOTO_SHAPE[T.id])}${M.body(c,p)}</div>${sheetHTML(d)}<div class="iv-toast"></div>${langPillHTML(d)}</div>`;
+  return solo ? soloFix(html) : html;
 }
-function tplThumb(T,d,cw){ const p=tplPalette(T,cw), c=tplCtx({...d, lang:'en', guest:null},T); return `<div class="iv tpl t-${T.id} ready static thumb" style="${tplVars(p)}"><div class="iv-scroll">${TPL[T.id].hero(c,p)}</div></div>`; }
+function tplThumb(T,d,cw){ const p=tplPalette(T,cw), c=tplCtx({...d, lang:'en', guest:null},T), solo=isSolo(d);
+  const html=`<div class="iv tpl t-${T.id} ready static thumb${solo?' solo':''}" style="${tplVars(p)}${layVars(d)}"><div class="iv-scroll">${TPL[T.id].hero(c,p)}</div></div>`; return solo ? soloFix(html) : html; }
+/* Card layout tweaks (Step 2): name size, invitation-line size and how high the text block sits on the opening card. */
+const LAY_DEF = {ns:100, is:100, dy:0};
+const clampN = (v,lo,hi,def) => { v=Math.round(+v); return Number.isFinite(v) ? Math.max(lo,Math.min(hi,v)) : def; };
+const normLay = l => ({ ns:clampN(l&&l.ns,70,140,100), is:clampN(l&&l.is,70,140,100), dy:clampN(l&&l.dy,-80,80,0) });
+const layPack = l => { const n=normLay(l); return (n.ns===100&&n.is===100&&n.dy===0) ? null : [n.ns,n.is,n.dy]; };
+const layUnpack = a => Array.isArray(a) ? normLay({ns:a[0], is:a[1], dy:a[2]}) : {...LAY_DEF};
+const layVars = d => { const n=normLay(d.lay); return (n.ns===100&&n.is===100&&n.dy===0) ? '' : `--nk:${n.ns/100};--ik:${n.is/100};--hdy:${n.dy}px;`; };
 
 /* Personal greeting for a guest link ("Dear Ravi Mama & family,"): a band above the hero and a label on the closed envelope. */
 function dearHTML(d){
@@ -2345,7 +2541,7 @@ function photoHTML(d, shape='circle'){
 }
 
 function sheetHTML(d){
-  const hasRsvp = d.rsvpPhone || d.rsvpEmail;
+  const hasRsvp = d.rsvpPhone || d.rsvpEmail, evs = visibleSched(d).filter(s => String(s.n||'').trim());
   return `  <div class="iv-sheet" aria-hidden="true">
     <div class="bd" data-close></div>
     <div class="pn" role="dialog" aria-modal="true" aria-label="RSVP">
@@ -2358,6 +2554,7 @@ function sheetHTML(d){
           <label><input type="radio" name="att" value="yes" checked /><span>${tt('yes')}</span></label>
           <label><input type="radio" name="att" value="no" /><span>${tt('no')}</span></label></div></div>
         <div class="iv-f iv-guests"><span class="lb iv-caps">${tt('guests')}</span><div class="iv-step"><button type="button" data-g="-1" aria-label="Fewer"><i data-lucide="minus"></i></button><b class="iv-gc" style="font-family:var(--f-display);font-size:22px;font-weight:500">1</b><button type="button" data-g="1" aria-label="More"><i data-lucide="plus"></i></button></div></div>
+        ${evs.length>1?`<div class="iv-f iv-evf"><span class="lb iv-caps">${tt('which')}</span><div class="iv-evs">${evs.map(s=>`<label><input type="checkbox" name="ev" value="${esc(s.n)}" checked /><span>${esc(eventName(s.n))}</span></label>`).join('')}</div></div>`:''}
         <div class="iv-f"><label class="iv-caps">${tt('note')} <span style="text-transform:none;letter-spacing:0;color:var(--ink-soft)">${tt('optional')}</span><textarea class="iv-in" name="note" rows="3" maxlength="400" style="resize:none;margin-top:8px"></textarea></label></div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
           ${d.rsvpPhone?`<button type="submit" class="iv-btn" data-via="wa" style="margin:0;justify-content:center"><i data-lucide="message-circle"></i>${tt('viaWa')}</button>`:''}
@@ -2440,10 +2637,11 @@ function mountInvite(host, d, {intro=true, keepScroll=false, fx=true}={}){
   const sheet=root.querySelector('.iv-sheet'), form=root.querySelector('.iv-form'), done=root.querySelector('.iv-done');
   let guests=1, via='none';
   const openS=()=>{ sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); };
-  const closeS=()=>{ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); setTimeout(()=>{ if(!done.hidden){ done.hidden=true; form.hidden=false; form.reset(); guests=1; root.querySelector('.iv-gc').textContent=1; root.querySelector('.iv-guests').hidden=false; } },500); };
+  const closeS=()=>{ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); setTimeout(()=>{ if(!done.hidden){ done.hidden=true; form.hidden=false; form.reset(); guests=1; root.querySelector('.iv-gc').textContent=1; root.querySelector('.iv-guests').hidden=false; if(evf) evf.hidden=false; } },500); };
   root.querySelectorAll('[data-rsvp]').forEach(b=>b.addEventListener('click',openS));
   sheet.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeS(); });
-  form.addEventListener('change',e=>{ if(e.target.name==='att') root.querySelector('.iv-guests').hidden = e.target.value==='no'; });
+  const evf=root.querySelector('.iv-evf');
+  form.addEventListener('change',e=>{ if(e.target.name==='att'){ root.querySelector('.iv-guests').hidden = e.target.value==='no'; if(evf) evf.hidden = e.target.value==='no'; } });
   root.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{ guests=Math.min(10,Math.max(1,guests+ +b.dataset.g)); root.querySelector('.iv-gc').textContent=guests; }));
   form.querySelectorAll('[data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
   form.addEventListener('submit',e=>{
@@ -2451,7 +2649,8 @@ function mountInvite(host, d, {intro=true, keepScroll=false, fx=true}={}){
     const nameIn=form.elements.gname, nm=nameIn.value.trim(), yes=form.elements.att.value==='yes', note=form.elements.note.value.trim();
     if(!nm){ nameIn.classList.add('err'); nameIn.focus(); return; }
     nameIn.classList.remove('err');
-    const msg = `RSVP — ${d.p1} & ${d.p2} wedding\nName: ${nm}\n${d.guest&&d.guest.name&&d.guest.name!==nm?`Invited as: ${d.guest.name}\n`:''}${yes?`Attending: Yes (${guests} guest${guests>1?'s':''})`:'Attending: Sorry, can’t make it'}${note?`\nNote: ${note}`:''}`;
+    const evs = evf ? [...form.querySelectorAll('input[name="ev"]:checked')].map(x=>x.value) : null;
+    const msg = rsvpMessage(d, {name:nm, as:d.guest&&d.guest.name, yes, n:guests, ev:evs, note});
     if (via==='wa' && d.rsvpPhone) window.open('https://wa.me/'+String(d.rsvpPhone).replace(/[^\d]/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');
     else if (via==='mail' && d.rsvpEmail) location.href='mailto:'+encodeURIComponent(d.rsvpEmail)+'?subject='+encodeURIComponent(`RSVP — ${nm}`)+'&body='+encodeURIComponent(msg);
     root.querySelector('.iv-done-t').textContent = say('thanks', nm.split(' ')[0]);
@@ -2617,9 +2816,11 @@ const unpack = o => { const S=v=>typeof v==='string'?v.slice(0,2000):''; return 
    so the photo's JPEG bytes are base64'd once rather than twice. A guest's personal link adds &g=<name>[.<event mask>]. */
 const LINK_V = 2;
 const packTa = ta => { const o={}; if(ta&&typeof ta==='object') TA_KEYS.forEach(k=>{ const v=String(ta[k]||'').trim(); if(v) o[k]=v; }); return o; };
-const pack2 = d => { const o=pack(d); o.V=LINK_V; if(d.bi){ o.bi = d.biDef==='en' ? 1 : 2; const t=packTa(d.ta); if(Object.keys(t).length) o.ta=t; } return o; };
+const pack2 = d => { const o=pack(d); o.V=LINK_V; if(d.bi){ o.bi = d.biDef==='en' ? 1 : 2; const t=packTa(d.ta); if(Object.keys(t).length) o.ta=t; }
+  if(occOf(d)!=='wedding') o.O=occOf(d); const L=layPack(d.lay); if(L) o.L=L; return o; };
 const unpack2 = o => { const d=unpack(o), S=v=>typeof v==='string'?v.slice(0,2000):''; d.bi = o.bi===1||o.bi===2; d.biDef = o.bi===1 ? 'en' : 'ta';
-  d.ta = {}; if(d.bi && o.ta && typeof o.ta==='object') TA_KEYS.forEach(k=>{ if(o.ta[k]) d.ta[k]=S(o.ta[k]); }); return d; };
+  d.ta = {}; if(d.bi && o.ta && typeof o.ta==='object') TA_KEYS.forEach(k=>{ if(o.ta[k]) d.ta[k]=S(o.ta[k]); });
+  d.occ = OCCASIONS[o.O] ? o.O : 'wedding'; d.lay = layUnpack(o.L); return d; };
 const deflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
 const inflate = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
 const jpegBytes = url => isPhoto(url) ? unb64u(url.slice(url.indexOf(',')+1).replace(/\+/g,'-').replace(/\//g,'_')) : null;
@@ -2678,7 +2879,8 @@ function showViewer(d, guest){
   if (guest) d.guest = guest;
   if (d.bi) d.lang = d.biDef === 'en' ? 'en' : 'ta';
   const setTitle = () => { const ta = d.lang === 'ta' && d.bi, n = k => (ta && d.ta && d.ta[k]) || d[k];
-    document.title = ta ? `${n('p1')} & ${n('p2')} — ${STR.ta.title}` : `${d.p1} & ${d.p2} — You're invited`;
+    const o=OCCASIONS[occOf(d)];
+    document.title = ta ? `${namesOf(d,true)} — ${(o.str.ta&&o.str.ta.title)||STR.ta.title}` : `${namesOf(d)} — You're invited`;
     document.documentElement.lang = ta ? 'ta' : 'en'; };
   setTitle();
   $('#viewer').hidden=false; $('#builder').remove();
@@ -2786,6 +2988,182 @@ async function printInvite(d){
 }
 
 /* =====================================================================
+   RSVP — a structured WhatsApp / email reply, and the host's local tracker that reads them back.
+   The reply stays human-readable; the tracker parses the labelled lines.
+   ===================================================================== */
+const occTitle = d => `${namesOf(d)} · ${OCCASIONS[occOf(d)].name}`;
+function rsvpMessage(d, r){
+  const one = s => String(s||'').replace(/\s*\n+\s*/g,' ').trim();
+  const lines = [`RSVP — ${occTitle(d)}`, `Name: ${one(r.name)}`];
+  if (r.as && one(r.as) !== one(r.name)) lines.push(`Invited as: ${one(r.as)}`);
+  lines.push(r.yes ? `Attending: Yes (${r.n} guest${r.n>1?'s':''})` : 'Attending: Sorry, can’t make it');
+  if (r.yes && Array.isArray(r.ev)) lines.push(`Events: ${r.ev.length ? r.ev.map(one).join(' · ') : '—'}`);
+  if (r.note) lines.push(`Note: ${one(r.note)}`);
+  return lines.join('\n');
+}
+function parseRsvps(text){
+  const out = [];
+  for (const b of String(text||'').split(/(?=RSVP\s*[—–-]\s)/)){
+    if (!/^RSVP\s*[—–-]\s/.test(b)) continue;
+    const get = label => { const m = new RegExp('^[ \\t]*' + label + ':[ \\t]*(.*)$', 'im').exec(b); return m ? m[1].trim() : null; };
+    const name = get('Name'); if (!name) continue;
+    const att = get('Attending') || '', yes = /^yes/i.test(att);
+    const evLine = get('Events');
+    out.push({ name: name.slice(0,80), as: (get('Invited as')||'').slice(0,80), yes, n: yes ? Math.max(1, Math.min(50, +((/\((\d+)/.exec(att)||[])[1]) || 1)) : 0,
+      ev: evLine == null ? null : evLine === '—' ? [] : evLine.split(evLine.includes('·') ? '·' : ',').map(x=>x.trim()).filter(Boolean),
+      note: (get('Note')||'').slice(0,400) });
+  }
+  return out;
+}
+const rsvpKey = r => String(r.as || r.name || '').trim().toLowerCase();
+/* Later replies from the same guest replace earlier ones. */
+function mergeRsvps(list, add, now = Date.now()){
+  const m = new Map(list.map(r => [rsvpKey(r), r]));
+  add.forEach(r => m.set(rsvpKey(r), {...r, at: now}));
+  return [...m.values()];
+}
+/* Headcounts: a reply without an "Events" line counts for every event the guest was invited to. */
+function rsvpTally(list, schedule, guests = []){
+  const evs = (schedule||[]).map((s,i)=>({n:String(s.n||'').trim(), i})).filter(e=>e.n);
+  const low = s => String(s||'').trim().toLowerCase();
+  const gFor = r => guests.find(g => low(g.n) === low(r.as) || low(g.n) === low(r.name));
+  const events = evs.map(e => ({n:e.n, heads:0, replies:0}));
+  let heads = 0, yes = 0, no = 0;
+  for (const r of list){
+    if (!r.yes){ no++; continue; }
+    yes++; heads += r.n;
+    let names;
+    if (Array.isArray(r.ev)) names = r.ev.map(low);
+    else { const g = gFor(r); names = (g && Array.isArray(g.ev) ? evs.filter(e=>g.ev.includes(e.i)) : evs).map(e=>low(e.n)); }
+    events.forEach(e => { if (names.includes(low(e.n))){ e.heads += r.n; e.replies++; } });
+  }
+  const replied = new Set(list.flatMap(r => [low(r.as), low(r.name)]).filter(Boolean));
+  const pending = guests.map(g=>g.n).filter(n => !replied.has(low(n)));
+  return {replies:list.length, yes, no, heads, events, pending};
+}
+
+/* =====================================================================
+   VIDEO INVITE — the invitation as a still, animated on a canvas and recorded with MediaRecorder.
+   Music: a generated melody (WebAudio) or a song picked from the device. Nothing is uploaded.
+   ===================================================================== */
+const VID_W = 720, VID_H = 1280;
+const canRecordVideo = () => typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement !== 'undefined' && !!HTMLCanvasElement.prototype.captureStream;
+function videoMime(){
+  if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+  return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+}
+const paletteOf = d => { const T = TEMPLATES[d.tpl] || TEMPLATES.painted; return T.painted ? themeOf(d.theme, d.cw) : tplPalette(T, d.cw); };
+/* A gentle Carnatic-flavoured loop: Mohanam (S R2 G3 P D2) bell melody over a Sa–Pa drone. */
+function genMusic(ac, out, dur){
+  const t0 = ac.currentTime + .05, sa = 261.63, f = semi => sa * Math.pow(2, semi/12);
+  const pluck = (at, freq, len, gain, type='sawtooth') => {
+    const o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq; lp.type = 'lowpass'; lp.frequency.value = 1400;
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + .02); g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    o.connect(lp); lp.connect(g); g.connect(out); o.start(at); o.stop(at + len + .05);
+  };
+  const bell = (at, freq, len, gain) => { pluck(at, freq, len, gain, 'sine'); pluck(at, freq*2, len*.6, gain*.25, 'sine'); };
+  const drone = [-5, 0, 0, -12];                             // Pa, Sa, Sa, low Sa — the tanpura cycle
+  for (let i = 0, t = t0; t < t0 + dur; i++, t += .6) pluck(t, f(drone[i%4]), 2.2, .05);
+  const scale = [0, 2, 4, 7, 9, 12, 14, 16];
+  const phrase = [0,1,2,3, 4,3,2,1, 2,3,4,5, 4,3,2,-1,  2,3,4,6, 5,4,3,2, 1,2,3,1, 0,-1,0,-1];
+  for (let i = 0, t = t0 + 1.2; t < t0 + dur - 1; i++, t += .36){ const k = phrase[i % phrase.length]; if (k >= 0) bell(t, f(scale[k]), 1.1, .16); }
+}
+async function recordVideo(d, {music='gen', audio=null, speed=1, onProgress=()=>{}, onFrame=null}={}){
+  if (!canRecordVideo()) throw new Error('Video recording is not supported in this browser');
+  const p = paletteOf(d), lang = d.bi && d.lang === 'ta' ? 'ta' : 'en';
+  const {stage, root, bg} = await exportStage(d, true);
+  let page;
+  try{ const total = Math.ceil(root.offsetHeight); page = await snap(root, bg, total, Math.max(1, Math.min(1.6, Math.sqrt(15e6 / (EXP_W * total))))); }
+  finally { stage.remove(); }
+  const s = VID_H / EXP_H, pw = EXP_W * s, r = page.width / EXP_W, pageVH = page.height / r * s;
+  const S = Math.max(6, Math.min(24, (pageVH - VID_H) / 220)), A = .6, B = A + 2.8, C = B + S, T = C + 3.4;
+  const cv = document.createElement('canvas'); cv.width = VID_W; cv.height = VID_H; const g = cv.getContext('2d');
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2;
+  const R = rng(7), petals = Array.from({length:26}, () => ({x:R()*VID_W, y:R()*VID_H, v:40+R()*60, s:7+R()*9, a:R()*6.28, w:.6+R()*1.4, c:R()<.6?p.petal:p.accent2}));
+  const was = [RL, OC]; RL = lang; OC = occOf(d);
+  const title = tt('title'), names = namesOf(d, lang === 'ta'), when = fmt(parseDate(d.date), {weekday:'long', day:'numeric', month:'long', year:'numeric'}), place = [langText(d,'venue'), langText(d,'area')].filter(Boolean).join(' · ');
+  [RL, OC] = was;
+  const disp = lang === 'ta' ? taF(p.display) : p.display;
+  const fitText = (txt, font, size, maxW) => { let k = size; do { g.font = font.replace('%', k + 'px'); } while (g.measureText(txt).width > maxW && (k -= 2) > 14); };
+  const drawPage = (scroll, zoom, alpha) => {
+    const sy = scroll / s * r, sh = Math.min(page.height - sy, VID_H / s * r), dh = sh / r * s;
+    g.save(); g.globalAlpha = alpha; g.translate(VID_W/2, VID_H/2); g.scale(zoom, zoom);
+    g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(-pw/2 - 8, -VID_H/2, pw + 16, dh);   // a cheap edge shadow (shadowBlur is slow on phones)
+    g.drawImage(page, 0, sy, page.width, sh, -pw/2, -VID_H/2, pw, dh); g.restore();
+  };
+  const draw = t => {
+    g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(0, 0, VID_W, VID_H);
+    const gr = g.createRadialGradient(VID_W/2, VID_H/2, 100, VID_W/2, VID_H/2, VID_H*.75); gr.addColorStop(0, 'rgba(255,255,255,.08)'); gr.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = gr; g.fillRect(0, 0, VID_W, VID_H);
+    if (t < B) drawPage(0, 1.08 - .08*ease(t/B), Math.min(1, t/A));
+    else drawPage(ease((t - B)/S) * Math.max(0, pageVH - VID_H), 1, 1);
+    if (t > C){
+      g.globalAlpha = ease((t - C)/.9); g.fillStyle = p.paper; g.fillRect(0, 0, VID_W, VID_H);
+      g.strokeStyle = p.gold; g.lineWidth = 2; g.strokeRect(36, 36, VID_W-72, VID_H-72); g.strokeRect(46, 46, VID_W-92, VID_H-92);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = p.accent; fitText(title.toUpperCase(), `600 % Montserrat, 'Noto Serif Tamil', sans-serif`, 26, VID_W-160); g.fillText(lang==='ta'?title:title.toUpperCase(), VID_W/2, VID_H*.3);
+      g.fillStyle = p.ink; fitText(names, `500 % ${disp}`, 84, VID_W-140); g.fillText(names, VID_W/2, VID_H*.43);
+      g.fillStyle = p.inkSoft; fitText(when, `400 % ${disp}`, 34, VID_W-140); g.fillText(when, VID_W/2, VID_H*.55);
+      if (place){ fitText(place, `400 % ${disp}`, 28, VID_W-140); g.fillText(place, VID_W/2, VID_H*.61); }
+      g.fillStyle = p.gold; g.beginPath(); g.arc(VID_W/2, VID_H*.68, 6, 0, 7); g.fill();
+      g.globalAlpha = 1;
+    }
+    for (const q of petals){ const y = (q.y + q.v * t) % (VID_H + 40) - 20, x = q.x + Math.sin(t*q.w + q.a) * 24;
+      g.save(); g.globalAlpha = .75; g.translate(x, y); g.rotate(q.a + t*q.w); g.fillStyle = q.c; g.beginPath(); g.ellipse(0, 0, q.s, q.s*.55, 0, 0, 7); g.fill(); g.restore(); }
+  };
+  // audio
+  let ac = null, dest = null;
+  const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+  if (music !== 'none' && AC){
+    ac = new AC(); await ac.resume().catch(()=>{}); dest = ac.createMediaStreamDestination();
+    const master = ac.createGain(), end = ac.currentTime + T/speed; master.connect(dest);
+    master.gain.setValueAtTime(0.0001, ac.currentTime); master.gain.exponentialRampToValueAtTime(.9, ac.currentTime + .8);
+    master.gain.setValueAtTime(.9, Math.max(ac.currentTime + .9, end - 1.8)); master.gain.exponentialRampToValueAtTime(0.0001, end);
+    if (music === 'file' && audio){ const src = ac.createBufferSource(); src.buffer = await ac.decodeAudioData(audio.slice(0)); src.connect(master); src.start(); }
+    else genMusic(ac, master, T/speed);
+  }
+  const stream = cv.captureStream(30); if (dest) dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+  const mime = videoMime(), rec = new MediaRecorder(stream, mime ? {mimeType:mime, videoBitsPerSecond:4e6} : {videoBitsPerSecond:4e6});
+  const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(res => rec.onstop = res);
+  draw(0); rec.start(250);
+  const t0 = performance.now();
+  await new Promise(res => { const loop = () => { const t = (performance.now() - t0) / 1000 * speed; draw(Math.min(t, T)); onProgress(Math.min(1, t/T)); onFrame?.(cv, Math.min(t, T), T); if (t >= T) return res(); setTimeout(loop, 1000/30); }; loop(); });
+  rec.stop(); await stopped; stream.getTracks().forEach(tr => tr.stop()); ac?.close().catch(()=>{});
+  const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+  return {blob: new Blob(chunks, {type}), ext: /mp4/.test(type) ? 'mp4' : 'webm', type, seconds: T/speed};
+}
+
+/* Drag-to-reorder for builder lists (pointer + keyboard on the handle). onDone gets the old indices in their new order. */
+const moveItem = (arr, from, to) => { const a = arr.slice(), [x] = a.splice(from, 1); a.splice(to, 0, x); return a; };
+const remapEv = (ev, order) => Array.isArray(ev) ? ev.map(i => order.indexOf(i)).filter(i => i >= 0).sort((a,b)=>a-b) : ev;
+function sortable(list, itemSel, onDone){
+  list.addEventListener('pointerdown', e => {
+    const grip = e.target.closest('[data-grip]'); if (!grip || e.button > 0) return;
+    const item = grip.closest(itemSel); e.preventDefault();        // listen on window: moving the row in the DOM drops pointer capture
+    const start = [...list.children].map(el => +el.dataset.i), y0 = e.clientY;
+    item.classList.add('drag'); document.body.classList.add('b-sorting');
+    const move = ev => {
+      const sibs = [...list.children].filter(el => el !== item);
+      const before = sibs.find(el => { const r = el.getBoundingClientRect(); return ev.clientY < r.top + r.height/2; }) || null;
+      if (before !== item.nextElementSibling) list.insertBefore(item, before);
+      item.style.transform = `translateY(${ev.clientY - y0 - (item.offsetTop - item._top)}px)`;
+    };
+    item._top = item.offsetTop;
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      item.classList.remove('drag'); item.style.transform = ''; document.body.classList.remove('b-sorting');
+      const order = [...list.children].map(el => +el.dataset.i); if (order.join() !== start.join()) onDone(order); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  list.addEventListener('keydown', e => {
+    const grip = e.target.closest('[data-grip]'); if (!grip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault(); const n = list.children.length, i = [...list.children].indexOf(grip.closest(itemSel)), j = i + (e.key === 'ArrowUp' ? -1 : 1);
+    if (j < 0 || j >= n) return;
+    onDone(moveItem([...Array(n).keys()], i, j), j);
+  });
+}
+
+/* =====================================================================
    BUILDER
    ===================================================================== */
 function startBuilder(){
@@ -2794,6 +3172,8 @@ function startBuilder(){
   try{ state = JSON.parse(localStorage.getItem('invito-draft')); }catch(e){}
   state = Object.assign(clone(DEFAULT), state||{});
   [state.theme, state.cw] = normTheme(state.theme, LEGACY[state.theme]?0:state.cw);
+  if(!OCCASIONS[state.occ]) state.occ='wedding';
+  state.lay = normLay(state.lay);
   const save=()=>{ try{ localStorage.setItem('invito-draft', JSON.stringify(state)); }catch(e){} };
 
   $$('[data-k]').forEach(el=>{ const k=el.dataset.k, cb=el.type==='checkbox';
@@ -2804,6 +3184,7 @@ function startBuilder(){
   const schedEl=$('#sched');
   const drawSched=()=>{
     schedEl.innerHTML = state.schedule.map((s,i)=>`<div class="b-row" data-i="${i}">
+      <button class="b-grip" type="button" data-grip aria-label="Move ${esc(s.n||'moment')} — drag, or use the arrow keys"><i data-lucide="grip-vertical"></i></button>
       <input class="b-in" type="time" value="${esc(s.t)}" data-f="t" aria-label="Time" />
       <input class="b-in" value="${esc(s.n)}" data-f="n" placeholder="Moment" maxlength="60" aria-label="Moment" />
       <select class="b-in" data-f="i" aria-label="Icon">${ICONS.map(ic=>`<option value="${ic}"${ic===s.i?' selected':''}>${ic.replace(/-/g,' ')}</option>`).join('')}</select>
@@ -2813,12 +3194,54 @@ function startBuilder(){
   schedEl.addEventListener('input',e=>{ const row=e.target.closest('.b-row'); if(!row||!e.target.dataset.f) return; state.schedule[+row.dataset.i][e.target.dataset.f]=e.target.value; changed(); });
   schedEl.addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; const k=+b.closest('.b-row').dataset.i; state.schedule.splice(k,1);
     state.guests.forEach(g=>{ if(Array.isArray(g.ev)) g.ev=g.ev.filter(i=>i!==k).map(i=>i>k?i-1:i); }); drawSched(); changed(); });
+  sortable(schedEl, '.b-row', (order, focus)=>{ state.schedule=order.map(i=>state.schedule[i]); state.guests.forEach(g=>{ g.ev=remapEv(g.ev, order); });
+    drawSched(); changed(); if(focus!=null) schedEl.children[focus]?.querySelector('[data-grip]').focus(); });
   $('#addRow').addEventListener('click',()=>{ if(state.schedule.length>=16) return; state.schedule.push({t:'',n:'',i:'sparkles'}); drawSched(); changed(); schedEl.lastElementChild.querySelector('[data-f="n"]').focus(); });
   drawSched();
   const preset=list=>{ state.schedule=clone(list); state.guests.forEach(g=>g.ev=null); drawSched(); changed(); };
   $('#indianRow').addEventListener('click',()=>preset(INDIAN_EVENTS));
   $('#tamilRow').addEventListener('click',()=>preset(TAMIL_EVENTS));
+  $('#occRow').addEventListener('click',()=>{ const o=OCCASIONS[state.occ]; if(o.sched) preset(o.sched); });
 
+  // story: one block per paragraph, drag to reorder
+  const storyEl=$('#storyBlocks');
+  let paras=String(state.story||'').split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean);
+  const syncStory=()=>{ state.story=paras.map(x=>x.trim()).filter(Boolean).join('\n\n'); changed(); };
+  const drawStory=()=>{ storyEl.innerHTML=paras.map((t,i)=>`<div class="b-para" data-i="${i}"><button class="b-grip" type="button" data-grip aria-label="Move paragraph ${i+1} — drag, or use the arrow keys"><i data-lucide="grip-vertical"></i></button><textarea class="b-in" rows="3" maxlength="600" aria-label="Paragraph ${i+1}">${esc(t)}</textarea><button class="b-icon-btn" type="button" data-del aria-label="Remove paragraph ${i+1}"><i data-lucide="trash-2"></i></button></div>`).join(''); lucide.createIcons(); };
+  storyEl.addEventListener('input',e=>{ const row=e.target.closest('.b-para'); if(!row||e.target.tagName!=='TEXTAREA') return; paras[+row.dataset.i]=e.target.value.replace(/\n\s*\n+/g,'\n'); syncStory(); });
+  storyEl.addEventListener('click',e=>{ const b=e.target.closest('[data-del]'); if(!b) return; paras.splice(+b.closest('.b-para').dataset.i,1); drawStory(); syncStory(); });
+  sortable(storyEl, '.b-para', (order, focus)=>{ paras=order.map(i=>paras[i]); drawStory(); syncStory(); if(focus!=null) storyEl.children[focus]?.querySelector('[data-grip]').focus(); });
+  $('#addPara').addEventListener('click',()=>{ if(paras.length>=8) return; paras.push(''); drawStory(); storyEl.lastElementChild.querySelector('textarea').focus(); });
+  drawStory();
+
+  // occasion: relabels the form and swaps the wording; the invitation line, label and events follow if you haven't changed them
+  const OCC_UI = {
+    wedding:{title:'The couple', hint:'Names as they should appear on the invitation.', p1:'First name', p2:'Second name', par1:'First partner’s parents', par2:'Second partner’s parents', date:'Wedding date', photo:'Couple photo'},
+    engagement:{title:'The couple', hint:'Names as they should appear on the invitation.', p1:'First name', p2:'Second name', par1:'First partner’s parents', par2:'Second partner’s parents', date:'Engagement date', photo:'Couple photo'},
+    anniversary:{title:'The couple', hint:'Names as they should appear on the invitation.', p1:'First name', p2:'Second name', par1:'Hosted by (optional)', par2:'Second line (optional)', date:'Anniversary date', photo:'Couple photo'},
+    birthday:{title:'Whose birthday', hint:'One name, or two for twins.', p1:'Name', p2:'Second name (optional)', par1:'Hosted by (optional)', par2:'Second line (optional)', date:'Party date', photo:'Photo'},
+    housewarming:{title:'Your family', hint:'How you sign the invitation — e.g. “The Raghavan family”.', p1:'Family or host name', p2:'Second host (optional)', par1:'Family line (optional)', par2:'Second line (optional)', date:'Gruhapravesam date', photo:'Family or home photo'},
+    naming:{title:'The little one', hint:'The baby’s name — or “Our little one” if the name is revealed at the ceremony.', p1:'Baby’s name', p2:'Second name (optional, for twins)', par1:'Parents (optional)', par2:'Grandparents (optional)', date:'Ceremony date', photo:'Baby photo'},
+    puberty:{title:'Your daughter', hint:'Her name as it should appear on the invitation.', p1:'Daughter’s name', p2:'Second name (optional)', par1:'Parents (optional)', par2:'Maternal uncle / family (optional)', date:'Ceremony date', photo:'Photo'},
+    babyshower:{title:'The parents-to-be', hint:'The mother-to-be, and her husband if you like.', p1:'Mother-to-be', p2:'Father-to-be (optional)', par1:'Hosted by (optional)', par2:'Second line (optional)', date:'Ceremony date', photo:'Photo'}
+  };
+  const occDefaults = k => Object.values(OCCASIONS).map(o=>o[k]).concat(k==='invite'?[DEFAULT.invite]:k==='kicker'?[DEFAULT.kicker,'Muhurtham & Lunch']:[]).filter(Boolean);
+  const occChips=$('#occChips');
+  occChips.innerHTML=Object.values(OCCASIONS).map(o=>`<button type="button" data-occ="${o.id}" role="radio" aria-checked="false"><i data-lucide="${o.icon}"></i>${o.name}<small lang="ta">${o.ta}</small></button>`).join('');
+  const syncOcc=()=>{ const o=OCCASIONS[state.occ], u=OCC_UI[state.occ];
+    $$('[data-occ]',occChips).forEach(b=>{ const on=b.dataset.occ===state.occ; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
+    $('#namesTitle').textContent=u.title; $('#namesHint').textContent=u.hint; $('#l-p1').textContent=u.p1; $('#l-p2').textContent=u.p2;
+    $('#l-par1').textContent=u.par1; $('#l-par2').textContent=u.par2; $('#l-date').textContent=u.date; $('#photoTitle').textContent=u.photo;
+    $$('.wed-only').forEach(b=>b.hidden=state.occ!=='wedding'); $('#occRow').hidden=!o.sched; $('#occRow span').textContent=`Use typical ${o.name.toLowerCase()} events`;
+    $('#f-invite').placeholder=o.invite||DEFAULT.invite; $('#ta-invite').placeholder=o.inviteTa||STR.ta.inviteLine; };
+  occChips.addEventListener('click',e=>{ const b=e.target.closest('[data-occ]'); if(!b||b.dataset.occ===state.occ) return;
+    const prev=OCCASIONS[state.occ], o=OCCASIONS[b.dataset.occ]; state.occ=o.id;
+    if(!String(state.invite||'').trim() || occDefaults('invite').includes(state.invite)) state.invite = o.invite || DEFAULT.invite;
+    if(!String(state.kicker||'').trim() || occDefaults('kicker').includes(state.kicker)) state.kicker = o.kicker || DEFAULT.kicker;
+    const isPreset = l => l && JSON.stringify(state.schedule.map(x=>[x.t,x.n,x.i]))===JSON.stringify(l.map(x=>[x.t,x.n,x.i]));
+    if(o.sched && (!state.schedule.length || isPreset(prev.sched) || isPreset(INDIAN_EVENTS) || isPreset(TAMIL_EVENTS) || isPreset(DEFAULT.schedule))){ state.schedule=clone(o.sched); state.guests.forEach(g=>g.ev=null); drawSched(); }
+    $('#f-invite').value=state.invite; $('#f-kicker').value=state.kicker; syncOcc(); changed(); });
+  syncOcc();
   // Tamil & English
   if(!state.ta || typeof state.ta!=='object') state.ta={};
   if(!Array.isArray(state.guests)) state.guests=[];
@@ -2846,7 +3269,7 @@ function startBuilder(){
   const ids=Object.keys(TEMPLATES);
   const curCw=id=> state.tpl===id ? state.cw : 0;
   const thumbFor=(id,cw)=>{ const T=TEMPLATES[id];
-    if(T.painted){ const p=themeOf(state.theme,cw); return `<div class="tart">${artScene(p,{lite:true})}<div class="card" style="--cp:${p.paper}"><span style="font-family:${p.display};color:${p.ink}">${esc(state.p1||'Partner')} <i style="font-size:12px">&amp;</i> ${esc(state.p2||'Partner')}</span></div></div>`; }
+    if(T.painted){ const p=themeOf(state.theme,cw); return `<div class="tart">${artScene(p,{lite:true})}<div class="card" style="--cp:${p.paper}"><span style="font-family:${p.display};color:${p.ink}">${esc(state.p1||'Partner')}${isSolo(state)?'':` <i style="font-size:12px">&amp;</i> ${esc(state.p2||'Partner')}`}</span></div></div>`; }
     return `<div class="tart"><div class="tthumb">${tplThumb(T,state,cw)}</div></div>`; };
   const cwList=id=>{ const T=TEMPLATES[id]; return T.painted ? THEMES[state.theme].colorways.map((c,i)=>({name:c.name,p:themeOf(state.theme,i)})) : T.colorways.map((c,i)=>({name:c[0],p:tplPalette(T,i)})); };
   const cardHTML=id=>{ const T=TEMPLATES[id], cw=curCw(id); return `<div class="b-theme${state.tpl===id?' on':''}" data-tpl="${id}" data-group="${T.group}" data-trad="${T.trad}" data-style="${T.style}" role="button" tabindex="0">
@@ -2889,8 +3312,9 @@ function startBuilder(){
   new ResizeObserver(fitThumbs).observe(themesEl); new MutationObserver(fitThumbs).observe(themesEl,{childList:true,subtree:false});
 
   // steps
-  const validate=()=>{ let ok=true; [['p1','f-p1'],['p2','f-p2'],['date','f-date']].forEach(([k,id])=>{ if(!String(state[k]||'').trim()){ $('#'+id).classList.add('err'); ok=false; } });
-    $('#err1').textContent = ok ? '' : 'Please add both names and the wedding date.'; return ok; };
+  const validate=()=>{ let ok=true; const pair=OCCASIONS[state.occ].pair;
+    [['p1','f-p1'],...(pair?[['p2','f-p2']]:[]),['date','f-date']].forEach(([k,id])=>{ if(!String(state[k]||'').trim()){ $('#'+id).classList.add('err'); ok=false; } });
+    $('#err1').textContent = ok ? '' : pair ? 'Please add both names and the date.' : 'Please add a name and the date.'; return ok; };
   async function go(n){
     if(n>1 && !validate()) n=1;
     $$('.b-step').forEach(s=>s.hidden = +s.dataset.pane!==n);
@@ -2920,7 +3344,7 @@ function startBuilder(){
     drawGuests();
     $('#localNote').hidden = !(location.protocol==='file:' || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname));
     const date=parseDate(state.date);
-    $('#summary').innerHTML = [['Couple',`${state.p1} & ${state.p2}`],['Date',`${fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'},'en-GB')} · ${fmtTime(state.time)}`],['Venue',[state.venue,state.area].filter(Boolean).join(', ')],['Design',(()=>{ const T=TEMPLATES[state.tpl]||TEMPLATES.painted; return T.painted?`${T.name} — ${themeOf(state.theme,state.cw).name} · ${themeOf(state.theme,state.cw).colorName}`:`${T.name} · ${tplPalette(T,state.cw).colorName}`; })()],['Schedule',`${state.schedule.filter(s=>s.n).length} moments`],['Language',state.bi?(state.biDef==='en'?'English, with a தமிழ் switch':'தமிழ், with an English switch'):'English'],['Photo',isPhoto(state.photo)?(state.photoInLink!==false?'In the link and the download':'In the download only'):'None'],['Guest links',state.guests.length?`${state.guests.length} personal link${state.guests.length>1?'s':''}`:'None yet'],['RSVP via',[state.rsvpPhone&&'WhatsApp',state.rsvpEmail&&'Email'].filter(Boolean).join(' & ')||'Not set — guests only see a thank-you']]
+    $('#summary').innerHTML = [['Occasion',OCCASIONS[state.occ].name],[OCCASIONS[state.occ].pair?'Couple':'Name',namesOf(state)],['Date',`${fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'},'en-GB')} · ${fmtTime(state.time)}`],['Venue',[state.venue,state.area].filter(Boolean).join(', ')],['Design',(()=>{ const T=TEMPLATES[state.tpl]||TEMPLATES.painted; return T.painted?`${T.name} — ${themeOf(state.theme,state.cw).name} · ${themeOf(state.theme,state.cw).colorName}`:`${T.name} · ${tplPalette(T,state.cw).colorName}`; })()],['Schedule',`${state.schedule.filter(s=>s.n).length} moments`],['Language',state.bi?(state.biDef==='en'?'English, with a தமிழ் switch':'தமிழ், with an English switch'):'English'],['Photo',isPhoto(state.photo)?(state.photoInLink!==false?'In the link, the download, image, PDF and video':'In the download, image, PDF and video only'):'None'],['Card layout',layPack(state.lay)?'Adjusted':'As designed'],['Guest links',state.guests.length?`${state.guests.length} personal link${state.guests.length>1?'s':''}`:'None yet'],['RSVP via',[state.rsvpPhone&&'WhatsApp',state.rsvpEmail&&'Email'].filter(Boolean).join(' & ')||'Not set — guests only see a thank-you']]
       .map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   }
   $('#photoInLink').addEventListener('change',e=>{ state.photoInLink=e.target.checked; save(); buildShare(); });
@@ -2929,7 +3353,8 @@ function startBuilder(){
   const copyText=async t=>{ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); return ok; } };
   const gUrl=g=>guestUrl(shareUrl, g, state.schedule);
   const gMsg=g=>{ const ta=state.bi&&state.biDef!=='en', n=k=>(ta&&state.ta[k]&&state.ta[k].trim())||state[k];
-    return ta ? `அன்புள்ள ${g.n},\n${n('p1')} & ${n('p2')} — ${STR.ta.title}\n${gUrl(g)}` : `Dear ${g.n},\nYou're invited to ${state.p1} & ${state.p2}'s wedding 💌\n${gUrl(g)}`; };
+    const o=OCCASIONS[state.occ], taTitle=(o.str.ta&&o.str.ta.title)||STR.ta.title;
+    return ta ? `அன்புள்ள ${g.n},\n${namesOf(state,true)} — ${taTitle}\n${gUrl(g)}` : `Dear ${g.n},\nYou're invited to ${namesOf(state)}'s ${o.phrase} 💌\n${gUrl(g)}`; };
   const evRows=()=>state.schedule.map((s,i)=>({s,i})).filter(({s,i})=>s.n&&i<16);
   function drawGuests(){
     const rows=evRows(), list=$('#guestList');
@@ -2962,7 +3387,7 @@ function startBuilder(){
   // image + print
   $('#expLang').addEventListener('change',e=>{ state.lang=e.target.value; save(); render(false); });
   const expData=()=>({...clone(state), guests:undefined, guest:null, lang: state.bi ? $('#expLang').value : 'en'});
-  const fileBase=()=>`${(state.p1+'-'+state.p2).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wedding'}-invitation`;
+  const fileBase=()=>`${(isSolo(state)?state.p1:state.p1+'-'+state.p2).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wedding'}-invitation`;
   const busy=(btn,on)=>{ btn.disabled=on; btn.classList.toggle('busy',on); };
   $('#pngBtn').addEventListener('click',async e=>{ const btn=e.currentTarget; busy(btn,true); say('Making the image…');
     try{ const blob=await exportPng(expData()); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fileBase()+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); say('Image saved'); }
@@ -2973,20 +3398,82 @@ function startBuilder(){
     catch(err){ console.warn(err); say('Could not prepare the pages — check your connection and try again'); }
     finally{ busy(btn,false); } });
 
+  // card layout (Step 2)
+  const drawLay=()=>{ const l=state.lay; $('#layNs').value=l.ns; $('#layIs').value=l.is; $('#layDy').value=l.dy;
+    $('#layNsO').textContent=l.ns+'%'; $('#layIsO').textContent=l.is+'%'; $('#layDyO').textContent=(l.dy>0?'+':'')+l.dy; };
+  $$('[data-lay]').forEach(el=>el.addEventListener('input',()=>{ state.lay=normLay({...state.lay,[el.dataset.lay]:+el.value}); drawLay(); save(); render(false); }));
+  $('#layReset').addEventListener('click',()=>{ state.lay={...LAY_DEF}; drawLay(); save(); render(false); });
+  drawLay();
+
+  // video invite
+  let vid=null, vidAudio=null;
+  const vidOk=canRecordVideo();
+  if(!vidOk){ $('#vidBtn').disabled=true; $('#vidInfo').textContent='This browser can’t record video. Try Chrome, Edge, Firefox or Safari 14.5 or newer.'; }
+  $('#vidMusic').addEventListener('change',e=>{ if(e.target.value==='file') $('#vidFile').click(); });
+  $('#vidFile').addEventListener('change',async e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; const info=$('#vidFileInfo');
+    if(!f){ if(!vidAudio) $('#vidMusic').value='gen'; return; }
+    vidAudio=await f.arrayBuffer(); info.hidden=false; info.textContent=`${f.name} — stays on this device; it fades out at the end.`; });
+  $('#vidBtn').addEventListener('click',async e=>{ const btn=e.currentTarget; if(btn.disabled) return;
+    const music=$('#vidMusic').value; if(music==='file' && !vidAudio){ $('#vidFile').click(); return; }
+    btn.disabled=true; $('#vidProg').hidden=false; $('#vidActs').hidden=true; const bar=$('#vidProg i'); bar.style.width='0';
+    $('#vidInfo').textContent='Getting the invitation ready…';
+    try{
+      vid=await recordVideo(expData(), {music, audio:vidAudio, onProgress:x=>{ bar.style.width=(x*100).toFixed(1)+'%'; $('#vidInfo').textContent=`Recording… ${Math.round(x*100)}% — keep this tab open`; }});
+      const v=$('#vidOut'); if(v.src) URL.revokeObjectURL(v.src); v.src=URL.createObjectURL(vid.blob); v.hidden=false;
+      $('#vidActs').hidden=false; $('#vidFmt').textContent=vid.ext==='mp4'?`MP4 · ${(vid.blob.size/1048576).toFixed(1)} MB`:`WebM · ${(vid.blob.size/1048576).toFixed(1)} MB — WhatsApp wants MP4; Safari or a converter makes one`;
+      $('#vidInfo').textContent=`Done — ${Math.round(vid.seconds)} seconds.`; say('Video ready');
+    }catch(err){ console.warn(err); $('#vidInfo').textContent='Could not make the video — check your connection (the image library loads on first use) and try again.'; }
+    finally{ btn.disabled=false; $('#vidProg').hidden=true; } });
+  const vidFile=()=>new File([vid.blob], `${fileBase()}.${vid.ext}`, {type:vid.type});
+  $('#vidDl').addEventListener('click',()=>{ if(!vid) return; const a=document.createElement('a'); a.href=URL.createObjectURL(vid.blob); a.download=`${fileBase()}.${vid.ext}`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); say('Video saved'); });
+  $('#vidShare').addEventListener('click',async()=>{ if(!vid) return; const f=vidFile();
+    if(navigator.canShare && navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f], title:`${namesOf(state)} — You're invited`, text:shareUrl}); }catch(e){} }
+    else { $('#vidDl').click(); say('Sharing files isn’t available here — video saved instead'); } });
+
+  // RSVP tracker (local only)
+  const RKEY='invito-rsvps';
+  let rsvps=[]; try{ rsvps=JSON.parse(localStorage.getItem(RKEY))||[]; }catch(e){} if(!Array.isArray(rsvps)) rsvps=[];
+  const saveR=()=>{ try{ localStorage.setItem(RKEY, JSON.stringify(rsvps)); }catch(e){} };
+  const trackerCount=()=>{ $('#trackerCount').textContent = rsvps.length ? `· ${rsvps.length} repl${rsvps.length>1?'ies':'y'}` : ''; };
+  function drawTracker(){
+    const t=rsvpTally(rsvps, state.schedule, state.guests);
+    $('#tStats').innerHTML=[[t.heads,'coming (people)'],[t.yes,'yes replies'],[t.no,'declined'],[t.pending.length,'yet to reply']].map(([n,l])=>`<div class="t-stat"><b>${n}</b><span>${l}</span></div>`).join('');
+    $('#tEvents').innerHTML = t.events.length ? t.events.map(e=>`<div class="t-ev"><span>${esc(e.n)}</span><b>${e.heads} <span class="b-mini" style="display:inline;margin:0">from ${e.replies} repl${e.replies===1?'y':'ies'}</span></b></div>`).join('') : '<p class="b-mini">Add events under “The day” to see a headcount for each.</p>';
+    const list=rsvps.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+    $('#tList').innerHTML = list.length ? list.map(r=>`<div class="t-row" data-rk="${esc(rsvpKey(r))}"><div><div class="nm">${esc(r.name)}</div><small>${r.as&&r.as!==r.name?`Invited as ${esc(r.as)} · `:''}${r.yes?(Array.isArray(r.ev)?(r.ev.length?esc(r.ev.join(' · ')):'No events ticked'):'All events'):'Can’t make it'}${r.note?` · “${esc(r.note)}”`:''}</small></div><span class="t-pill${r.yes?'':' no'}">${r.yes?`${r.n} coming`:'Declined'}</span><button class="b-icon-btn" type="button" data-tdel aria-label="Remove ${esc(r.name)}"><i data-lucide="trash-2"></i></button></div>`).join('') : '<p class="b-mini">No replies yet. Paste them above.</p>';
+    $('#tPendCard').hidden=!state.guests.length;
+    $('#tPend').innerHTML = t.pending.length ? t.pending.map(n=>`<span>${esc(n)}</span>`).join('') : '<p class="b-mini" style="margin:0">Everyone with a personal link has replied.</p>';
+    trackerCount(); lucide.createIcons();
+  }
+  const openTracker=()=>{ $('#tracker').hidden=false; document.documentElement.style.overflow='hidden'; drawTracker(); };
+  const closeTracker=()=>{ $('#tracker').hidden=true; document.documentElement.style.overflow=''; if(location.hash==='#rsvps') history.replaceState(null,'',location.pathname); };
+  $('#openTracker').addEventListener('click',openTracker);
+  $('#trackerClose').addEventListener('click',closeTracker);
+  $('#tAdd').addEventListener('click',()=>{ const found=parseRsvps($('#tPaste').value);
+    $('#tMsg').textContent = found.length ? `${found.length} repl${found.length>1?'ies':'y'} added` : 'No RSVP messages found — paste the whole message, starting with “RSVP —”.';
+    if(!found.length) return; rsvps=mergeRsvps(rsvps, found); saveR(); $('#tPaste').value=''; drawTracker(); });
+  $('#tList').addEventListener('click',e=>{ const b=e.target.closest('[data-tdel]'); if(!b) return; const k=b.closest('[data-rk]').dataset.rk; rsvps=rsvps.filter(r=>rsvpKey(r)!==k); saveR(); drawTracker(); });
+  $('#tClear').addEventListener('click',()=>{ if(!rsvps.length || !confirm(`Remove all ${rsvps.length} replies from this device?`)) return; rsvps=[]; saveR(); drawTracker(); });
+  $('#trackerCsv').addEventListener('click',()=>{ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+    const csv=[['Name','Invited as','Attending','People','Events','Note'].map(q).join(','), ...rsvps.map(r=>[r.name,r.as,r.yes?'Yes':'No',r.n,Array.isArray(r.ev)?r.ev.join(' · '):(r.yes?'All':''),r.note].map(q).join(','))].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download=fileBase().replace(/-invitation$/,'')+'-rsvps.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); });
+  trackerCount();
+  if(location.hash==='#rsvps') openTracker();
+
   $('#copyBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(shareUrl); }catch(e){ $('#shareUrl').select(); document.execCommand('copy'); } say('Link copied'); });
   $('#shareUrl').addEventListener('focus',e=>e.target.select());
   $('#openBtn').addEventListener('click',()=>window.open(shareUrl,'_blank','noopener'));
   $('#nativeShare').addEventListener('click',async()=>{
-    if(navigator.share){ try{ await navigator.share({title:`${state.p1} & ${state.p2} — You're invited`,text:'Open our wedding invitation 💌',url:shareUrl}); }catch(e){} }
+    if(navigator.share){ try{ await navigator.share({title:`${namesOf(state)} — You're invited`,text:`Open the ${OCCASIONS[state.occ].phrase} invitation 💌`,url:shareUrl}); }catch(e){} }
     else { try{ await navigator.clipboard.writeText(shareUrl); }catch(e){} say('Sharing isn’t available here — link copied instead'); }
   });
   $('#dlBtn').addEventListener('click',()=>{
     const {guests, lang, photoInLink, ...pub} = state;
     const data = JSON.stringify(pub).replace(/</g,'\\u003c');
     const html = SOURCE.replace('</head>', `<script>window.__INVITE__=${data};<\/script>\n</head>`)
-                       .replace(/<title>[^<]*<\/title>/, `<title>${esc(state.p1)} &amp; ${esc(state.p2)} — You're invited</title>`);
+                       .replace(/<title>[^<]*<\/title>/, `<title>${esc(namesOf(state))} — You're invited</title>`);
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
-    a.download=`${(state.p1+'-'+state.p2).toLowerCase().replace(/[^a-z0-9]+/g,'-')}-invitation.html`; a.click();
+    a.download=fileBase()+'.html'; a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000); say('Invitation downloaded');
   });
 }
